@@ -1,10 +1,10 @@
-// RVM Premium Service Worker v13 - Offline + Push Ready
+// RVM Premium Service Worker v14 - Offline + Push Ready
 // - Cache-first for app shell, network-first for live data
 // - No caching of live / dynamic endpoints
 // - Safe Firebase load (app still works offline if FCM fails to load)
 // - Single push path, no duplicate notifications
 
-const CACHE_NAME = 'rvm-premium-v13';
+const CACHE_NAME = 'rvm-premium-v14';
 const OFFLINE_URL = '/rvmapp/index.html';
 
 const CORE_ASSETS = [
@@ -17,8 +17,8 @@ const CORE_ASSETS = [
   '/rvmapp/weather.html',
   '/rvmapp/map.html',
   '/rvmapp/manifest.json',
-  '/rvmapp/icon-192.png',
-  '/rvmapp/icon-512.png'
+  '/rvmapp/icon_192.png',
+  '/rvmapp/icon_512.png'
 ];
 
 // Live data - NEVER cache these, always try network first
@@ -50,8 +50,8 @@ try {
     const title = payload.notification?.title || payload.data?.title || 'River Valley Metro';
     const options = {
       body: payload.notification?.body || payload.data?.body || payload.data?.message || 'New alert from Dispatch',
-      icon: '/rvmapp/icon-192.png',
-      badge: '/rvmapp/icon-192.png',
+      icon: '/rvmapp/icon_192.png',
+      badge: '/rvmapp/icon_192.png',
       vibrate: [200, 100, 200],
       tag: payload.data?.tag || 'rvm-alert',
       renotify: true,
@@ -66,7 +66,7 @@ try {
 
 // --- INSTALL: cache shell, fail gracefully if one file 404s ---
 self.addEventListener('install', event => {
-  console.log('[SW] Installing v13...');
+  console.log('[SW] Installing v14...');
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       // addAll fails entirely if 1 file fails - add individually instead
@@ -77,7 +77,7 @@ self.addEventListener('install', event => {
 
 // --- ACTIVATE: clean old caches, take control ---
 self.addEventListener('activate', event => {
-  console.log('[SW] Activating v13...');
+  console.log('[SW] Activating v14...');
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
@@ -146,8 +146,8 @@ self.addEventListener('push', event => {
   }
   const options = {
     body: data.body || data.message || 'Check app for updates',
-    icon: '/rvmapp/icon-192.png',
-    badge: '/rvmapp/icon-192.png',
+    icon: '/rvmapp/icon_192.png',
+    badge: '/rvmapp/icon_192.png',
     vibrate: [200, 100, 200],
     tag: data.tag || 'rvm-alert',
     renotify: true,
