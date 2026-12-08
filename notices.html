@@ -1,85 +1,338 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>RVM Premium | Service Alerts - FIXED</title><script src="https://cdn.tailwindcss.com"></script>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<title>River Valley Metro | Premium - NOTICES</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  /* LIGHTER LIKE THE OTHER PAGES - CSS ONLY, NO LOGIC CHANGE */
-  body{background:linear-gradient(180deg,#eaf2fb 0%,#dbe7f3 45%,#cbd5e1 100%) !important;color:#000 !important}
-  /* Override the dark Tailwind classes used in the HTML + JS-rendered cards */
-  .bg-slate-900\/80{background:rgba(255,255,255,.82) !important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(0,0,0,.14) !important;box-shadow:0 8px 24px rgba(0,0,0,.12) !important;color:#000 !important}
-  .border-white\/10{border-color:rgba(0,0,0,.14) !important}
-  .text-slate-50{color:#000 !important}
-  .text-slate-300{color:#1e293b !important}
-  .text-slate-400{color:#475569 !important}
-  .text-slate-500{color:#64748b !important}
-  .text-emerald-400{color:#047857 !important}
-  .text-blue-400{color:#1d4ed8 !important}
-  .text-blue-500{color:#1d4ed8 !important}
-  .bg-blue-500\/10{background:rgba(29,78,216,.08) !important}
-  /* Keep severity left-border colours */
-  .border-l-red-500{border-left-color:#ef4444 !important}
-  .border-l-amber-500{border-left-color:#f59e0b !important}
-  .border-l-blue-500{border-left-color:#3b82f6 !important}
-  .border-emerald-500\/20{border-color:rgba(4,120,87,.3) !important}
-  /* --- HAMBURGER + DRAWER --- */
-  #hamburgerBtn{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:14px;z-index:9998;width:48px;height:48px;border-radius:9999px;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.14);box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
-  #hamburgerBtn span{display:block;width:20px;height:2.5px;border-radius:999px;background:#000;transition:.3s}
-  #hamburgerBtn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-  #hamburgerBtn.open span:nth-child(2){opacity:0}
-  #hamburgerBtn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-  #drawerOverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9990;opacity:0;pointer-events:none;transition:.3s}
-  #drawerOverlay.show{opacity:1;pointer-events:auto}
-  #drawer{position:fixed;top:0;left:0;height:100dvh;width:min(300px,84vw);z-index:9995;background:#eef2f7;color:#000;border-right:1px solid rgba(0,0,0,.14);box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateX(-105%);transition:transform .38s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;padding:22px 18px calc(env(safe-area-inset-bottom) + 18px)}
-  #drawer.show{transform:translateX(0)}
-  .drawer-link{display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.12);font-weight:800;font-size:13px;color:#000;text-decoration:none}
-  .drawer-link.active{background:#0284c7;color:#fff !important;border-color:#0284c7}
-  .drawer-link.active span{color:#fff !important}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { font-family:'Plus Jakarta Sans',sans-serif; background:#dbeeff; overflow:hidden; height:100dvh; color:#0b2a4a; display:flex; justify-content:center; align-items:center; }
+#canvas { position:fixed; inset:0; width:100%; height:100%; z-index:0; }
+.app-container { position:relative; width:100vw; height:100dvh; max-width:430px; z-index:10; overflow-y:auto; scrollbar-width:none; background:rgba(219,238,255,0.35); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); scroll-behavior:smooth; }
+.app-container::-webkit-scrollbar { display:none; }
+#splash { position:fixed; inset:0; background:linear-gradient(180deg,#bfe0ff 0%,#d9ecff 38%,#eef7ff 68%,#ffffff 100%); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:10000; transition:all .8s cubic-bezier(.4,0,.2,1); overflow:visible; }
+#splashBg { position:absolute; inset:0; background-image:url('https://alchetron.com/cdn/river-valley-metro-mass-transit-district-89a6b261-79cc-4ec1-882a-41fbf8b47f2-resize-750.jpeg'); background-size:cover; background-position:center; filter:brightness(1.05) saturate(.9); opacity:.28; }
+#splashOverlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(191,224,255,.25) 0%, rgba(217,236,255,.45) 45%, rgba(238,247,255,.92) 100%); backdrop-filter:blur(2px); }
+#splashContent { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:1rem 1rem calc(env(safe-area-inset-bottom) + 1rem); width:100%; height:100%; overflow:visible; }
+.loader-track { width:140px; height:4px; background:rgba(11,42,74,.12); border-radius:9999px; overflow:hidden; margin-top:24px; }
+.loader-progress { width:40%; height:100%; background:#0ea5e9; border-radius:9999px; animation:loading 1.5s infinite ease-in-out; box-shadow:0 0 12px #38bdf8; }
+@keyframes loading { 0% { transform:translateX(-100%);} 100% { transform:translateX(350%);} }
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px);} to { opacity:1; transform:translateY(0);} }
+.fade-up { animation:fadeUp .8s ease-out forwards; }
+.fade-up-delay { animation:fadeUp .8s ease-out .3s forwards; opacity:0; }
+.glass-card { background:rgba(255,255,255,.55); backdrop-filter:blur(22px) saturate(1.5); -webkit-backdrop-filter:blur(22px) saturate(1.5); border:1px solid rgba(255,255,255,.85); border-radius:2.5rem; box-shadow:0 12px 32px rgba(14,165,233,.14), inset 0 1px 0 rgba(255,255,255,.9); }
+.glass-strong { background:rgba(255,255,255,.72); backdrop-filter:blur(24px) saturate(1.6); -webkit-backdrop-filter:blur(24px) saturate(1.6); border:1px solid rgba(255,255,255,.9); box-shadow:0 16px 40px rgba(14,165,233,.18), inset 0 1px 0 #fff; }
+.glow-text { background:linear-gradient(135deg,#0b2a4a 0%,#0369a1 55%,#0ea5e9 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.service-alert { background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(254,226,226,.65)); border:1px solid rgba(239,68,68,.28); box-shadow:0 12px 28px rgba(239,68,68,.12); }
+@keyframes slideDown { from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);} }
+.slide-down { animation:slideDown .4s ease-out; }
+.schedule-row { transition:all .3s ease; border-radius:.9rem; padding:.55rem .7rem; margin:0 -.7rem; }
+.schedule-row.today { background:linear-gradient(135deg, rgba(14,165,233,.22), rgba(255,255,255,.6)); border:1px solid rgba(14,165,233,.45); box-shadow:0 0 20px rgba(14,165,233,.22), inset 0 1px 0 #fff; transform:scale(1.02); }
+.schedule-row.today span:first-child { color:#0b2a4a !important; font-weight:800; }
+.schedule-row.today span:last-child { color:#0369a1 !important; }
+.schedule-row.today-weekend { background:linear-gradient(135deg, rgba(99,102,241,.18), rgba(255,255,255,.6)); border:1px solid rgba(99,102,241,.4); }
+.today-badge { display:none; font-size:7px; font-weight:900; letter-spacing:.15em; padding:2px 6px; border-radius:9999px; margin-left:8px; }
+.schedule-row.today .today-badge { display:inline-block; background:#0284c7; color:white; box-shadow:0 0 8px #38bdf8; animation:badgePulse 2s infinite; }
+.schedule-row.today-weekend .today-badge { display:inline-block; background:#6366f1; }
+@keyframes badgePulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.1);} }
+.logo-box { background:#ffffff; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 10px 28px rgba(2,132,199,.18), inset 0 1px 0 #fff; }
+.logo-box img { width:100%; height:100%; object-fit:contain; }
+.rvm-wrap{ width:min(360px,92vw); overflow:visible; padding:6px 4px; margin:0 auto; display:block; }
+.rvm-svg{ width:100%; height:auto; min-height:110px; overflow:visible; display:block; filter:drop-shadow(0 6px 18px rgba(2,132,199,.25)); }
+.rvm-letter{ fill:none; stroke:#0b2a4a; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+.rvm-letter.teal{ stroke:#0284c7; }
+.rvm-dot{ fill:#0284c7; }
+.speed{ fill:none; stroke:#0b2a4a; stroke-width:2; opacity:.55; }
+#hamburgerBtn{ position:fixed; top:calc(env(safe-area-inset-top) + 14px); left:14px; z-index:9998; width:48px; height:48px; border-radius:9999px; background:rgba(255,255,255,.75); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.9); box-shadow:0 10px 24px rgba(2,132,199,.22), inset 0 1px 0 #fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; cursor:pointer; }
+#hamburgerBtn span{ display:block; width:20px; height:2.5px; border-radius:999px; background:#0b2a4a; transition:.3s; }
+#hamburgerBtn.open span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
+#hamburgerBtn.open span:nth-child(2){ opacity:0; }
+#hamburgerBtn.open span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
+#drawerOverlay{ position:fixed; inset:0; background:rgba(11,42,74,.28); backdrop-filter:blur(3px); z-index:9990; opacity:0; pointer-events:none; transition:.3s; }
+#drawerOverlay.show{ opacity:1; pointer-events:auto; }
+#drawer{ position:fixed; top:0; left:0; height:100dvh; width:min(300px,84vw); z-index:9995; background:rgba(219,238,255,.82); backdrop-filter:blur(28px) saturate(1.6); -webkit-backdrop-filter:blur(28px) saturate(1.6); border-right:1px solid rgba(255,255,255,.9); box-shadow:20px 0 50px rgba(2,132,199,.18); transform:translateX(-105%); transition:transform .38s cubic-bezier(.2,.9,.25,1); display:flex; flex-direction:column; padding:22px 18px calc(env(safe-area-inset-bottom) + 18px); }
+#drawer.show{ transform:translateX(0); }
+.drawer-link{ display:flex; align-items:center; gap:12px; padding:14px 14px; border-radius:18px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.9); box-shadow:inset 0 1px 0 #fff, 0 6px 16px rgba(2,132,199,.08); font-weight:800; font-size:13px; color:#0b2a4a; text-decoration:none; }
+.drawer-link.active{ background:#0284c7; color:#fff; border-color:#0284c7; box-shadow:0 10px 22px rgba(2,132,199,.35); }
+.drawer-link.active span{ color:#fff !important; }
+body{ background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 22%, #bae6fd 42%, #dbeafe 62%, #eff6ff 80%, #ffffff 100%) !important; background-size: 300% 300% !important; animation: rvmWhiteBlueShift 14s ease-in-out infinite alternate !important; }
+@keyframes rvmWhiteBlueShift{ 0%{ background-position: 0% 0%; } 50%{ background-position: 100% 50%; } 100%{ background-position: 0% 100%; } }
+body::before{ content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background: radial-gradient(560px 380px at 12% 8%, rgba(147,197,253,.65), transparent 65%), radial-gradient(620px 420px at 88% 18%, rgba(255,255,255,.95), transparent 60%), radial-gradient(700px 460px at 50% 100%, rgba(125,211,252,.55), transparent 62%), radial-gradient(420px 300px at 85% 85%, rgba(191,219,254,.70), transparent 65%); background-size: 130% 130%; animation: rvmBlobDrift 18s ease-in-out infinite alternate; }
+@keyframes rvmBlobDrift{ 0%{ background-position: 0% 0%, 100% 0%, 50% 100%, 100% 100%; opacity:.95; } 100%{ background-position: 20% 15%, 80% 20%, 45% 85%, 75% 80%; opacity:1; } }
+#app, .software-window, #splashContent, main, header, footer{ position:relative; z-index:1; }
+.glass-card{ box-shadow: 0 12px 32px rgba(59,130,246,.14), inset 0 1px 0 rgba(255,255,255,.85) !important; }
+@keyframes rvmAlertPulse{ 0%,100%{ box-shadow: 0 12px 28px rgba(239,68,68,.12), 0 0 0 0 rgba(239,68,68,0); transform: scale(1); } 50%{ box-shadow: 0 16px 36px rgba(239,68,68,.28), 0 0 0 10px rgba(239,68,68,0); transform: scale(1.012); } }
+@keyframes rvmAlertRing{ 0%{ box-shadow: 0 0 0 0 rgba(239,68,68,.45); } 100%{ box-shadow: 0 0 0 12px rgba(239,68,68,0); } }
+#liveServiceBanner:not(.hidden) .service-alert{ animation: rvmAlertPulse 2s ease-in-out infinite; }
+#liveServiceBanner:not(.hidden) .service-alert > div > div:first-child{ animation: rvmAlertRing 1.8s ease-out infinite; }
+#liveServiceBanner:not(.hidden) #bannerRoute{ animation: rvmAlertRing 1.8s ease-out infinite; }
+#tokenPopupOverlay{ position:fixed; inset:0; background:rgba(11,42,74,.45); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:10001; display:none; align-items:center; justify-content:center; padding:20px; }
+#tokenPopupOverlay.show{ display:flex; }
+#tokenPopup{ background:rgba(255,255,255,.92); backdrop-filter:blur(24px); border:1px solid #fff; border-radius:2rem; box-shadow:0 24px 60px rgba(2,132,199,.35); max-width:360px; width:100%; padding:28px 22px 22px; text-align:center; position:relative; animation:tokenPop .35s ease-out; }
+@keyframes tokenPop{ from{ opacity:0; transform:scale(.92) translateY(12px);} to{ opacity:1; transform:scale(1) translateY(0);} }
+#tokenPopupClose{ position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:9999px; background:rgba(11,42,74,.08); border:0; font-size:18px; font-weight:800; color:#0b2a4a; cursor:pointer; line-height:1; }
+#tokenPopupBtn{ display:block; background:#0b2a4a; color:#fff; text-decoration:none; font-weight:900; font-size:14px; padding:16px; border-radius:9999px; margin-top:18px; box-shadow:0 12px 24px rgba(11,42,74,.25); }
+#tokenPopupBtn:active{ transform:scale(.97); }
+#tokenPopupLater{ display:block; background:transparent; border:0; color:#0369a1; font-weight:800; font-size:12px; margin:12px auto 0; cursor:pointer; text-decoration:underline; }
 </style>
 </head>
-<body class="bg-black text-slate-50 min-h-screen flex justify-center">
-<!-- HAMBURGER -->
+<body>
+<canvas id="canvas"></canvas>
+<div id="splash">
+  <div id="splashBg"></div>
+  <div id="splashOverlay"></div>
+  <div id="splashContent">
+    <div class="fade-up flex flex-col items-center">
+      <div class="logo-box w-48 h-24 mx-auto rounded-[1.5rem] p-3 mb-2 border-2 border-white/80 shrink-0">
+        <img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="River Valley Metro logo">
+      </div>
+      <div class="rvm-wrap" aria-label="RVM App">
+        <svg class="rvm-svg" viewBox="0 0 960 200" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid meet">
+          <g class="draw"><path class="rvm-letter" d="M30 165 L30 45 L105 45 Q145 45 145 85 Q145 125 105 125 L30 125"/><path class="rvm-letter" d="M100 125 L150 165"/></g>
+          <g class="draw"><path class="rvm-letter teal" d="M185 45 L240 165 L295 45"/></g>
+          <g class="draw"><path class="rvm-letter" d="M330 165 L330 45 L390 115 L450 45 L450 165"/></g>
+          <g class="draw"><path class="rvm-letter teal" d="M510 165 L565 45 L620 165 M535 120 L595 120"/></g>
+          <g class="draw"><path class="rvm-letter" d="M655 165 L655 45 L730 45 Q765 45 765 85 Q765 125 730 125 L655 125"/></g>
+          <g class="draw"><path class="rvm-letter" d="M800 165 L800 45 L875 45 Q910 45 910 85 Q910 125 875 125 L800 125"/></g>
+          <circle class="rvm-dot" cx="935" cy="145" r="7"/>
+        </svg>
+      </div>
+      <h1 class="text-[#0b2a4a] text-2xl font-black tracking-tighter uppercase drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)] mt-1">River Valley Metro</h1>
+      <p class="text-sky-700 font-bold text- uppercase tracking-[0.4em] mt-1">Official Transit Portal</p>
+    </div>
+    <div class="fade-up-delay mt-auto mb-10 flex flex-col items-center">
+      <p class="text-[#0b2a4a] text- font-extrabold tracking-wide text-center leading-relaxed max-w-">Go where you want to go<br>with <span class="text-sky-700">River Valley Metro</span>.</p>
+      <div class="loader-track"><div class="loader-progress"></div></div>
+      <p class="text-[#0b2a4a]/50 text- font-bold tracking-[0.3em] uppercase mt-3">LOADING • CONNECTING TO DISPATCH</p>
+    </div>
+  </div>
+</div>
 <button id="hamburgerBtn" aria-label="Open menu" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
 <div id="drawerOverlay" onclick="toggleDrawer(false)"></div>
 <aside id="drawer">
-  <div class="flex items-center gap-3 pb-4 border-b border-black/10">
-    <div><p class="font-black text-[15px] leading-tight">SYSTEM ALERTS</p><p class="text-[9px] font-bold tracking-[0.25em] text-blue-600 uppercase">Live • Connected to Dispatch</p></div>
+  <div class="flex items-center gap-3 pb-4 border-b border-white/70">
+    <div class="logo-box w-14 h-14 rounded-2xl p-1.5 shrink-0"><img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="Logo"></div>
+    <div><p class="font-black text- leading-tight text-[#0b2a4a]">River Valley Metro</p><p class="text- font-bold tracking-[0.25em] text-sky-700 uppercase">Official Transit Portal</p></div>
   </div>
   <nav class="flex flex-col gap-2.5 mt-5">
-    <a href="status.html" class="drawer-link active" data-page="status.html">⚠ <span>Alerts</span><span class="ml-auto text-[10px]">●</span></a>
-    <a href="index.html" class="drawer-link" data-page="index.html">🚌 <span>Find Bus</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="midway.html" class="drawer-link" data-page="midway.html">✈ <span>Midway</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="notices.html" class="drawer-link" data-page="notices.html">📋 <span>Notices</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="passes.html" class="drawer-link" data-page="passes.html">🎫 <span>Passes</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="weather.html" class="drawer-link" data-page="weather.html">☁ <span>Weather</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
+    <a href="./status.html" class="drawer-link">⚠ <span>Alerts</span><span class="ml-auto text- text-slate-400">→</span></a>
+    <a href="./map.html" class="drawer-link">🚌 <span>Find Bus</span><span class="ml-auto text- text-slate-400">→</span></a>
+    <a href="./midway.html" class="drawer-link">✈ <span>Midway</span><span class="ml-auto text- text-slate-400">→</span></a>
+    <a href="./notices.html" class="drawer-link active">📋 <span>Notices</span><span class="ml-auto text-">●</span></a>
+    <a href="./passes.html" class="drawer-link">🎫 <span>Passes</span><span class="ml-auto text- text-slate-400">→</span></a>
+    <a href="./weather.html" class="drawer-link">☁ <span>Weather</span><span class="ml-auto text- text-slate-400">→</span></a>
   </nav>
   <div class="mt-auto space-y-3">
     <a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
-    <a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text-[10px] font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
+    <a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text- font-bold tracking-widest text-sky-700 uppercase">rivervalleymetro.com ↗</a>
   </div>
 </aside>
-<main class="w-full max-w-[420px] px-5 pt-8 pb-10">
-<header class="bg-slate-900/80 border border-white/10 rounded-[2rem] p-6 text-center"><p class="text-[10px] font-black tracking-[0.3em] text-emerald-400">LIVE • Connected to Dispatch</p><h1 class="text-2xl font-black italic">SYSTEM <span class="text-blue-500">ALERTS</span></h1><div id="connStatus" class="mt-3 text-[10px] font-bold px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 inline-block">Connecting...</div><div id="debugCount" class="mt-2 text-[9px] text-slate-500"></div></header>
-<div id="alerts-list" class="space-y-4 mt-4"><div class="text-center text-xs text-blue-400 animate-pulse">LOADING LIVE ALERTS...</div></div>
-</main>
-
+<div class="app-container" id="scrollContainer">
+  <div id="mainContent" class="opacity-0 transition-opacity duration-1000 p-6 pt- pb-10">
+    <header class="text-center mb-6">
+      <div class="flex justify-center mb-4">
+        <div class="logo-box w-44 h-20 rounded-2xl border-2 border-white/80 p-2">
+          <img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="River Valley Metro logo">
+        </div>
+      </div>
+      <h1 class="text-3xl font-black glow-text tracking-tight">River Valley Metro</h1>
+      <p class="text-sky-700 font-bold text- uppercase tracking-[0.4em]">Official Transit Portal</p>
+      <a href="https://www.rivervalleymetro.com" target="_blank" class="inline-block mt-3 text- text-sky-800/60 hover:text-sky-700 underline tracking-widest uppercase">Visit Website • rivervalleymetro.com</a>
+      <p id="todayLabel" class="mt-3 text- font-black tracking-[0.2em] text-sky-800 uppercase bg-white/60 border border-sky-200 inline-block px-3 py-1 rounded-full shadow-sm">—</p>
+    </header>
+    <div id="liveServiceBanner" class="hidden mb-6" onclick="markSeenOnly()" title="Tap to mark as read - Only dispatch can remove this alert">
+      <div class="service-alert rounded-[1.8rem] p-5 slide-down">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-red-500/15 border border-red-300 flex items-center justify-center flex-shrink-0"><span class="text-red-600 text-lg">⚠</span></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1"><span id="bannerRoute" class="bg-red-100 border border-red-200 text-red-700 px-2 py-0.5 rounded-full text- font-black tracking-widest">SYSTEM</span><span class="flex items-center gap-1.5 text- font-bold text-red-600 tracking-widest"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>LIVE FROM DISPATCH</span></div>
+            <h3 id="bannerTitle" class="text- font-black uppercase tracking-tight text-[#0b2a4a] leading-tight">Service Alert</h3>
+            <p id="bannerMessage" class="text- leading-relaxed text-slate-600 mt-1 font-medium">Details loading...</p>
+            <p id="bannerTime" class="text- text-slate-400 mt-2 font-bold uppercase tracking-widest">Just now</p>
+          </div>
+          <div class="w-7 h-7 rounded-full bg-red-500/10 border border-red-200 flex items-center justify-center"><span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span></div>
+        </div>
+      </div>
+    </div>
+    <div id="rvmDebug" class="hidden glass-card rounded-[1.2rem] p-4 mb-4 text-left"><p class="text- font-black text-[#0b2a4a]">🔍 DEBUG — WHY SYSTEM NORMAL?</p><p id="rvmDebugText" class="text- text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap">Checking…</p><button onclick="location.reload()" class="mt-2 bg-[#0b2a4a] text-white text- font-bold px-3 py-2 rounded-full">Re-check now</button></div>
+    <div id="normalStatus" class="glass-card rounded-[1.8rem] p-4 mb-6 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-300 flex items-center justify-center"><span class="text-emerald-600">✓</span></div>
+      <div class="flex-1 min-w-0"><h3 class="text- font-black uppercase tracking-tight text-[#0b2a4a]">System Normal</h3><p class="text- text-slate-500">All routes operating on schedule</p><p id="normalChecked" class="text- text-slate-400 mt-0.5 font-bold uppercase tracking-widest">Checking dispatch…</p></div>
+      <div class="ml-auto"><span class="w-2 h-2 bg-emerald-500 rounded-full inline-block animate-pulse shadow-[0_0_8px_#22c55e]"></span></div>
+    </div>
+    <div class="space-y-6">
+      <div class="glass-card p-6">
+        <h2 class="font-extrabold text-[#0b2a4a] mb-5 flex items-center justify-between">Local &amp; Metro Plus <span class="text- bg-sky-500/15 px-2 py-1 rounded text-sky-700 font-black">HOURS</span></h2>
+        <div class="space-y-2 text-sm">
+          <div id="row-mon-fri" class="schedule-row flex justify-between items-center"><span class="text-slate-500 flex items-center">Mon – Fri <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">5:00A - 9:30P</span></div>
+          <div id="row-sat" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Saturday <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">7:00A - 9:30P</span></div>
+          <div id="row-sun" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Sun / Holiday <span class="today-badge">TODAY</span></span><span class="font-bold text-sky-700">8:00A - 4:00P</span></div>
+        </div>
+      </div>
+      <div class="glass-card p-6">
+        <h2 class="font-extrabold text-[#0b2a4a] mb-5 flex items-center justify-between">Midway Commuter<span class="text- bg-indigo-500/15 px-2 py-1 rounded text-indigo-600 font-black">HOURS</span></h2>
+        <div class="space-y-2 text-sm">
+          <div id="row-mid-mon-fri" class="schedule-row flex justify-between items-center"><span class="text-slate-500 flex items-center">Mon – Fri <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">4:45A - 9:30P</span></div>
+          <div id="row-mid-sat" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Saturday <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">7:00A - 9:30P</span></div>
+          <div id="row-mid-sun" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Sun / Holiday <span class="today-badge">TODAY</span></span><span class="font-bold text-indigo-600">8:00A - 6:40P</span></div>
+        </div>
+      </div>
+      <div class="glass-card p-5">
+        <h2 class="font-extrabold text-[#0b2a4a] mb-4 text- tracking-widest uppercase">Quick Links</h2>
+        <div class="grid grid-cols-2 gap-3 text-">
+          <a href="https://www.rivervalleymetro.com" target="_blank" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">🌐 Website</a>
+          <a href="./map.html" class="bg-sky-500/15 border border-sky-200 rounded-2xl p-4 font-bold text-sky-800">🚌 Find Bus</a>
+          <a href="./status.html" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">⚠ Alerts</a>
+          <a href="./midway.html" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">✈ Midway</a>
+        </div>
+      </div>
+      <div class="pt-2"><a href="tel:8159374287" class="flex items-center justify-center gap-3 bg-[#0b2a4a] text-white w-full py-5 rounded- font-black active:scale-95 transition-all shadow-xl shadow-sky-900/20">📞 CALL DISPATCH • (815) 937-4287</a><p class="text-center text- text-sky-900/40 mt-3 tracking-[0.2em] uppercase">Official River Valley Metro App</p></div>
+    </div>
+  </div>
+</div>
+<div id="tokenPopupOverlay" onclick="if(event.target===this) closeTokenPopup()">
+  <div id="tokenPopup">
+    <button id="tokenPopupClose" onclick="closeTokenPopup()" aria-label="Close">×</button>
+    <div style="font-size:42px; line-height:1;">🎫</div>
+    <h2 style="font-size:20px; font-weight:900; color:#0b2a4a; margin-top:10px; line-height:1.2;">Skip the line.<br>Ride with Token Transit.</h2>
+    <p style="font-size:13px; color:#475569; margin-top:10px; line-height:1.5;">Buy your River Valley Metro pass right on your phone — no cash, no paper ticket. Download the free <b style="color:#0b2a4a;">Token Transit</b> app to get started.</p>
+    <a id="tokenPopupBtn" href="https://tokentransit.com/riders/download" target="_blank" rel="noopener" onclick="closeTokenPopup(); if(window.rvmTrackInstallClick) rvmTrackInstallClick('token_transit_popup');">⬇ DOWNLOAD TOKEN TRANSIT</a>
+    <button id="tokenPopupLater" onclick="closeTokenPopup()">Maybe later</button>
+  </div>
+</div>
 <script>
+const canvas=document.getElementById('canvas');const ctx=canvas.getContext('2d');let stars=[];
+function resizeCanvas(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:70},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.6+.4,o:Math.random()*.35+.1}));}
+resizeCanvas();addEventListener('resize',resizeCanvas);
+(function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);const g=ctx.createLinearGradient(0,0,0,canvas.height);g.addColorStop(0,'#bfe0ff');g.addColorStop(.5,'#d9ecff');g.addColorStop(1,'#eef7ff');ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+s.o+')';ctx.fill();});})();
+(function(){const paths=document.querySelectorAll('.rvm-svg .rvm-letter');paths.forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;});const dots=document.querySelectorAll('.rvm-dot');const speed=document.querySelectorAll('.rvm-svg .speed path');speed.forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;});const tl=gsap.timeline({delay:.15});tl.to(paths,{strokeDashoffset:0,duration:.55,stagger:.18,ease:'power2.out'}).fromTo(dots,{scale:0,transformOrigin:'center'},{scale:1,duration:.35,stagger:.12,ease:'back.out(3)'},'-=.2').to(speed,{strokeDashoffset:0,duration:.3,stagger:.08},'-=.3').to(speed,{opacity:0,duration:.4},'+=.3');})();
 function toggleDrawer(force){const d=document.getElementById('drawer'),o=document.getElementById('drawerOverlay'),b=document.getElementById('hamburgerBtn');const show=force!==undefined?force:!d.classList.contains('show');d.classList.toggle('show',show);o.classList.toggle('show',show);b.classList.toggle('open',show);}
-// Mark alerts as seen when viewing this page - clears red dot on Find Bus
-try { localStorage.setItem('rvm_last_seen_notices_ts', String(Date.now())); } catch(e) {}
+const day=new Date().getDay();const todayLabel=document.getElementById('todayLabel');const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];if(todayLabel)todayLabel.textContent='Today • '+dayNames[day];
+function highlight(id,isWeekend){const el=document.getElementById(id);if(!el)return;el.classList.add('today');if(isWeekend)el.classList.add('today-weekend');}
+if(day===0){highlight('row-sun',true);highlight('row-mid-sun',true);}else if(day===6){highlight('row-sat',true);highlight('row-mid-sat',true);}else{highlight('row-mon-fri',false);highlight('row-mid-mon-fri',false);}
+let splashHidden=false;function hideSplash(){if(splashHidden)return;splashHidden=true;const s=document.getElementById('splash'),m=document.getElementById('mainContent');if(s){s.style.opacity='0';s.style.pointerEvents='none';setTimeout(()=>s.style.display='none',800);}if(m)m.classList.remove('opacity-0');}
+addEventListener('load',()=>setTimeout(hideSplash,2200));setTimeout(hideSplash,4200);
+function parseAlert(raw){
+  if(!raw) return null;
+  let a;
+  try{ a = typeof raw === 'string' ? JSON.parse(raw) : raw; }catch(e){ const t = String(raw).trim(); if(!t || t==='{}' || t==='[]' || t==='null') return null; return {title:'Service Alert', message:t, route:'SYSTEM', time:''}; }
+  if(!a) return null;
+  if(Array.isArray(a)){ if(a.length && typeof a[0]==='string'){ const t=a.join(' ').trim(); if(t) return {title:'Service Alert', message:t, route:'SYSTEM', time:''}; } for(const item of a){ const p=parseAlert(item); if(p) return p; } return null; }
+  if(a.activeBroadcast) return parseAlert(a.activeBroadcast);
+  if(a.active && typeof a.active==='object') return parseAlert(a.active);
+  if(a.current) return parseAlert(a.current);
+  if(a.broadcast) return parseAlert(a.broadcast);
+  if(Array.isArray(a.broadcasts)){ for(const it of a.broadcasts){ const p=parseAlert(it); if(p) return p; } return null; }
+  if(Array.isArray(a.notices)){ for(const it of a.notices){ const p=parseAlert(it); if(p) return p; } return null; }
+  if(Array.isArray(a.alerts)){ for(const it of a.alerts){ const p=parseAlert(it); if(p) return p; } return null; }
+  if(a.hiddenBroadcast && !a.activeBroadcast) return null;
+  if(a.isHidden===true || a.hidden===true || a.visible===false || a.showOnPassenger===false) return null;
+  if(a.cleared===true || a.active===false || a.status==='cleared' || a.status==='normal' || a.status==='hidden' || a.status==='scheduled') return null;
+  const _badge=(a.badgeStatus||'').toString().toUpperCase();
+  if(_badge==='ON TIME' || _badge==='SYSTEM NORMAL') return null;
+  const title = a.badgeStatus || a.title || a.heading || a.subject || a.name || 'Service Alert';
+  const message = a.message || a.body || a.text || a.details || a.broadcastText || a.content || a.notice || a.description || a.msg || a.alert || a.broadcast || (typeof a.active==='string' ? a.active : '') || '';
+  let route = a.route || a.routeNormalized || a.routeName || a.affectedRoute || a.routes || a.routeNames || 'SYSTEM';
+  if(Array.isArray(route)) route = route.join(', ') || 'SYSTEM';
+  const time = a.time || a.updatedAt || a.timestamp || a.createdAt || a.postedAt || a.date || '';
+  if(typeof a.startsAtTS==='number' && a.startsAtTS > Date.now()) return null;
+  if(typeof a.expiresAtTS==='number' && a.expiresAtTS < Date.now()) return null;
+  if(a.active===false) return null;
+  const starts = a.startsAt || a.startDate || a.start || a.startTime || a.publishAt || null;
+  if(starts){ const s = new Date(starts).getTime(); if(!isNaN(s) && s > Date.now()) return null; }
+  const expires = a.expiresAt || a.expires || a.expireDate || a.expiry || a.endDate || a.end || a.endTime || null;
+  if(expires){ const e = new Date(expires).getTime(); if(!isNaN(e) && e < Date.now()) return null; }
+  if(!String(message).trim() && !a.title && !a.heading && !a.subject) return null;
+  return {title, message:String(message), route:String(route), time:String(time)};
+}
+function getActiveAlert(){
+  const debug = new URLSearchParams(location.search).get('debug')==='1';
+  const tried = [];
+  if(window._rvmFirebaseAlerts){ const a=parseAlert(window._rvmFirebaseAlerts); if(a) return a; }
+  if(window.RVM_ALERT){ const a=parseAlert(window.RVM_ALERT); if(a) return a; }
+  try{ const q=new URLSearchParams(location.search); if(q.get('alert')){ const parts=q.get('alert').split('|'); return parseAlert({title:parts[0], message:parts[1]||'', route:parts[2]||'SYSTEM'}); } if(q.get('clearAlert')==='1') return null; }catch(e){}
+  const scanStore = (store, storeName)=>{ try{ for(let i=0;i<store.length;i++){ const key = store.key(i); if(!key) continue; const raw = store.getItem(key); if(!raw || raw==='null' || raw==='{}' || raw==='[]' || raw==='""') continue; tried.push(storeName+':'+key); const low = raw.toLowerCase(); const looksLikeAlert = /alert|broadcast|detour|notice|service|route|delay|closure|closed|reroute/.test(low) || key.toLowerCase().includes('rvm') || key.toLowerCase().includes('broadcast') || key.toLowerCase().includes('alert') || key.toLowerCase().includes('notice') || key.toLowerCase().includes('dispatch'); if(!looksLikeAlert) continue; const a = parseAlert(raw); if(a){ if(debug) console.log('[RVM] FOUND ALERT IN', storeName, key, a); return a; } } }catch(e){ if(debug) console.log('[RVM] store scan error', storeName, e); } return null; };
+  let found = scanStore(localStorage, 'localStorage'); if(found) return found;
+  found = scanStore(sessionStorage, 'sessionStorage'); if(found) return found;
+  if(debug) console.log('[RVM] No alert found. Keys checked:', tried);
+  window._rvmTriedKeys = tried; return null;
+}
+try{ const bc = new BroadcastChannel('rvm'); bc.onmessage = (e)=>{ const a=parseAlert(e.data); if(a) showAlert(a); else updateSystemStatus(); }; window._rvmBC = bc; }catch(e){}
+try{ const bc2 = new BroadcastChannel('rvm-alerts'); bc2.onmessage = (e)=>{ const a=parseAlert(e.data); if(a) showAlert(a); }; }catch(e){}
+function showNormal(checkedLabel){ const banner=document.getElementById('liveServiceBanner'); const normal=document.getElementById('normalStatus'); if(banner) banner.classList.add('hidden'); if(normal) normal.classList.remove('hidden'); const el=document.getElementById('normalChecked'); if(el) el.textContent = checkedLabel || ('Checked dispatch • ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})); }
+function showAlert(a){ const banner=document.getElementById('liveServiceBanner'); const normal=document.getElementById('normalStatus'); if(normal) normal.classList.add('hidden'); if(!banner) return; const t=document.getElementById('bannerTitle'); if(t) t.textContent=a.title; const m=document.getElementById('bannerMessage'); if(m) m.textContent=a.message; const r=document.getElementById('bannerRoute'); if(r) r.textContent=a.route; const tm=document.getElementById('bannerTime'); if(tm) tm.textContent = a.time ? ('Updated • '+a.time) : ('Live • '+new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})); banner.classList.remove('hidden'); banner.style.opacity='1'; }
+function updateSystemStatus(){ const a=getActiveAlert(); try{ if(new URLSearchParams(location.search).get('debug')==='1'){ const d=document.getElementById('rvmDebug'); if(d) d.classList.remove('hidden'); const t=document.getElementById('rvmDebugText'); if(t) t.textContent = (a ? 'FOUND ALERT:\n'+JSON.stringify(a,null,2) : 'NO ALERT FOUND\n\nKeys scanned:\n'+(window._rvmTriedKeys||[]).join('\n')+'\n\nlocalStorage total: '+localStorage.length+' keys\nIf your alert is NOT in that list, dispatch is saving it somewhere else (different domain / Firebase / file) — tell me the key name and I will wire it exactly.'); } }catch(e){} console.log('[RVM status]', a ? 'ALERT: '+a.title : 'NORMAL - no active alert found'); if(a) showAlert(a); else showNormal(); return a; }
+function markSeenOnly(){ const b=document.getElementById('liveServiceBanner'); if(b) b.style.opacity='0.6'; }
+window.setRVMAlert = function(a){ try{ localStorage.setItem('rvm_active_alert', JSON.stringify(a)); localStorage.removeItem('rvm_alert_cleared'); }catch(e){ window.RVM_ALERT=a; } updateSystemStatus(); };
+window.clearRVMAlert = function(){ try{ localStorage.removeItem('rvm_active_alert'); localStorage.removeItem('rvm_service_alert'); localStorage.removeItem('rvm_broadcast'); localStorage.removeItem('rvm_broadcasts'); localStorage.removeItem('rvm_notices'); localStorage.removeItem('rvm_alerts'); localStorage.removeItem('rvm_active_broadcast'); localStorage.setItem('rvm_alert_cleared','1'); }catch(e){} window.RVM_ALERT=null; updateSystemStatus(); };
+document.addEventListener('DOMContentLoaded', updateSystemStatus);
+window.addEventListener('storage', (e)=>{ if(!e.key || e.key.startsWith('rvm_')) updateSystemStatus(); });
+setInterval(updateSystemStatus, 2000);
+updateSystemStatus();
+function closeTokenPopup(){ var o = document.getElementById('tokenPopupOverlay'); if(o) o.classList.remove('show'); try{ sessionStorage.setItem('rvm_token_popup_shown','1'); }catch(e){} }
+function showTokenPopup(){ try{ if(sessionStorage.getItem('rvm_token_popup_shown')==='1') return; }catch(e){} var o = document.getElementById('tokenPopupOverlay'); if(o) o.classList.add('show'); }
+setTimeout(showTokenPopup, 10000);
 </script>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const firebaseConfig={apiKey:"AIzaSyCRDkusyC05EzBiT8ZBj8JpZd8E5qVd-4g",authDomain:"rvm-software-manifest.firebaseapp.com",databaseURL:"https://rvm-software-manifest-default-rtdb.firebaseio.com",projectId:"rvm-software-manifest",storageBucket:"rvm-software-manifest.appspot.com",messagingSenderId:"1096220577213",appId:"1:1096220577213:web:8c9a0f8f1a2b3c4d5e6f7a"};
-const app=initializeApp(firebaseConfig);const db=getDatabase(app);
-function render(val){
- const container=document.getElementById('alerts-list');const conn=document.getElementById('connStatus');const dbg=document.getElementById('debugCount');
- const all=Object.entries(val||{}).map(([id,d])=>({id,...d}));
- // SAME filter as dispatch - no dedup, no limit
- const live=all.filter(a=>a.active!==false&&(!a.expiresAtTS||Date.now()<a.expiresAtTS)&&(!a.startsAtTS||Date.now()>=a.startsAtTS)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
- dbg.textContent=`In database: ${all.length} • Live now: ${live.length} • Scheduled/hidden: ${all.length-live.length}`;
- if(!live.length){conn.textContent='● Connected - No active alerts';container.innerHTML=`<div class="bg-slate-900/80 border border-emerald-500/20 rounded-3xl p-8 text-center"><h3 class="text-lg font-black">System Normal</h3><p class="text-xs text-slate-400 mt-1">All routes operating on schedule.</p></div>`;return}
- conn.textContent=`● LIVE - ${live.length} active broadcast${live.length>1?'s':''}`;
- container.innerHTML=live.map(a=>`<div class="bg-slate-900/80 border border-white/10 rounded-3xl p-5 border-l-4 ${a.severity==='high'?'border-l-red-500':a.severity==='medium'?'border-l-amber-500':'border-l-blue-500'}"><div class="flex justify-between text-[10px]"><span class="text-blue-400 font-black">${a.route||'SYSTEM'}</span><span class="text-slate-500">${a.timestamp||''}</span></div><h3 class="font-black uppercase mt-2">${a.title||''}</h3><p class="text-[13px] text-slate-300 mt-1">${a.message||''}</p></div>`).join('');
-}
-onValue(ref(db,'alerts'),snap=>render(snap.val()),err=>{document.getElementById('connStatus').textContent='Error: '+err.message});
-</script></body></html>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, update, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const firebaseConfig = { apiKey: "AIzaSyCRDkusyC05EzBiT8ZBj8JpZd8E5qVd-4g", authDomain: "rvm-software-manifest.firebaseapp.com", databaseURL: "https://rvm-software-manifest-default-rtdb.firebaseio.com", projectId: "rvm-software-manifest", storageBucket: "rvm-software-manifest.appspot.com", messagingSenderId: "1096220577213", appId: "1:1096220577213:web:8c9a0f8f1a2b3c4d5e6f7a" };
+try{
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const auth = getAuth(app);
+  try{ await signInAnonymously(auth); }catch(e){ console.warn('[RVM passenger] anon auth failed, trying read anyway', e); }
+  onValue(ref(db, 'alerts'), (snap)=>{
+    const val = snap.val() || {};
+    const entries = Object.entries(val);
+    const live = entries.filter(([id,a]) => a && a.active!==false && !(a.expiresAtTS && Date.now()>a.expiresAtTS) && !(a.startsAtTS && Date.now()<a.startsAtTS));
+    live.sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+    const found = live.find(([id,a])=>{ const b=(a.badgeStatus||'').toString().toUpperCase(); return b!=='ON TIME' && b!=='SYSTEM NORMAL'; });
+    window._rvmFirebaseAlerts = found ? found[1] : null;
+    window._rvmFirebaseCount = live.length;
+    console.log('[RVM passenger] Firebase alerts:', live.length, 'showing:', found ? found[1].badgeStatus : 'none');
+    if(typeof updateSystemStatus==='function') updateSystemStatus();
+  }, (err)=>{ console.warn('[RVM passenger] Firebase read failed', err); });
+}catch(e){ console.warn('[RVM passenger] Firebase init failed', e); }
+
+// ===== RVM REAL PWA INSTALL COUNTER - ALREADY PLACED FOR YOU =====
+let rvmInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  rvmInstallPrompt = e;
+  try{ update(ref(db, 'rvm_stats/pwa'), { prompt_shown: increment(1) }); }catch(err){}
+});
+window.addEventListener('appinstalled', async () => {
+  try{
+    if(localStorage.getItem('rvm_pwa_installed') === '1') return;
+    localStorage.setItem('rvm_pwa_installed', '1');
+    const today = new Date().toISOString().slice(0,10);
+    await update(ref(db, 'rvm_stats/pwa'), { installs: increment(1) });
+    await update(ref(db, 'rvm_stats/pwa_by_day/' + today), { installs: increment(1) });
+  }catch(e){ console.warn('[RVM] Install count failed', e); }
+});
+window.rvmInstallApp = async function(){
+  if(!rvmInstallPrompt){ alert('To install: Tap Share → Add to Home Screen'); return; }
+  rvmInstallPrompt.prompt();
+  const choice = await rvmInstallPrompt.userChoice;
+  if(choice.outcome === 'accepted'){ try{ update(ref(db, 'rvm_stats/pwa'), { accepted: increment(1) }); }catch(e){} }
+  else { try{ update(ref(db, 'rvm_stats/pwa'), { dismissed: increment(1) }); }catch(e){} }
+  rvmInstallPrompt = null;
+};
+window.rvmTrackInstallClick = async function(source){
+  try{
+    const today = new Date().toISOString().slice(0,10);
+    await update(ref(db, 'rvm_stats/install_clicks'), { total: increment(1) });
+    await update(ref(db, 'rvm_stats/install_by_day/' + today), { total: increment(1) });
+  }catch(e){}
+};
+</script>
+</body>
+</html>
