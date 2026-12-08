@@ -1,33 +1,37 @@
 {
+  "id": "/rvmapp/",
   "name": "River Valley Metro",
   "short_name": "RVM",
   "description": "River Valley Metro - Live bus times, alerts, Midway commuter. Ditch the paper.",
-  "start_url": "/rvmapp/index.html",
-  "scope": "/rvmapp/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#ffffff",
   "theme_color": "#2563eb",
+  "categories": ["travel", "navigation", "public-transport"],
   "icons": [
     {
-      "src": "/rvmapp/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/rvmapp/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/rvmapp/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/rvmapp/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
