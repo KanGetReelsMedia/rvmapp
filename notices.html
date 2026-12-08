@@ -331,9 +331,13 @@ window.rvmTrackInstallClick = async function(source){
 };
 </script>
 <script>
+// Force old cached SW to update - fixes "not working after upload"
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
-    navigator.serviceWorker.register('/rvmapp/sw.js').then(function(reg){ console.log('[RVM] SW registered', reg.scope); }).catch(function(err){ console.warn('[RVM] SW failed', err); });
+    navigator.serviceWorker.getRegistrations().then(function(regs){
+      regs.forEach(function(r){ try{ r.update(); }catch(e){} });
+    });
+    navigator.serviceWorker.register('/rvmapp/sw.js?v=2').then(function(reg){ console.log('[RVM] SW registered', reg.scope); }).catch(function(err){ console.warn('[RVM] SW failed', err); });
   });
 }
 </script>
