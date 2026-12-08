@@ -79,7 +79,6 @@ body{
   50%{ background-position: 100% 50%; }
   100%{ background-position: 0% 100%; }
 }
-/* Soft moving light-blue blobs behind the glass - makes the glass pop */
 body::before{
   content:"";
   position:fixed; inset:0; z-index:0; pointer-events:none;
@@ -95,14 +94,10 @@ body::before{
   0%{ background-position: 0% 0%, 100% 0%, 50% 100%, 100% 100%; opacity:.95; }
   100%{ background-position: 20% 15%, 80% 20%, 45% 85%, 75% 80%; opacity:1; }
 }
-/* Keep all app content above the animated background */
 #app, .software-window, #splashContent, main, header, footer{ position:relative; z-index:1; }
-/* Slightly deepen glass shadows so glass reads against the lighter background */
 .glass-card{ box-shadow: 0 12px 32px rgba(59,130,246,.14), inset 0 1px 0 rgba(255,255,255,.85) !important; }
 
-
 /* --- SERVICE ALERT PULSE - CSS ONLY, NO LOGIC TOUCHED --- */
-/* Only pulses when banner is VISIBLE (not .hidden). System Normal never pulses. */
 @keyframes rvmAlertPulse{
   0%,100%{ box-shadow: 0 12px 28px rgba(239,68,68,.12), 0 0 0 0 rgba(239,68,68,0); transform: scale(1); }
   50%{ box-shadow: 0 16px 36px rgba(239,68,68,.28), 0 0 0 10px rgba(239,68,68,0); transform: scale(1.012); }
@@ -114,13 +109,22 @@ body::before{
 #liveServiceBanner:not(.hidden) .service-alert{
   animation: rvmAlertPulse 2s ease-in-out infinite;
 }
-/* Pulsing ring on the alert icon + the live dot */
 #liveServiceBanner:not(.hidden) .service-alert > div > div:first-child{
   animation: rvmAlertRing 1.8s ease-out infinite;
 }
 #liveServiceBanner:not(.hidden) #bannerRoute{
   animation: rvmAlertRing 1.8s ease-out infinite;
 }
+
+/* --- TOKEN TRANSIT POPUP - 10 SEC --- */
+#tokenPopupOverlay{ position:fixed; inset:0; background:rgba(11,42,74,.45); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:10001; display:none; align-items:center; justify-content:center; padding:20px; }
+#tokenPopupOverlay.show{ display:flex; }
+#tokenPopup{ background:rgba(255,255,255,.92); backdrop-filter:blur(24px); border:1px solid #fff; border-radius:2rem; box-shadow:0 24px 60px rgba(2,132,199,.35); max-width:360px; width:100%; padding:28px 22px 22px; text-align:center; position:relative; animation:tokenPop .35s ease-out; }
+@keyframes tokenPop{ from{ opacity:0; transform:scale(.92) translateY(12px);} to{ opacity:1; transform:scale(1) translateY(0);} }
+#tokenPopupClose{ position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:9999px; background:rgba(11,42,74,.08); border:0; font-size:18px; font-weight:800; color:#0b2a4a; cursor:pointer; line-height:1; }
+#tokenPopupBtn{ display:block; background:#0b2a4a; color:#fff; text-decoration:none; font-weight:900; font-size:14px; padding:16px; border-radius:9999px; margin-top:18px; box-shadow:0 12px 24px rgba(11,42,74,.25); }
+#tokenPopupBtn:active{ transform:scale(.97); }
+#tokenPopupLater{ display:block; background:transparent; border:0; color:#0369a1; font-weight:800; font-size:12px; margin:12px auto 0; cursor:pointer; text-decoration:underline; }
 
 </style>
 </head>
@@ -138,29 +142,22 @@ body::before{
       </div>
       <div class="rvm-wrap" aria-label="RVM App">
         <svg class="rvm-svg" viewBox="0 0 960 200" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid meet">
-          <!-- R -->
           <g class="draw"><path class="rvm-letter" d="M30 165 L30 45 L105 45 Q145 45 145 85 Q145 125 105 125 L30 125"/><path class="rvm-letter" d="M100 125 L150 165"/></g>
-          <!-- V -->
           <g class="draw"><path class="rvm-letter teal" d="M185 45 L240 165 L295 45"/></g>
-          <!-- M -->
           <g class="draw"><path class="rvm-letter" d="M330 165 L330 45 L390 115 L450 45 L450 165"/></g>
-          <!-- SPACE -->
-          <!-- A -->
           <g class="draw"><path class="rvm-letter teal" d="M510 165 L565 45 L620 165 M535 120 L595 120"/></g>
-          <!-- P -->
           <g class="draw"><path class="rvm-letter" d="M655 165 L655 45 L730 45 Q765 45 765 85 Q765 125 730 125 L655 125"/></g>
-          <!-- P -->
           <g class="draw"><path class="rvm-letter" d="M800 165 L800 45 L875 45 Q910 45 910 85 Q910 125 875 125 L800 125"/></g>
           <circle class="rvm-dot" cx="935" cy="145" r="7"/>
         </svg>
       </div>
       <h1 class="text-[#0b2a4a] text-2xl font-black tracking-tighter uppercase drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)] mt-1">River Valley Metro</h1>
-      <p class="text-sky-700 font-bold text-[10px] uppercase tracking-[0.4em] mt-1">Official Transit Portal</p>
+      <p class="text-sky-700 font-bold text- uppercase tracking-[0.4em] mt-1">Official Transit Portal</p>
     </div>
     <div class="fade-up-delay mt-auto mb-10 flex flex-col items-center">
-      <p class="text-[#0b2a4a] text-[15px] font-extrabold tracking-wide text-center leading-relaxed max-w-[300px]">Go where you want to go<br>with <span class="text-sky-700">River Valley Metro</span>.</p>
+      <p class="text-[#0b2a4a] text- font-extrabold tracking-wide text-center leading-relaxed max-w-">Go where you want to go<br>with <span class="text-sky-700">River Valley Metro</span>.</p>
       <div class="loader-track"><div class="loader-progress"></div></div>
-      <p class="text-[#0b2a4a]/50 text-[9px] font-bold tracking-[0.3em] uppercase mt-3">LOADING • CONNECTING TO DISPATCH</p>
+      <p class="text-[#0b2a4a]/50 text- font-bold tracking-[0.3em] uppercase mt-3">LOADING • CONNECTING TO DISPATCH</p>
     </div>
   </div>
 </div>
@@ -171,24 +168,24 @@ body::before{
 <aside id="drawer">
   <div class="flex items-center gap-3 pb-4 border-b border-white/70">
     <div class="logo-box w-14 h-14 rounded-2xl p-1.5 shrink-0"><img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="Logo"></div>
-    <div><p class="font-black text-[15px] leading-tight text-[#0b2a4a]">River Valley Metro</p><p class="text-[9px] font-bold tracking-[0.25em] text-sky-700 uppercase">Official Transit Portal</p></div>
+    <div><p class="font-black text- leading-tight text-[#0b2a4a]">River Valley Metro</p><p class="text- font-bold tracking-[0.25em] text-sky-700 uppercase">Official Transit Portal</p></div>
   </div>
   <nav class="flex flex-col gap-2.5 mt-5">
-    <a href="./status.html" class="drawer-link">⚠ <span>Alerts</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
-    <a href="./map.html" class="drawer-link">🚌 <span>Find Bus</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
-    <a href="./midway.html" class="drawer-link">✈ <span>Midway</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
-    <a href="./notices.html" class="drawer-link active">📋 <span>Notices</span><span class="ml-auto text-[10px]">●</span></a>
-    <a href="./passes.html" class="drawer-link">🎫 <span>Passes</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
-    <a href="./weather.html" class="drawer-link">☁️ <span>Weather</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
+    <a href="./status.html" class="drawer-link">⚠ <span>Alerts</span><span class="ml-auto text- text-slate-400">→</span></a>
+    <a href="./map.html" class="drawer-link">🚌 <span>Find Bus</span><span class="ml-auto text- text-slate-400">→</span></a>
+    <a href="./midway.html" class="drawer-link">✈ <span>Midway</span><span class="ml-auto text- text-slate-400">→</span></a>
+    <a href="./notices.html" class="drawer-link active">📋 <span>Notices</span><span class="ml-auto text-">●</span></a>
+    <a href="./passes.html" class="drawer-link">🎫 <span>Passes</span><span class="ml-auto text- text-slate-400">→</span></a>
+    <a href="./weather.html" class="drawer-link">☁ <span>Weather</span><span class="ml-auto text- text-slate-400">→</span></a>
   </nav>
   <div class="mt-auto space-y-3">
     <a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
-    <a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text-[10px] font-bold tracking-widest text-sky-700 uppercase">rivervalleymetro.com ↗</a>
+    <a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text- font-bold tracking-widest text-sky-700 uppercase">rivervalleymetro.com ↗</a>
   </div>
 </aside>
 
 <div class="app-container" id="scrollContainer">
-  <div id="mainContent" class="opacity-0 transition-opacity duration-1000 p-6 pt-[76px] pb-10">
+  <div id="mainContent" class="opacity-0 transition-opacity duration-1000 p-6 pt- pb-10">
     <header class="text-center mb-6">
       <div class="flex justify-center mb-4">
         <div class="logo-box w-44 h-20 rounded-2xl border-2 border-white/80 p-2">
@@ -196,9 +193,9 @@ body::before{
         </div>
       </div>
       <h1 class="text-3xl font-black glow-text tracking-tight">River Valley Metro</h1>
-      <p class="text-sky-700 font-bold text-[10px] uppercase tracking-[0.4em]">Official Transit Portal</p>
-      <a href="https://www.rivervalleymetro.com" target="_blank" class="inline-block mt-3 text-[10px] text-sky-800/60 hover:text-sky-700 underline tracking-widest uppercase">Visit Website • rivervalleymetro.com</a>
-      <p id="todayLabel" class="mt-3 text-[10px] font-black tracking-[0.2em] text-sky-800 uppercase bg-white/60 border border-sky-200 inline-block px-3 py-1 rounded-full shadow-sm">—</p>
+      <p class="text-sky-700 font-bold text- uppercase tracking-[0.4em]">Official Transit Portal</p>
+      <a href="https://www.rivervalleymetro.com" target="_blank" class="inline-block mt-3 text- text-sky-800/60 hover:text-sky-700 underline tracking-widest uppercase">Visit Website • rivervalleymetro.com</a>
+      <p id="todayLabel" class="mt-3 text- font-black tracking-[0.2em] text-sky-800 uppercase bg-white/60 border border-sky-200 inline-block px-3 py-1 rounded-full shadow-sm">—</p>
     </header>
 
     <div id="liveServiceBanner" class="hidden mb-6" onclick="markSeenOnly()" title="Tap to mark as read - Only dispatch can remove this alert">
@@ -206,26 +203,26 @@ body::before{
         <div class="flex items-start gap-3">
           <div class="w-10 h-10 rounded-full bg-red-500/15 border border-red-300 flex items-center justify-center flex-shrink-0"><span class="text-red-600 text-lg">⚠</span></div>
           <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 mb-1"><span id="bannerRoute" class="bg-red-100 border border-red-200 text-red-700 px-2 py-0.5 rounded-full text-[9px] font-black tracking-widest">SYSTEM</span><span class="flex items-center gap-1.5 text-[9px] font-bold text-red-600 tracking-widest"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>LIVE FROM DISPATCH</span></div>
-            <h3 id="bannerTitle" class="text-[14px] font-black uppercase tracking-tight text-[#0b2a4a] leading-tight">Service Alert</h3>
-            <p id="bannerMessage" class="text-[12px] leading-relaxed text-slate-600 mt-1 font-medium">Details loading...</p>
-            <p id="bannerTime" class="text-[9px] text-slate-400 mt-2 font-bold uppercase tracking-widest">Just now</p>
+            <div class="flex items-center gap-2 mb-1"><span id="bannerRoute" class="bg-red-100 border border-red-200 text-red-700 px-2 py-0.5 rounded-full text- font-black tracking-widest">SYSTEM</span><span class="flex items-center gap-1.5 text- font-bold text-red-600 tracking-widest"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>LIVE FROM DISPATCH</span></div>
+            <h3 id="bannerTitle" class="text- font-black uppercase tracking-tight text-[#0b2a4a] leading-tight">Service Alert</h3>
+            <p id="bannerMessage" class="text- leading-relaxed text-slate-600 mt-1 font-medium">Details loading...</p>
+            <p id="bannerTime" class="text- text-slate-400 mt-2 font-bold uppercase tracking-widest">Just now</p>
           </div>
           <div class="w-7 h-7 rounded-full bg-red-500/10 border border-red-200 flex items-center justify-center"><span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span></div>
         </div>
       </div>
     </div>
 
-    <div id="rvmDebug" class="hidden glass-card rounded-[1.2rem] p-4 mb-4 text-left"><p class="text-[11px] font-black text-[#0b2a4a]">🔍 DEBUG — WHY SYSTEM NORMAL?</p><p id="rvmDebugText" class="text-[11px] text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap">Checking…</p><button onclick="location.reload()" class="mt-2 bg-[#0b2a4a] text-white text-[11px] font-bold px-3 py-2 rounded-full">Re-check now</button></div>
+    <div id="rvmDebug" class="hidden glass-card rounded-[1.2rem] p-4 mb-4 text-left"><p class="text- font-black text-[#0b2a4a]">🔍 DEBUG — WHY SYSTEM NORMAL?</p><p id="rvmDebugText" class="text- text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap">Checking…</p><button onclick="location.reload()" class="mt-2 bg-[#0b2a4a] text-white text- font-bold px-3 py-2 rounded-full">Re-check now</button></div>
     <div id="normalStatus" class="glass-card rounded-[1.8rem] p-4 mb-6 flex items-center gap-3">
       <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-300 flex items-center justify-center"><span class="text-emerald-600">✓</span></div>
-      <div class="flex-1 min-w-0"><h3 class="text-[13px] font-black uppercase tracking-tight text-[#0b2a4a]">System Normal</h3><p class="text-[11px] text-slate-500">All routes operating on schedule</p><p id="normalChecked" class="text-[9px] text-slate-400 mt-0.5 font-bold uppercase tracking-widest">Checking dispatch…</p></div>
+      <div class="flex-1 min-w-0"><h3 class="text- font-black uppercase tracking-tight text-[#0b2a4a]">System Normal</h3><p class="text- text-slate-500">All routes operating on schedule</p><p id="normalChecked" class="text- text-slate-400 mt-0.5 font-bold uppercase tracking-widest">Checking dispatch…</p></div>
       <div class="ml-auto"><span class="w-2 h-2 bg-emerald-500 rounded-full inline-block animate-pulse shadow-[0_0_8px_#22c55e]"></span></div>
     </div>
 
     <div class="space-y-6">
       <div class="glass-card p-6">
-        <h2 class="font-extrabold text-[#0b2a4a] mb-5 flex items-center justify-between">Local &amp; Metro Plus <span class="text-[9px] bg-sky-500/15 px-2 py-1 rounded text-sky-700 font-black">HOURS</span></h2>
+        <h2 class="font-extrabold text-[#0b2a4a] mb-5 flex items-center justify-between">Local &amp; Metro Plus <span class="text- bg-sky-500/15 px-2 py-1 rounded text-sky-700 font-black">HOURS</span></h2>
         <div class="space-y-2 text-sm">
           <div id="row-mon-fri" class="schedule-row flex justify-between items-center"><span class="text-slate-500 flex items-center">Mon – Fri <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">5:00A - 9:30P</span></div>
           <div id="row-sat" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Saturday <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">7:00A - 9:30P</span></div>
@@ -233,7 +230,7 @@ body::before{
         </div>
       </div>
       <div class="glass-card p-6">
-        <h2 class="font-extrabold text-[#0b2a4a] mb-5 flex items-center justify-between">Midway Commuter<span class="text-[9px] bg-indigo-500/15 px-2 py-1 rounded text-indigo-600 font-black">HOURS</span></h2>
+        <h2 class="font-extrabold text-[#0b2a4a] mb-5 flex items-center justify-between">Midway Commuter<span class="text- bg-indigo-500/15 px-2 py-1 rounded text-indigo-600 font-black">HOURS</span></h2>
         <div class="space-y-2 text-sm">
           <div id="row-mid-mon-fri" class="schedule-row flex justify-between items-center"><span class="text-slate-500 flex items-center">Mon – Fri <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">4:45A - 9:30P</span></div>
           <div id="row-mid-sat" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Saturday <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">7:00A - 9:30P</span></div>
@@ -241,16 +238,28 @@ body::before{
         </div>
       </div>
       <div class="glass-card p-5">
-        <h2 class="font-extrabold text-[#0b2a4a] mb-4 text-[13px] tracking-widest uppercase">Quick Links</h2>
-        <div class="grid grid-cols-2 gap-3 text-[11px]">
+        <h2 class="font-extrabold text-[#0b2a4a] mb-4 text- tracking-widest uppercase">Quick Links</h2>
+        <div class="grid grid-cols-2 gap-3 text-">
           <a href="https://www.rivervalleymetro.com" target="_blank" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">🌐 Website</a>
           <a href="./map.html" class="bg-sky-500/15 border border-sky-200 rounded-2xl p-4 font-bold text-sky-800">🚌 Find Bus</a>
           <a href="./status.html" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">⚠ Alerts</a>
           <a href="./midway.html" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">✈ Midway</a>
         </div>
       </div>
-      <div class="pt-2"><a href="tel:8159374287" class="flex items-center justify-center gap-3 bg-[#0b2a4a] text-white w-full py-5 rounded-[2rem] font-black active:scale-95 transition-all shadow-xl shadow-sky-900/20">📞 CALL DISPATCH • (815) 937-4287</a><p class="text-center text-[9px] text-sky-900/40 mt-3 tracking-[0.2em] uppercase">Official River Valley Metro App</p></div>
+      <div class="pt-2"><a href="tel:8159374287" class="flex items-center justify-center gap-3 bg-[#0b2a4a] text-white w-full py-5 rounded- font-black active:scale-95 transition-all shadow-xl shadow-sky-900/20">📞 CALL DISPATCH • (815) 937-4287</a><p class="text-center text- text-sky-900/40 mt-3 tracking-[0.2em] uppercase">Official River Valley Metro App</p></div>
     </div>
+  </div>
+</div>
+
+<!-- TOKEN TRANSIT POPUP -->
+<div id="tokenPopupOverlay" onclick="if(event.target===this) closeTokenPopup()">
+  <div id="tokenPopup">
+    <button id="tokenPopupClose" onclick="closeTokenPopup()" aria-label="Close">×</button>
+    <div style="font-size:42px; line-height:1;">🎫</div>
+    <h2 style="font-size:20px; font-weight:900; color:#0b2a4a; margin-top:10px; line-height:1.2;">Skip the line.<br>Ride with Token Transit.</h2>
+    <p style="font-size:13px; color:#475569; margin-top:10px; line-height:1.5;">Buy your River Valley Metro pass right on your phone — no cash, no paper ticket. Download the free <b style="color:#0b2a4a;">Token Transit</b> app to get started.</p>
+    <a id="tokenPopupBtn" href="https://tokentransit.com/riders/download" target="_blank" rel="noopener" onclick="closeTokenPopup()">⬇ DOWNLOAD TOKEN TRANSIT</a>
+    <button id="tokenPopupLater" onclick="closeTokenPopup()">Maybe later</button>
   </div>
 </div>
 
@@ -280,17 +289,13 @@ function parseAlert(raw){
   if(!raw) return null;
   let a;
   try{ a = typeof raw === 'string' ? JSON.parse(raw) : raw; }catch(e){
-    // plain text broadcast, e.g. "Detour on Main"
     const t = String(raw).trim();
     if(!t || t==='{}' || t==='[]' || t==='null') return null;
     return {title:'Service Alert', message:t, route:'SYSTEM', time:''};
   }
   if(!a) return null;
-  // --- Dispatch often saves an ARRAY of notices / a wrapper object ---
-  // e.g. [{...},{...}]  or  {activeBroadcast:{...}, hiddenBroadcast:{...}}  or  {broadcasts:[...]}  or {notices:[...]}
   if(Array.isArray(a)){
     if(a.length && typeof a[0]==='string'){ const t=a.join(' ').trim(); if(t) return {title:'Service Alert', message:t, route:'SYSTEM', time:''}; }
-    // pick first ACTIVE, not-expired, already-started item
     for(const item of a){ const p=parseAlert(item); if(p) return p; }
     return null;
   }
@@ -301,53 +306,42 @@ function parseAlert(raw){
   if(Array.isArray(a.broadcasts)){ for(const it of a.broadcasts){ const p=parseAlert(it); if(p) return p; } return null; }
   if(Array.isArray(a.notices)){ for(const it of a.notices){ const p=parseAlert(it); if(p) return p; } return null; }
   if(Array.isArray(a.alerts)){ for(const it of a.alerts){ const p=parseAlert(it); if(p) return p; } return null; }
-  // hidden / scheduled-only wrapper must NOT show on passenger side
   if(a.hiddenBroadcast && !a.activeBroadcast) return null;
   if(a.isHidden===true || a.hidden===true || a.visible===false || a.showOnPassenger===false) return null;
   if(a.cleared===true || a.active===false || a.status==='cleared' || a.status==='normal' || a.status==='hidden' || a.status==='scheduled') return null;
   const _badge=(a.badgeStatus||'').toString().toUpperCase();
   if(_badge==='ON TIME' || _badge==='SYSTEM NORMAL') return null;
-
-  // --- Field aliases dispatch actually uses ---
   const title = a.badgeStatus || a.title || a.heading || a.subject || a.name || 'Service Alert';
   const message = a.message || a.body || a.text || a.details || a.broadcastText || a.content || a.notice || a.description || a.msg || a.alert || a.broadcast || (typeof a.active==='string' ? a.active : '') || '';
   let route = a.route || a.routeNormalized || a.routeName || a.affectedRoute || a.routes || a.routeNames || 'SYSTEM';
   if(Array.isArray(route)) route = route.join(', ') || 'SYSTEM';
   const time = a.time || a.updatedAt || a.timestamp || a.createdAt || a.postedAt || a.date || '';
-
-  // --- Start / expire aliases dispatch uses: startDate / expireDate / endDate ---
   if(typeof a.startsAtTS==='number' && a.startsAtTS > Date.now()) return null;
   if(typeof a.expiresAtTS==='number' && a.expiresAtTS < Date.now()) return null;
   if(a.active===false) return null;
   const starts = a.startsAt || a.startDate || a.start || a.startTime || a.publishAt || null;
   if(starts){
     const s = new Date(starts).getTime();
-    if(!isNaN(s) && s > Date.now()) return null; // scheduled, not yet live
+    if(!isNaN(s) && s > Date.now()) return null;
   }
   const expires = a.expiresAt || a.expires || a.expireDate || a.expiry || a.endDate || a.end || a.endTime || null;
   if(expires){
     const e = new Date(expires).getTime();
-    if(!isNaN(e) && e < Date.now()) return null; // expired
+    if(!isNaN(e) && e < Date.now()) return null;
   }
-  // Empty object with no real message = no alert (old code never hit this because title defaulted)
   if(!String(message).trim() && !a.title && !a.heading && !a.subject) return null;
   return {title, message:String(message), route:String(route), time:String(time)};
 }
 function getActiveAlert(){
   const debug = new URLSearchParams(location.search).get('debug')==='1';
   const tried = [];
-  // 0) Firebase cache FIRST - this is where dispatch actually saves (alerts/ in RTDB)
   if(window._rvmFirebaseAlerts){ const a=parseAlert(window._rvmFirebaseAlerts); if(a) return a; }
-  // 1) in-memory
   if(window.RVM_ALERT){ const a=parseAlert(window.RVM_ALERT); if(a) return a; }
-  // 2) URL
   try{
     const q=new URLSearchParams(location.search);
     if(q.get('alert')){ const parts=q.get('alert').split('|'); return parseAlert({title:parts[0], message:parts[1]||'', route:parts[2]||'SYSTEM'}); }
     if(q.get('clearAlert')==='1') return null;
   }catch(e){}
-  // 3) BRUTE FORCE: scan EVERY key in localStorage + sessionStorage.
-  // Dispatch may use ANY key name - we no longer guess. If a value looks like an alert, use it.
   const scanStore = (store, storeName)=>{
     try{
       for(let i=0;i<store.length;i++){
@@ -356,7 +350,6 @@ function getActiveAlert(){
         const raw = store.getItem(key);
         if(!raw || raw==='null' || raw==='{}' || raw==='[]' || raw==='""') continue;
         tried.push(storeName+':'+key);
-        // Skip obviously unrelated keys (theme, etc) unless they contain alert words
         const low = raw.toLowerCase();
         const looksLikeAlert = /alert|broadcast|detour|notice|service|route|delay|closure|closed|reroute/.test(low) || key.toLowerCase().includes('rvm') || key.toLowerCase().includes('broadcast') || key.toLowerCase().includes('alert') || key.toLowerCase().includes('notice') || key.toLowerCase().includes('dispatch');
         if(!looksLikeAlert) continue;
@@ -371,11 +364,9 @@ function getActiveAlert(){
   found = scanStore(sessionStorage, 'sessionStorage');
   if(found) return found;
   if(debug) console.log('[RVM] No alert found. Keys checked:', tried);
-  // Expose for debug panel
   window._rvmTriedKeys = tried;
   return null;
 }
-// If dispatch uses BroadcastChannel to push alerts, listen for it
 try{
   const bc = new BroadcastChannel('rvm');
   bc.onmessage = (e)=>{ const a=parseAlert(e.data); if(a) showAlert(a); else updateSystemStatus(); };
@@ -419,15 +410,25 @@ function updateSystemStatus(){
   return a;
 }
 function markSeenOnly(){ const b=document.getElementById('liveServiceBanner'); if(b) b.style.opacity='0.6'; }
-// Expose for dispatch / console testing:
-//  setRVMAlert({title,message,route})  •  clearRVMAlert()
 window.setRVMAlert = function(a){ try{ localStorage.setItem('rvm_active_alert', JSON.stringify(a)); localStorage.removeItem('rvm_alert_cleared'); }catch(e){ window.RVM_ALERT=a; } updateSystemStatus(); };
 window.clearRVMAlert = function(){ try{ localStorage.removeItem('rvm_active_alert'); localStorage.removeItem('rvm_service_alert'); localStorage.removeItem('rvm_broadcast'); localStorage.removeItem('rvm_broadcasts'); localStorage.removeItem('rvm_notices'); localStorage.removeItem('rvm_alerts'); localStorage.removeItem('rvm_active_broadcast'); localStorage.setItem('rvm_alert_cleared','1'); }catch(e){} window.RVM_ALERT=null; updateSystemStatus(); };
-// Run on load, on storage change (dispatch updates in another tab), and poll every 10s
 document.addEventListener('DOMContentLoaded', updateSystemStatus);
 window.addEventListener('storage', (e)=>{ if(!e.key || e.key.startsWith('rvm_')) updateSystemStatus(); });
 setInterval(updateSystemStatus, 2000);
 updateSystemStatus();
+
+/* ===== TOKEN TRANSIT POPUP - SHOW AFTER 10 SECONDS ===== */
+function closeTokenPopup(){
+  var o = document.getElementById('tokenPopupOverlay');
+  if(o) o.classList.remove('show');
+  try{ sessionStorage.setItem('rvm_token_popup_shown','1'); }catch(e){}
+}
+function showTokenPopup(){
+  try{ if(sessionStorage.getItem('rvm_token_popup_shown')==='1') return; }catch(e){}
+  var o = document.getElementById('tokenPopupOverlay');
+  if(o) o.classList.add('show');
+}
+setTimeout(showTokenPopup, 10000);
 
 </script>
 
@@ -444,9 +445,7 @@ try{
   onValue(ref(db, 'alerts'), (snap)=>{
     const val = snap.val() || {};
     const entries = Object.entries(val);
-    // Same rules as dispatch render: active!==false, not expired, not not-started
     const live = entries.filter(([id,a]) => a && a.active!==false && !(a.expiresAtTS && Date.now()>a.expiresAtTS) && !(a.startsAtTS && Date.now()<a.startsAtTS));
-    // Newest first, skip ON TIME / System Normal placeholders
     live.sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
     const found = live.find(([id,a])=>{ const b=(a.badgeStatus||'').toString().toUpperCase(); return b!=='ON TIME' && b!=='SYSTEM NORMAL'; });
     window._rvmFirebaseAlerts = found ? found[1] : null;
