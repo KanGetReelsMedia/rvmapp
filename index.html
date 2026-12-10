@@ -1,46 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.json" />
+<meta name="apple-mobile-web-app-title" content="RVM" />
+<link rel="apple-touch-icon" href="/rvmapp/icon-192.png" />
+<link rel="manifest" href="/rvmapp/manifest.json" />
 <title>River Valley Metro | Premium - NOTICES</title>
+<script>(function(){try{var t=localStorage.getItem("rvm-notices-theme");if(t==="dark"||t==="dim"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { -webkit-text-size-adjust:100%; }
 body { font-family:'Plus Jakarta Sans',sans-serif; color:#0b2a4a; display:flex; justify-content:center; align-items:center; overflow:hidden; height:100dvh; background:linear-gradient(135deg,#ffffff 0%,#e0f2fe 22%,#bae6fd 42%,#dbeafe 62%,#eff6ff 80%,#ffffff 100%); background-size:300% 300%; animation:rvmWhiteBlueShift 14s ease-in-out infinite alternate; }
 @keyframes rvmWhiteBlueShift { 0%{background-position:0% 0%;} 50%{background-position:100% 50%;} 100%{background-position:0% 100%;} }
-body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(560px 380px at 12% 8%, rgba(147,197,253,.65), transparent 65%), radial-gradient(620px 420px at 88% 18%, rgba(255,255,255,.95), transparent 60%), radial-gradient(700px 460px at 50% 100%, rgba(125,211,252,.55), transparent 62%), radial-gradient(420px 300px at 85% 85%, rgba(191,219,254,.70), transparent 65%); background-size:130% 130%; animation:rvmBlobDrift 18s ease-in-out infinite alternate; }
+body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(560px 380px at 12% 8%, rgba(147,197,253,.65), transparent 65%), radial-gradient(620px 420px at 88% 18%, rgba(255,255,255,.95), transparent 60%), radial-gradient(700px 460px at 50% 100%, rgba(125,211,252,.55), transparent 62%), radial-gradient(420px 300px at 85% 85%, rgba(191,219,254,.70), transparent 65%); background-size:130% 130%; animation:rvmBlobDrift 18s ease-in-out infinite alternate; will-change:background-position,opacity; }
 @keyframes rvmBlobDrift { 0%{background-position:0% 0%,100% 0%,50% 100%,100% 100%;opacity:.95;} 100%{background-position:20% 15%,80% 20%,45% 85%,75% 80%;opacity:1;} }
 #canvas { position:fixed; inset:0; width:100%; height:100%; z-index:0; }
-.app-container { position:relative; width:100vw; height:100dvh; max-width:430px; z-index:10; overflow-y:auto; scrollbar-width:none; background:rgba(219,238,255,0.35); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); scroll-behavior:smooth; }
+.app-container { position:relative; width:100vw; height:100dvh; max-width:430px; z-index:10; overflow-y:auto; scrollbar-width:none; background:rgba(219,238,255,0.35); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); scroll-behavior:smooth; overscroll-behavior:contain; transform:translateZ(0); }
 .app-container::-webkit-scrollbar { display:none; }
 #app, .software-window, #splashContent, main, header, footer { position:relative; z-index:1; }
+a, button { touch-action:manipulation; }
 
 /* --- SPLASH --- */
-#splash { position:fixed; inset:0; background:linear-gradient(180deg,#bfe0ff 0%,#d9ecff 38%,#eef7ff 68%,#ffffff 100%); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:10000; transition:all .8s cubic-bezier(.4,0,.2,1); overflow:visible; }
+#splash { position:fixed; inset:0; background:linear-gradient(180deg,#bfe0ff 0%,#d9ecff 38%,#eef7ff 68%,#ffffff 100%); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:10000; transition:opacity .8s cubic-bezier(.4,0,.2,1); overflow:visible; will-change:opacity; }
 #splashBg { position:absolute; inset:0; background-image:url('https://alchetron.com/cdn/river-valley-metro-mass-transit-district-89a6b261-79cc-4ec1-882a-41fbf8b47f2-resize-750.jpeg'); background-size:cover; background-position:center; filter:brightness(1.05) saturate(.9); opacity:.28; }
 #splashOverlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(191,224,255,.25) 0%, rgba(217,236,255,.45) 45%, rgba(238,247,255,.92) 100%); backdrop-filter:blur(2px); }
 #splashContent { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:1rem 1rem calc(env(safe-area-inset-bottom) + 1rem); width:100%; height:100%; overflow:visible; }
 .loader-track { width:140px; height:4px; background:rgba(11,42,74,.12); border-radius:9999px; overflow:hidden; margin-top:24px; }
-.loader-progress { width:40%; height:100%; background:#0ea5e9; border-radius:9999px; animation:loading 1.5s infinite ease-in-out; box-shadow:0 0 12px #38bdf8; }
+.loader-progress { width:40%; height:100%; background:#0ea5e9; border-radius:9999px; animation:loading 1.5s infinite ease-in-out; box-shadow:0 0 12px #38bdf8; will-change:transform; }
 @keyframes loading { 0%{transform:translateX(-100%);} 100%{transform:translateX(350%);} }
 @keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
 .fade-up { animation:fadeUp .8s ease-out forwards; }
 .fade-up-delay { animation:fadeUp .8s ease-out .3s forwards; opacity:0; }
 
 /* --- GLASS --- */
-.glass-card { background:rgba(255,255,255,.55); backdrop-filter:blur(22px) saturate(1.5); -webkit-backdrop-filter:blur(22px) saturate(1.5); border:1px solid rgba(255,255,255,.85); border-radius:2.5rem; box-shadow:0 12px 32px rgba(59,130,246,.14), inset 0 1px 0 rgba(255,255,255,.9); }
-.glass-strong { background:rgba(255,255,255,.72); backdrop-filter:blur(24px) saturate(1.6); -webkit-backdrop-filter:blur(24px) saturate(1.6); border:1px solid rgba(255,255,255,.9); box-shadow:0 16px 40px rgba(14,165,233,.18), inset 0 1px 0 #fff; }
+.glass-card { background:rgba(255,255,255,.55); backdrop-filter:blur(22px) saturate(1.5); -webkit-backdrop-filter:blur(22px) saturate(1.5); border:1px solid rgba(255,255,255,.85); border-radius:2.5rem; box-shadow:0 12px 32px rgba(59,130,246,.14), inset 0 1px 0 rgba(255,255,255,.9); transform:translateZ(0); }
 .glow-text { background:linear-gradient(135deg,#0b2a4a 0%,#0369a1 55%,#0ea5e9 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
 .service-alert { background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(254,226,226,.65)); border:1px solid rgba(239,68,68,.28); box-shadow:0 12px 28px rgba(239,68,68,.12); }
 @keyframes slideDown { from{opacity:0;transform:translateY(-20px);} to{opacity:1;transform:translateY(0);} }
 .slide-down { animation:slideDown .4s ease-out; }
-.schedule-row { transition:all .3s ease; border-radius:.9rem; padding:.55rem .7rem; margin:0 -.7rem; }
+.schedule-row { transition:transform .3s ease, background .3s ease, box-shadow .3s ease; border-radius:.9rem; padding:.55rem .7rem; margin:0 -.7rem; }
 .schedule-row.today { background:linear-gradient(135deg, rgba(14,165,233,.22), rgba(255,255,255,.6)); border:1px solid rgba(14,165,233,.45); box-shadow:0 0 20px rgba(14,165,233,.22), inset 0 1px 0 #fff; transform:scale(1.02); }
 .schedule-row.today span:first-child { color:#0b2a4a !important; font-weight:800; }
 .schedule-row.today span:last-child { color:#0369a1 !important; }
@@ -59,13 +66,13 @@ body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:no
 
 /* Hamburger + Drawer */
 #hamburgerBtn { position:fixed; top:calc(env(safe-area-inset-top) + 14px); left:14px; z-index:9998; width:48px; height:48px; border-radius:9999px; background:rgba(255,255,255,.75); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.9); box-shadow:0 10px 24px rgba(2,132,199,.22), inset 0 1px 0 #fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; cursor:pointer; }
-#hamburgerBtn span { display:block; width:20px; height:2.5px; border-radius:999px; background:#0b2a4a; transition:.3s; }
+#hamburgerBtn span { display:block; width:20px; height:2.5px; border-radius:999px; background:#0b2a4a; transition:transform .3s ease, opacity .3s ease; }
 #hamburgerBtn.open span:nth-child(1) { transform:translateY(7.5px) rotate(45deg); }
 #hamburgerBtn.open span:nth-child(2) { opacity:0; }
 #hamburgerBtn.open span:nth-child(3) { transform:translateY(-7.5px) rotate(-45deg); }
-#drawerOverlay { position:fixed; inset:0; background:rgba(11,42,74,.28); backdrop-filter:blur(3px); z-index:9990; opacity:0; pointer-events:none; transition:.3s; }
+#drawerOverlay { position:fixed; inset:0; background:rgba(11,42,74,.28); backdrop-filter:blur(3px); z-index:9990; opacity:0; pointer-events:none; transition:opacity .3s ease; }
 #drawerOverlay.show { opacity:1; pointer-events:auto; }
-#drawer { position:fixed; top:0; left:0; height:100dvh; width:min(300px,84vw); z-index:9995; background:rgba(219,238,255,.82); backdrop-filter:blur(28px) saturate(1.6); -webkit-backdrop-filter:blur(28px) saturate(1.6); border-right:1px solid rgba(255,255,255,.9); box-shadow:20px 0 50px rgba(2,132,199,.18); transform:translateX(-105%); transition:transform .38s cubic-bezier(.2,.9,.25,1); display:flex; flex-direction:column; padding:22px 18px calc(env(safe-area-inset-bottom) + 18px); }
+#drawer { position:fixed; top:0; left:0; height:100dvh; width:min(300px,84vw); z-index:9995; background:rgba(219,238,255,.82); backdrop-filter:blur(28px) saturate(1.6); -webkit-backdrop-filter:blur(28px) saturate(1.6); border-right:1px solid rgba(255,255,255,.9); box-shadow:20px 0 50px rgba(2,132,199,.18); transform:translateX(-105%); transition:transform .38s cubic-bezier(.2,.9,.25,1); display:flex; flex-direction:column; padding:22px 18px calc(env(safe-area-inset-bottom) + 18px); will-change:transform; }
 #drawer.show { transform:translateX(0); }
 .drawer-link { display:flex; align-items:center; gap:12px; padding:14px 14px; border-radius:18px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.9); box-shadow:inset 0 1px 0 #fff, 0 6px 16px rgba(2,132,199,.08); font-weight:800; font-size:13px; color:#0b2a4a; text-decoration:none; }
 .drawer-link.active { background:#0284c7; color:#fff; border-color:#0284c7; box-shadow:0 10px 22px rgba(2,132,199,.35); }
@@ -77,6 +84,37 @@ body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:no
 #liveServiceBanner:not(.hidden) .service-alert { animation:rvmAlertPulse 2s ease-in-out infinite; }
 #liveServiceBanner:not(.hidden) .service-alert > div > div:first-child { animation:rvmAlertRing 1.8s ease-out infinite; }
 #liveServiceBanner:not(.hidden) #bannerRoute { animation:rvmAlertRing 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { body, body::before, .loader-progress, .fade-up, .fade-up-delay, .slide-down, .schedule-row.today .today-badge, #liveServiceBanner:not(.hidden) .service-alert, #liveServiceBanner:not(.hidden) .service-alert > div > div:first-child, #liveServiceBanner:not(.hidden) #bannerRoute { animation:none !important; } #splash, #drawer, #drawerOverlay, #hamburgerBtn span, .schedule-row { transition:none !important; } }
+
+/* --- LIGHT / DIM / DARK THEME --- */
+:root,[data-theme="light"]{color-scheme:light;--ink:#0b2a4a;--muted:#64748b;--muted2:#94a3b8;--accent:#0369a1;--card:rgba(255,255,255,.55);--card-border:rgba(255,255,255,.85);--chip:rgba(255,255,255,.70);--pill:rgba(255,255,255,.60);--drawer-bg:rgba(219,238,255,.82);--drawer-border:rgba(255,255,255,.9);--link-bg:rgba(255,255,255,.62);--link-border:rgba(255,255,255,.9);--cta:#0b2a4a;--cta-text:#fff;--today-bg:rgba(255,255,255,.6);}
+[data-theme="dim"]{color-scheme:dark;--ink:#e2e8f0;--muted:#94a3b8;--muted2:#64748b;--accent:#7dd3fc;--card:rgba(30,41,59,.72);--card-border:rgba(255,255,255,.14);--chip:rgba(255,255,255,.07);--pill:rgba(255,255,255,.08);--drawer-bg:rgba(30,41,59,.92);--drawer-border:rgba(255,255,255,.14);--link-bg:rgba(255,255,255,.07);--link-border:rgba(255,255,255,.12);--cta:#e0f2fe;--cta-text:#0b2a4a;--today-bg:rgba(255,255,255,.08);}
+[data-theme="dark"]{color-scheme:dark;--ink:#f8fafc;--muted:#94a3b8;--muted2:#64748b;--accent:#7dd3fc;--card:rgba(15,23,42,.72);--card-border:rgba(255,255,255,.14);--chip:rgba(255,255,255,.07);--pill:rgba(255,255,255,.08);--drawer-bg:rgba(15,23,42,.94);--drawer-border:rgba(255,255,255,.14);--link-bg:rgba(255,255,255,.07);--link-border:rgba(255,255,255,.12);--cta:#e0f2fe;--cta-text:#0b2a4a;--today-bg:rgba(255,255,255,.08);}
+.rvm-ink{color:var(--ink)!important}.rvm-muted{color:var(--muted)!important}.rvm-muted2{color:var(--muted2)!important}.rvm-accent{color:var(--accent)!important}
+.rvm-chip{background:var(--chip)!important;border-color:var(--card-border)!important;color:var(--ink)!important}.rvm-pill{background:var(--pill)!important}
+.rvm-cta{background:var(--cta)!important;color:var(--cta-text)!important;border-color:var(--cta)!important}
+[data-theme="dim"] body,[data-theme="dark"] body{color:var(--ink)}
+[data-theme="dim"] body{background:linear-gradient(135deg,#1e293b 0%,#334155 50%,#0f172a 100%)}
+[data-theme="dark"] body{background:linear-gradient(135deg,#020617 0%,#0f172a 50%,#000 100%)}
+[data-theme="dim"] body::before,[data-theme="dark"] body::before{opacity:.30}
+[data-theme="dim"] .app-container,[data-theme="dark"] .app-container{background:rgba(15,23,42,.25)}
+[data-theme="dim"] .glass-card,[data-theme="dark"] .glass-card{background:var(--card);border-color:var(--card-border);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-theme="dim"] .glow-text,[data-theme="dark"] .glow-text{background:linear-gradient(135deg,#e0f2fe 0%,#7dd3fc 55%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+[data-theme="dim"] #drawer,[data-theme="dark"] #drawer{background:var(--drawer-bg);border-color:var(--drawer-border)}
+[data-theme="dim"] .drawer-link,[data-theme="dark"] .drawer-link{background:var(--link-bg);border-color:var(--link-border);color:var(--ink);box-shadow:none}
+[data-theme="dim"] #hamburgerBtn,[data-theme="dark"] #hamburgerBtn{background:rgba(15,23,42,.85);border-color:rgba(255,255,255,.2)}
+[data-theme="dim"] #hamburgerBtn span,[data-theme="dark"] #hamburgerBtn span{background:#e2e8f0}
+[data-theme="dim"] .schedule-row.today,[data-theme="dark"] .schedule-row.today{background:linear-gradient(135deg,rgba(14,165,233,.28),rgba(255,255,255,.08));border-color:rgba(14,165,233,.5);box-shadow:0 0 20px rgba(14,165,233,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-theme="dim"] .schedule-row.today span:first-child,[data-theme="dark"] .schedule-row.today span:first-child{color:#e0f2fe!important}
+[data-theme="dim"] .schedule-row.today span:last-child,[data-theme="dark"] .schedule-row.today span:last-child{color:#7dd3fc!important}
+[data-theme="dim"] .service-alert,[data-theme="dark"] .service-alert{background:linear-gradient(135deg,rgba(69,10,10,.7),rgba(127,29,29,.55))}
+[data-theme="dim"] #splash{background:linear-gradient(180deg,#1e293b 0%,#0f172a 55%,#020617 100%)}
+[data-theme="dark"] #splash{background:linear-gradient(180deg,#020617 0%,#0f172a 60%,#000 100%)}
+[data-theme="dim"] #splashOverlay,[data-theme="dark"] #splashOverlay{background:linear-gradient(180deg,rgba(30,41,59,.25) 0%,rgba(15,23,42,.45) 45%,rgba(2,6,23,.92) 100%)}
+.theme-switch{display:inline-flex;gap:2px;padding:3px;border-radius:9999px;background:var(--card);border:1px solid var(--card-border)}
+.theme-switch button{border:0;background:transparent;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:9999px;cursor:pointer}
+.theme-switch button[aria-pressed="true"]{background:#0b2a4a;color:#fff}
+[data-theme="dim"] .theme-switch button[aria-pressed="true"],[data-theme="dark"] .theme-switch button[aria-pressed="true"]{background:#e0f2fe;color:#0b2a4a}
 </style>
 </head>
 <body>
@@ -89,7 +127,7 @@ body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:no
   <div id="splashContent">
     <div class="fade-up flex flex-col items-center">
       <div class="logo-box w-48 h-24 mx-auto rounded-[1.5rem] p-3 mb-2 border-2 border-white/80 shrink-0">
-        <img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="River Valley Metro logo" />
+        <img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="River Valley Metro logo" loading="eager" decoding="async" fetchpriority="high" />
       </div>
       <div class="rvm-wrap" aria-label="RVM App">
         <svg class="rvm-svg" viewBox="0 0 960 200" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid meet">
@@ -102,13 +140,13 @@ body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:no
           <circle class="rvm-dot" cx="935" cy="145" r="7"/>
         </svg>
       </div>
-      <h1 class="text-[#0b2a4a] text-2xl font-black tracking-tighter uppercase drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)] mt-1">River Valley Metro</h1>
-      <p class="text-sky-700 font-bold text-[10px] uppercase tracking-[0.4em] mt-1">Official Transit Portal</p>
+      <h1 class="rvm-ink text-2xl font-black tracking-tighter uppercase drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)] mt-1">River Valley Metro</h1>
+      <p class="rvm-accent font-bold text-[10px] uppercase tracking-[0.4em] mt-1">Official Transit Portal</p>
     </div>
     <div class="fade-up-delay mt-auto mb-10 flex flex-col items-center">
-      <p class="text-[#0b2a4a] text-[15px] font-extrabold tracking-wide text-center leading-relaxed max-w-[300px]">Go where you want to go<br />with <span class="text-sky-700">River Valley Metro</span>.</p>
+      <p class="rvm-ink text-[15px] font-extrabold tracking-wide text-center leading-relaxed max-w-[300px]">Go where you want to go<br />with <span class="rvm-accent">River Valley Metro</span>.</p>
       <div class="loader-track"><div class="loader-progress"></div></div>
-      <p class="text-[#0b2a4a]/50 text-[9px] font-bold tracking-[0.3em] uppercase mt-3">LOADING •please one moment</p>
+      <p class="rvm-ink/50 text-[9px] font-bold tracking-[0.3em] uppercase mt-3">LOADING •please one moment</p>
     </div>
   </div>
 </div>
@@ -118,20 +156,20 @@ body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:no
 <div id="drawerOverlay" onclick="toggleDrawer(false)"></div>
 <aside id="drawer">
   <div class="flex items-center gap-3 pb-4 border-b border-white/70">
-    <div class="logo-box w-14 h-14 rounded-2xl p-1.5 shrink-0"><img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="Logo" /></div>
-    <div><p class="font-black text-[15px] leading-tight text-[#0b2a4a]">River Valley Metro</p><p class="text-[9px] font-bold tracking-[0.25em] text-sky-700 uppercase">Official Transit Portal</p></div>
+    <div class="logo-box w-14 h-14 rounded-2xl p-1.5 shrink-0"><img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="Logo" loading="lazy" decoding="async" /></div>
+    <div><p class="font-black text-[15px] leading-tight rvm-ink">River Valley Metro</p><p class="text-[9px] font-bold tracking-[0.25em] rvm-accent uppercase">Official Transit Portal</p></div>
   </div>
   <nav class="flex flex-col gap-2.5 mt-5">
-    <a href="./status.html" class="drawer-link">⚠ <span>Alerts</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
-    <a href="./map.html" class="drawer-link">🚌 <span>Find Bus</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
-    <a href="./midway.html" class="drawer-link">✈ <span>Midway</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
+    <a href="./status.html" class="drawer-link">⚠ <span>Alerts</span><span class="ml-auto text-[10px] rvm-muted2">→</span></a>
+    <a href="./map.html" class="drawer-link">🚌 <span>Find Bus</span><span class="ml-auto text-[10px] rvm-muted2">→</span></a>
+    <a href="./midway.html" class="drawer-link">✈ <span>Midway</span><span class="ml-auto text-[10px] rvm-muted2">→</span></a>
     <a href="./notices.html" class="drawer-link active" aria-current="page">📋 <span>Notices</span><span class="ml-auto text-[10px]">●</span></a>
-    <a href="./passes.html" class="drawer-link">🎫 <span>Passes</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
-    <a href="./weather.html" class="drawer-link">☁ <span>Weather</span><span class="ml-auto text-[10px] text-slate-400">→</span></a>
+    <a href="./passes.html" class="drawer-link">🎫 <span>Passes</span><span class="ml-auto text-[10px] rvm-muted2">→</span></a>
+    <a href="./weather.html" class="drawer-link">☁ <span>Weather</span><span class="ml-auto text-[10px] rvm-muted2">→</span></a>
   </nav>
   <div class="mt-auto space-y-3">
-    <a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
-    <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="block text-center text-[10px] font-bold tracking-widest text-sky-700 uppercase">rivervalleymetro.com ↗</a>
+    <a href="tel:8159374287" class="drawer-link justify-center rvm-cta rvm-cta-text !border-[#0b2a4a]">📞 CALL DISPATCH</a>
+    <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="block text-center text-[10px] font-bold tracking-widest rvm-accent uppercase">rivervalleymetro.com ↗</a>
   </div>
 </aside>
 
@@ -140,13 +178,14 @@ body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:no
     <header class="text-center mb-6">
       <div class="flex justify-center mb-4">
         <div class="logo-box w-44 h-20 rounded-2xl border-2 border-white/80 p-2">
-          <img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="River Valley Metro logo" />
+          <img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="River Valley Metro logo" loading="lazy" decoding="async" />
         </div>
       </div>
       <h1 class="text-3xl font-black glow-text tracking-tight">River Valley Metro</h1>
-      <p class="text-sky-700 font-bold text-[10px] uppercase tracking-[0.4em]">Official Transit Portal</p>
-      <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="inline-block mt-3 text-[10px] text-sky-800/60 hover:text-sky-700 underline tracking-widest uppercase">Visit Website • rivervalleymetro.com</a>
-      <p id="todayLabel" class="mt-3 text-[10px] font-black tracking-[0.2em] text-sky-800 uppercase bg-white/60 border border-sky-200 inline-block px-3 py-1 rounded-full shadow-sm">—</p>
+      <p class="rvm-accent font-bold text-[10px] uppercase tracking-[0.4em]">Official Transit Portal</p>
+      <div class="mt-4"><div class="theme-switch" role="group" aria-label="Theme"><button type="button" data-theme-choice="light" aria-pressed="true" onclick="setTheme('light')">☀ Light</button><button type="button" data-theme-choice="dim" aria-pressed="false" onclick="setTheme('dim')">🌤 Dim</button><button type="button" data-theme-choice="dark" aria-pressed="false" onclick="setTheme('dark')">🌙 Dark</button></div></div>
+      <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="inline-block mt-3 text-[10px] rvm-accent/60 hover:rvm-accent underline tracking-widest uppercase">Visit Website • rivervalleymetro.com</a>
+      <p id="todayLabel" class="mt-3 text-[10px] font-black tracking-[0.2em] rvm-accent uppercase rvm-pill border border-sky-200 inline-block px-3 py-1 rounded-full shadow-sm">—</p>
     </header>
 
     <div id="liveServiceBanner" class="hidden mb-6" onclick="markSeenOnly()" title="Tap to mark as read - Only dispatch can remove this alert">
@@ -155,49 +194,49 @@ body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:no
           <div class="w-10 h-10 rounded-full bg-red-500/15 border border-red-300 flex items-center justify-center flex-shrink-0"><span class="text-red-600 text-lg">⚠</span></div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 mb-1"><span id="bannerRoute" class="bg-red-100 border border-red-200 text-red-700 px-2 py-0.5 rounded-full text-[9px] font-black tracking-widest">SYSTEM</span><span class="flex items-center gap-1.5 text-[9px] font-bold text-red-600 tracking-widest"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>LIVE FROM DISPATCH</span></div>
-            <h3 id="bannerTitle" class="text-[14px] font-black uppercase tracking-tight text-[#0b2a4a] leading-tight">Service Alert</h3>
-            <p id="bannerMessage" class="text-[12px] leading-relaxed text-slate-600 mt-1 font-medium">Details loading...</p>
-            <p id="bannerTime" class="text-[9px] text-slate-400 mt-2 font-bold uppercase tracking-widest">Just now</p>
+            <h3 id="bannerTitle" class="text-[14px] font-black uppercase tracking-tight rvm-ink leading-tight">Service Alert</h3>
+            <p id="bannerMessage" class="text-[12px] leading-relaxed rvm-muted mt-1 font-medium">Details loading...</p>
+            <p id="bannerTime" class="text-[9px] rvm-muted2 mt-2 font-bold uppercase tracking-widest">Just now</p>
           </div>
           <div class="w-7 h-7 rounded-full bg-red-500/10 border border-red-200 flex items-center justify-center"><span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span></div>
         </div>
       </div>
     </div>
 
-    <div id="rvmDebug" class="hidden glass-card rounded-[1.2rem] p-4 mb-4 text-left"><p class="text-[11px] font-black text-[#0b2a4a]">🔍 DEBUG — WHY SYSTEM NORMAL?</p><p id="rvmDebugText" class="text-[11px] text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap">Checking…</p><button type="button" onclick="location.reload()" class="mt-2 bg-[#0b2a4a] text-white text-[11px] font-bold px-3 py-2 rounded-full">Re-check now</button></div>
+    <div id="rvmDebug" class="hidden glass-card rounded-[1.2rem] p-4 mb-4 text-left"><p class="text-[11px] font-black rvm-ink">🔍 DEBUG — WHY SYSTEM NORMAL?</p><p id="rvmDebugText" class="text-[11px] rvm-muted mt-1 leading-relaxed whitespace-pre-wrap">Checking…</p><button type="button" onclick="location.reload()" class="mt-2 rvm-cta rvm-cta-text text-[11px] font-bold px-3 py-2 rounded-full">Re-check now</button></div>
     <div id="normalStatus" class="glass-card rounded-[1.8rem] p-4 mb-6 flex items-center gap-3">
       <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-300 flex items-center justify-center"><span class="text-emerald-600">✓</span></div>
-      <div class="flex-1 min-w-0"><h3 class="text-[13px] font-black uppercase tracking-tight text-[#0b2a4a]">System Normal</h3><p class="text-[11px] text-slate-500">All routes operating on schedule</p><p id="normalChecked" class="text-[9px] text-slate-400 mt-0.5 font-bold uppercase tracking-widest">Checking dispatch…</p></div>
+      <div class="flex-1 min-w-0"><h3 class="text-[13px] font-black uppercase tracking-tight rvm-ink">System Normal</h3><p class="text-[11px] rvm-muted">All routes operating on schedule</p><p id="normalChecked" class="text-[9px] rvm-muted2 mt-0.5 font-bold uppercase tracking-widest">Checking dispatch…</p></div>
       <div class="ml-auto"><span class="w-2 h-2 bg-emerald-500 rounded-full inline-block animate-pulse shadow-[0_0_8px_#22c55e]"></span></div>
     </div>
 
     <div class="space-y-6">
       <div class="glass-card p-6">
-        <h2 class="font-extrabold text-[#0b2a4a] mb-5 flex items-center justify-between">Local &amp; Metro Plus <span class="text-[9px] bg-sky-500/15 px-2 py-1 rounded text-sky-700 font-black">HOURS</span></h2>
+        <h2 class="font-extrabold rvm-ink mb-5 flex items-center justify-between">Local &amp; Metro Plus <span class="text-[9px] bg-sky-500/15 px-2 py-1 rounded rvm-accent font-black">HOURS</span></h2>
         <div class="space-y-2 text-sm">
-          <div id="row-mon-fri" class="schedule-row flex justify-between items-center"><span class="text-slate-500 flex items-center">Mon – Fri <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">5:00A - 9:30P</span></div>
-          <div id="row-sat" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Saturday <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">7:00A - 9:30P</span></div>
-          <div id="row-sun" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Sun / Holiday <span class="today-badge">TODAY</span></span><span class="font-bold text-sky-700">8:00A - 4:00P</span></div>
+          <div id="row-mon-fri" class="schedule-row flex justify-between items-center"><span class="rvm-muted flex items-center">Mon – Fri <span class="today-badge">TODAY</span></span><span class="font-bold rvm-ink">5:00A - 9:30P</span></div>
+          <div id="row-sat" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="rvm-muted flex items-center">Saturday <span class="today-badge">TODAY</span></span><span class="font-bold rvm-ink">7:00A - 9:30P</span></div>
+          <div id="row-sun" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="rvm-muted flex items-center">Sun / Holiday <span class="today-badge">TODAY</span></span><span class="font-bold rvm-accent">8:00A - 4:00P</span></div>
         </div>
       </div>
       <div class="glass-card p-6">
-        <h2 class="font-extrabold text-[#0b2a4a] mb-5 flex items-center justify-between">Midway Commuter<span class="text-[9px] bg-indigo-500/15 px-2 py-1 rounded text-indigo-600 font-black">HOURS</span></h2>
+        <h2 class="font-extrabold rvm-ink mb-5 flex items-center justify-between">Midway Commuter<span class="text-[9px] bg-indigo-500/15 px-2 py-1 rounded text-indigo-600 font-black">HOURS</span></h2>
         <div class="space-y-2 text-sm">
-          <div id="row-mid-mon-fri" class="schedule-row flex justify-between items-center"><span class="text-slate-500 flex items-center">Mon – Fri <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">4:45A - 9:30P</span></div>
-          <div id="row-mid-sat" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Saturday <span class="today-badge">TODAY</span></span><span class="font-bold text-[#0b2a4a]">7:00A - 9:30P</span></div>
-          <div id="row-mid-sun" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="text-slate-500 flex items-center">Sun / Holiday <span class="today-badge">TODAY</span></span><span class="font-bold text-indigo-600">8:00A - 6:40P</span></div>
+          <div id="row-mid-mon-fri" class="schedule-row flex justify-between items-center"><span class="rvm-muted flex items-center">Mon – Fri <span class="today-badge">TODAY</span></span><span class="font-bold rvm-ink">4:45A - 9:30P</span></div>
+          <div id="row-mid-sat" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="rvm-muted flex items-center">Saturday <span class="today-badge">TODAY</span></span><span class="font-bold rvm-ink">7:00A - 9:30P</span></div>
+          <div id="row-mid-sun" class="schedule-row flex justify-between items-center border-t border-white/70 pt-3"><span class="rvm-muted flex items-center">Sun / Holiday <span class="today-badge">TODAY</span></span><span class="font-bold text-indigo-600">8:00A - 6:40P</span></div>
         </div>
       </div>
       <div class="glass-card p-5">
-        <h2 class="font-extrabold text-[#0b2a4a] mb-4 text-[13px] tracking-widest uppercase">Quick Links</h2>
+        <h2 class="font-extrabold rvm-ink mb-4 text-[13px] tracking-widest uppercase">Quick Links</h2>
         <div class="grid grid-cols-2 gap-3 text-[11px]">
-          <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">🌐 Website</a>
-          <a href="./map.html" class="bg-sky-500/15 border border-sky-200 rounded-2xl p-4 font-bold text-sky-800">🚌 Find Bus</a>
-          <a href="./status.html" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">⚠ Alerts</a>
-          <a href="./midway.html" class="bg-white/70 border border-white rounded-2xl p-4 font-bold text-[#0b2a4a] shadow-sm">✈ Midway</a>
+          <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="rvm-chip border border-white rounded-2xl p-4 font-bold rvm-ink shadow-sm">🌐 Website</a>
+          <a href="./map.html" class="bg-sky-500/15 border border-sky-200 rounded-2xl p-4 font-bold rvm-accent">🚌 Find Bus</a>
+          <a href="./status.html" class="rvm-chip border border-white rounded-2xl p-4 font-bold rvm-ink shadow-sm">⚠ Alerts</a>
+          <a href="./midway.html" class="rvm-chip border border-white rounded-2xl p-4 font-bold rvm-ink shadow-sm">✈ Midway</a>
         </div>
       </div>
-      <div class="pt-2"><a href="tel:8159374287" class="flex items-center justify-center gap-3 bg-[#0b2a4a] text-white w-full py-5 rounded-[2rem] font-black active:scale-95 transition-all shadow-xl shadow-sky-900/20">📞 CALL DISPATCH • (815) 937-4287</a><p class="text-center text-[9px] text-sky-900/40 mt-3 tracking-[0.2em] uppercase">Official River Valley Metro App</p></div>
+      <div class="pt-2"><a href="tel:8159374287" class="flex items-center justify-center gap-3 rvm-cta rvm-cta-text w-full py-5 rounded-[2rem] font-black active:scale-95 transition-all shadow-xl shadow-sky-900/20">📞 CALL DISPATCH • (815) 937-4287</a><p class="text-center text-[9px] rvm-muted2 mt-3 tracking-[0.2em] uppercase">Official River Valley Metro App</p></div>
     </div>
   </div>
 </div>
@@ -212,13 +251,14 @@ function resizeCanvas() {
 }
 resizeCanvas();
 addEventListener('resize', resizeCanvas);
-(function draw() {
+function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  g.addColorStop(0, '#bfe0ff'); g.addColorStop(.5, '#d9ecff'); g.addColorStop(1, '#eef7ff');
+  var th=document.documentElement.getAttribute('data-theme')||'light'; if(th==='dark'){g.addColorStop(0,'#020617');g.addColorStop(.5,'#0f172a');g.addColorStop(1,'#000');} else if(th==='dim'){g.addColorStop(0,'#1e293b');g.addColorStop(.5,'#334155');g.addColorStop(1,'#0f172a');} else {g.addColorStop(0,'#bfe0ff');g.addColorStop(.5,'#d9ecff');g.addColorStop(1,'#eef7ff');}
   ctx.fillStyle = g; ctx.fillRect(0, 0, canvas.width, canvas.height);
   stars.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,' + s.o + ')'; ctx.fill(); });
-})();
+}
+draw();
 
 (function () {
   const paths = document.querySelectorAll('.rvm-svg .rvm-letter');
@@ -228,6 +268,10 @@ addEventListener('resize', resizeCanvas);
   tl.to(paths, { strokeDashoffset: 0, duration: .55, stagger: .18, ease: 'power2.out' })
     .fromTo(dots, { scale: 0, transformOrigin: 'center' }, { scale: 1, duration: .35, stagger: .12, ease: 'back.out(3)' }, '-=.2');
 })();
+
+
+function setTheme(theme){if(theme!=='light'&&theme!=='dim'&&theme!=='dark')theme='light';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('rvm-notices-theme',theme);}catch(e){}document.querySelectorAll('[data-theme-choice]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-choice')===theme));});draw();}
+(function(){var c=document.documentElement.getAttribute('data-theme')||'light';document.querySelectorAll('[data-theme-choice]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-choice')===c));});})();
 
 function toggleDrawer(force) {
   const d = document.getElementById('drawer'), o = document.getElementById('drawerOverlay'), b = document.getElementById('hamburgerBtn');
