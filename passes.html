@@ -1,190 +1,196 @@
 <!DOCTYPE html>
 <html lang="en" class="bg-black">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-    <title>Buy Bus Passes | River Valley Metro</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    animation: { 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' }
-                }
-            }
-        }
-    </script>
-    <style type="text/css">
-        body { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
-        .app-container::-webkit-scrollbar { display: none; }
-        /* LIGHTER - CSS ONLY */
-        body{background:linear-gradient(180deg,#eaf2fb 0%,#dbe7f3 45%,#cbd5e1 100%) !important;color:#000 !important}
-        #canvas{opacity:.18 !important}
-        .glass-panel {
-            background: rgba(255,255,255,.82) !important;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(0, 0, 0, 0.14) !important;
-            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.12) !important;
-            color:#000 !important;
-        }
-        .text-slate-50{color:#000 !important}
-        .text-slate-100{color:#000 !important}
-        .text-slate-400{color:#475569 !important}
-        .text-slate-500{color:#64748b !important}
-        .text-slate-600{color:#475569 !important}
-        .text-blue-400{color:#1d4ed8 !important}
-        .text-blue-500{color:#1d4ed8 !important}
-        .bg-white\/10{background:rgba(0,0,0,.08) !important}
-        .bg-white\/5{background:rgba(0,0,0,.05) !important}
-        .border-white\/10{border-color:rgba(0,0,0,.14) !important}
-        .border-white\/5{border-color:rgba(0,0,0,.08) !important}
-        .bg-blue-500\/10{background:rgba(29,78,216,.08) !important}
-        .border-blue-500\/20{border-color:rgba(29,78,216,.25) !important}
-        footer{color:#000 !important}
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .float-animate { animation: float 3s ease-in-out infinite; }
-        @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } }
-        .pulse-button { animation: pulse-gold 2.5s infinite; }
-        /* --- HAMBURGER + DRAWER --- */
-        #hamburgerBtn{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:14px;z-index:9998;width:48px;height:48px;border-radius:9999px;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.14);box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
-        #hamburgerBtn span{display:block;width:20px;height:2.5px;border-radius:999px;background:#000;transition:.3s}
-        #hamburgerBtn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-        #hamburgerBtn.open span:nth-child(2){opacity:0}
-        #hamburgerBtn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-        #drawerOverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9990;opacity:0;pointer-events:none;transition:.3s}
-        #drawerOverlay.show{opacity:1;pointer-events:auto}
-        #drawer{position:fixed;top:0;left:0;height:100dvh;width:min(300px,84vw);z-index:9995;background:#eef2f7;color:#000;border-right:1px solid rgba(0,0,0,.14);box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateX(-105%);transition:transform .38s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;padding:22px 18px calc(env(safe-area-inset-bottom) + 18px)}
-        #drawer.show{transform:translateX(0)}
-        .drawer-link{display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.12);font-weight:800;font-size:13px;color:#000;text-decoration:none}
-        .drawer-link.active{background:#0284c7;color:#fff !important;border-color:#0284c7}
-        .drawer-link.active span{color:#fff !important}
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Buy Bus Passes | River Valley Metro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'sans-serif'] },
+        animation: { 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' }
+      }
+    }
+  };
+</script>
+<style type="text/css">
+  body { -webkit-tap-highlight-color:transparent; scroll-behavior:smooth; }
+  .app-container::-webkit-scrollbar { display:none; }
+  body { background:linear-gradient(180deg,#eaf2fb 0%,#dbe7f3 45%,#cbd5e1 100%) !important; color:#000 !important; }
+  #canvas { opacity:.18 !important; }
+  .glass-panel { background:rgba(255,255,255,.82) !important; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(0,0,0,0.14) !important; box-shadow:0 8px 24px 0 rgba(0,0,0,0.12) !important; color:#000 !important; }
+  .text-slate-50 { color:#000 !important; }
+  .text-slate-100 { color:#000 !important; }
+  .text-slate-400 { color:#475569 !important; }
+  .text-slate-500 { color:#64748b !important; }
+  .text-slate-600 { color:#475569 !important; }
+  .text-blue-400 { color:#1d4ed8 !important; }
+  .text-blue-500 { color:#1d4ed8 !important; }
+  .bg-white\/10 { background:rgba(0,0,0,.08) !important; }
+  .bg-white\/5 { background:rgba(0,0,0,.05) !important; }
+  .border-white\/10 { border-color:rgba(0,0,0,.14) !important; }
+  .border-white\/5 { border-color:rgba(0,0,0,.08) !important; }
+  .bg-blue-500\/10 { background:rgba(29,78,216,.08) !important; }
+  .border-blue-500\/20 { border-color:rgba(29,78,216,.25) !important; }
+  footer { color:#000 !important; }
+  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+  .float-animate { animation:float 3s ease-in-out infinite; }
+  @keyframes pulse-gold { 0% { box-shadow:0 0 0 0 rgba(245,158,11,0.4); } 70% { box-shadow:0 0 0 15px rgba(245,158,11,0); } 100% { box-shadow:0 0 0 0 rgba(245,158,11,0); } }
+  .pulse-button { animation:pulse-gold 2.5s infinite; }
+  #hamburgerBtn { position:fixed; top:calc(env(safe-area-inset-top) + 14px); left:14px; z-index:9998; width:48px; height:48px; border-radius:9999px; background:rgba(255,255,255,.9); border:1px solid rgba(0,0,0,.14); box-shadow:0 8px 24px rgba(0,0,0,.12); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; cursor:pointer; }
+  #hamburgerBtn span { display:block; width:20px; height:2.5px; border-radius:999px; background:#000; transition:.3s; }
+  #hamburgerBtn.open span:nth-child(1) { transform:translateY(7.5px) rotate(45deg); }
+  #hamburgerBtn.open span:nth-child(2) { opacity:0; }
+  #hamburgerBtn.open span:nth-child(3) { transform:translateY(-7.5px) rotate(-45deg); }
+  #drawerOverlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:9990; opacity:0; pointer-events:none; transition:.3s; }
+  #drawerOverlay.show { opacity:1; pointer-events:auto; }
+  #drawer { position:fixed; top:0; left:0; height:100dvh; width:min(300px,84vw); z-index:9995; background:#eef2f7; color:#000; border-right:1px solid rgba(0,0,0,.14); box-shadow:0 8px 24px rgba(0,0,0,.18); transform:translateX(-105%); transition:transform .38s cubic-bezier(.2,.9,.25,1); display:flex; flex-direction:column; padding:22px 18px calc(env(safe-area-inset-bottom) + 18px); }
+  #drawer.show { transform:translateX(0); }
+  .drawer-link { display:flex; align-items:center; gap:12px; padding:14px 14px; border-radius:18px; background:#fff; border:1px solid rgba(0,0,0,.12); font-weight:800; font-size:13px; color:#000; text-decoration:none; }
+  .drawer-link.active { background:#0284c7; color:#fff !important; border-color:#0284c7; }
+  .drawer-link.active span { color:#fff !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .float-animate, .pulse-button { animation:none !important; }
+  }
+</style>
 </head>
 <body class="text-slate-50 antialiased overflow-hidden h-[100dvh] flex flex-col items-center justify-center relative">
-    <canvas id="canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
-    <!-- HAMBURGER -->
-    <button id="hamburgerBtn" aria-label="Open menu" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
-    <div id="drawerOverlay" onclick="toggleDrawer(false)"></div>
-    <aside id="drawer">
-      <div class="flex items-center gap-3 pb-4 border-b border-black/10">
-        <div><p class="font-black text-[15px] leading-tight">BUS PASSES</p><p class="text-[9px] font-bold tracking-[0.25em] text-blue-600 uppercase">Digital Ticketing</p></div>
-      </div>
-      <nav class="flex flex-col gap-2.5 mt-5">
-        <a href="status.html" class="drawer-link" data-page="status.html">⚠ <span>Alerts</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-        <a href="index.html" class="drawer-link" data-page="index.html">🚌 <span>Find Bus</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-        <a href="midway.html" class="drawer-link" data-page="midway.html">✈ <span>Midway</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-        <a href="notices.html" class="drawer-link" data-page="notices.html">📋 <span>Notices</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-        <a href="passes.html" class="drawer-link active" data-page="passes.html">🎫 <span>Passes</span><span class="ml-auto text-[10px]">●</span></a>
-        <a href="weather.html" class="drawer-link" data-page="weather.html">☁ <span>Weather</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-      </nav>
-      <div class="mt-auto space-y-3">
-        <a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
-        <a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text-[10px] font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
-      </div>
-    </aside>
-    <main class="app-container relative z-10 w-full max-w-[420px] h-[95dvh] overflow-y-auto px-5 pt-8 pb-10 scrollbar-hide flex flex-col justify-between">
-        <header class="glass-panel rounded-[2.5rem] p-6 text-center mb-4 flex-none">
-            <div class="w-12 h-1 bg-white/10 rounded-full mx-auto mb-4"></div>
-            <div class="flex justify-between items-center px-2">
-                <div class="text-left">
-                    <h1 class="text-2xl font-black tracking-tighter italic uppercase leading-none">BUS <span class="text-blue-500">PASSES</span></h1>
-                    <p class="text-[9px] mt-1 text-slate-400 font-bold tracking-[0.3em] uppercase">Digital Ticketing</p>
-                </div>
-                <div class="bg-blue-500/10 border border-blue-500/20 px-3 py-1.5 rounded-xl text-blue-400 text-[9px] font-black uppercase tracking-widest">
-                    Official
-                </div>
-            </div>
-        </header>
-        <section class="flex-1 flex flex-col items-center justify-center my-4">
-            <div class="glass-panel rounded-[2.5rem] p-8 w-full text-center relative overflow-hidden border border-white/10">
-                <div class="float-animate mb-6 inline-block p-5 rounded-3xl bg-blue-500/10 border border-blue-500/20 shadow-inner">
-                    <span class="text-5xl block filter drop-shadow-md">🎫</span>
-                </div>
-                <h2 class="text-xl font-black text-slate-100 uppercase tracking-tight mb-3">Ready to Ride?</h2>
-                <p class="text-slate-400 text-xs font-medium mb-8 leading-relaxed max-w-xs mx-auto">
-                    Secure your journey instantly. Purchase River Valley Metro passes safely using the secure <span class="text-blue-400 font-bold">Token Transit</span> gateway.
-                </p>
-                <div class="flex flex-col gap-3 w-full">
-                    <a href="https://apps.apple.com/us/app/token-transit/id1163625818" target="_blank" class="pulse-button flex items-center justify-center gap-3 w-full py-4 px-6 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-2xl shadow-lg active:scale-95 transition-all duration-200">
-                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.11 1.23-2.12 3.35.02 2.38 2.07 3.16 2.1 3.17-.02.06-.33 1.13-1.09 2.24-.66 1-1.35 1.96-2.74 1.99zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                        <span>Buy on iPhone</span>
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.tokentransit.tokentransit&hl=en-US&pli=1" target="_blank" class="flex items-center justify-center gap-3 w-full py-4 px-6 bg-white hover:bg-slate-100 text-slate-900 font-black text-sm uppercase tracking-wider rounded-2xl shadow-lg active:scale-95 transition-all duration-200 border border-white/10">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5C3 21.88 4.12 23 5.5 23L20 12L5.5 1C4.12 1 3 2.12 3 3.5V20.5Z"/></svg>
-                        <span>Buy on Android</span>
-                    </a>
-                </div>
-                <div class="mt-4 flex items-center justify-center gap-2">
-                    <span class="w-8 h-[1px] bg-white/10"></span>
-                    <span class="text-[9px] text-slate-500 font-bold tracking-widest uppercase">OR</span>
-                    <span class="w-8 h-[1px] bg-white/10"></span>
-                </div>
-                <div class="mt-4 flex gap-2">
-                    <a href="https://token-transit.com" target="_blank" class="flex-1 text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:bg-white/10 transition">Visit TokenTransit.com</a>
-                </div>
-                <div class="mt-8 pt-5 border-t border-white/5">
-                    <p class="text-[9px] text-slate-500 font-black uppercase tracking-[0.2em]">Secure Payment Checkout</p>
-                    <p class="text-[8px] text-slate-600 font-bold mt-0.5">Powered by Token Transit Partner Program</p>
-                </div>
-            </div>
-        </section>
-        <footer class="text-center opacity-30 text-[9px] font-bold tracking-widest uppercase pt-2 flex-none">
-            &copy; 2026 River Valley Metro Transit
-        </footer>
-    </main>
-    <script id="vs" type="x-shader/x-vertex">attribute vec2 position; void main(){gl_Position=vec4(position,0.,1.);}</script>
-    <script id="fs" type="x-shader/x-fragment">
-        precision highp float; uniform float uTime; uniform vec2 uRes;
-        void main(){
-            vec2 uv = (gl_FragCoord.xy-0.5*uRes)/min(uRes.x,uRes.y);
-            float t=uTime*0.1; vec3 c=vec3(0.);
-            for(float i=1.;i<4.;i++){ 
-                uv.x+=.4/i*sin(i*3.*uv.y+t); 
-                uv.y+=.4/i*cos(i*3.*uv.x+t); 
-                c+=.004/abs(sin(t+uv.y+uv.x)); 
-            }
-            gl_FragColor=vec4(c*vec3(.05,.2,.6),1.);
-        }
-    </script>
-    <script>
-        function toggleDrawer(force){const d=document.getElementById('drawer'),o=document.getElementById('drawerOverlay'),b=document.getElementById('hamburgerBtn');const show=force!==undefined?force:!d.classList.contains('show');d.classList.toggle('show',show);o.classList.toggle('show',show);b.classList.toggle('open',show);}
-        const canvas = document.getElementById('canvas'), gl = canvas.getContext('webgl');
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            gl.viewport(0, 0, canvas.width, canvas.height);
-        }
-        window.addEventListener('resize', resize);
-        resize();
-        const program = gl.createProgram();
-        const addShader = (type, src) => {
-            const s = gl.createShader(type);
-            gl.shaderSource(s, src);
-            gl.compileShader(s);
-            gl.attachShader(program, s);
-        };
-        addShader(gl.VERTEX_SHADER, document.getElementById('vs').textContent);
-        addShader(gl.FRAGMENT_SHADER, document.getElementById('fs').textContent);
-        gl.linkProgram(program);
-        gl.useProgram(program);
-        const buffer = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-        const pos = gl.getAttribLocation(program, 'position');
-        gl.enableVertexAttribArray(pos);
-        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-        function renderCanvas(t) {
-            gl.uniform1f(gl.getUniformLocation(program, 'uTime'), t * 0.001);
-            gl.uniform2f(gl.getUniformLocation(program, 'uRes'), canvas.width, canvas.height);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-            requestAnimationFrame(renderCanvas);
-        }
-        renderCanvas(0);
-    </script>
+<canvas id="canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+<button id="hamburgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+<div id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+<aside id="drawer">
+  <div class="flex items-center gap-3 pb-4 border-b border-black/10">
+    <div><p class="font-black text-[15px] leading-tight">BUS PASSES</p><p class="text-[9px] font-bold tracking-[0.25em] text-blue-600 uppercase">Token Transit</p></div>
+  </div>
+  <nav class="flex flex-col gap-2.5 mt-5">
+    <a href="status.html" class="drawer-link" data-page="status.html">⚠ <span>Alerts</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
+    <a href="index.html" class="drawer-link" data-page="index.html">🚌 <span>Find Bus</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
+    <a href="midway.html" class="drawer-link" data-page="midway.html">✈ <span>Midway</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
+    <a href="notices.html" class="drawer-link" data-page="notices.html">📋 <span>Notices</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
+    <a href="passes.html" class="drawer-link active" data-page="passes.html">🎫 <span>Passes</span><span class="ml-auto text-[10px]">●</span></a>
+    <a href="weather.html" class="drawer-link" data-page="weather.html">☁ <span>Weather</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
+  </nav>
+  <div class="mt-auto space-y-3">
+    <a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
+    <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="block text-center text-[10px] font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
+  </div>
+</aside>
+<main class="app-container relative z-10 w-full max-w-[420px] h-[95dvh] overflow-y-auto px-5 pt-8 pb-10 scrollbar-hide flex flex-col justify-between">
+<header class="glass-panel rounded-[2.5rem] p-6 text-center mb-4 flex-none">
+<div class="w-12 h-1 bg-white/10 rounded-full mx-auto mb-4"></div>
+<div class="flex justify-between items-center px-2">
+<div class="text-left">
+<h1 class="text-2xl font-black tracking-tighter italic uppercase leading-none">BUS <span class="text-blue-500">PASSES</span></h1>
+<p class="text-[9px] mt-1 text-slate-400 font-bold tracking-[0.3em] uppercase">Token Transit</p>
+</div>
+<div class="bg-blue-500/10 border border-blue-500/20 px-3 py-1.5 rounded-xl text-blue-400 text-[9px] font-black uppercase tracking-widest">Official</div>
+</div>
+</header>
+<section class="flex-1 flex flex-col items-center justify-center my-4">
+<div class="glass-panel rounded-[2.5rem] p-8 w-full text-center relative overflow-hidden border border-white/10">
+<div class="float-animate mb-6 inline-block p-5 rounded-3xl bg-blue-500/10 border border-blue-500/20 shadow-inner">
+<span class="text-5xl block filter drop-shadow-md">🎫</span>
+</div>
+<h2 class="text-xl font-black text-slate-100 uppercase tracking-tight mb-3">Ready to Ride?</h2>
+<p class="text-slate-400 text-xs font-medium mb-8 leading-relaxed max-w-xs mx-auto">Secure your journey instantly. Purchase River Valley Metro passes safely using the secure <span class="text-blue-400 font-bold">Token Transit</span> gateway.</p>
+<div class="flex flex-col gap-3 w-full">
+<a href="https://apps.apple.com/us/app/token-transit/id1163625818" target="_blank" rel="noopener" class="pulse-button flex items-center justify-center gap-3 w-full py-4 px-6 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-2xl shadow-lg active:scale-95 transition-all duration-200">
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.11 1.23-2.12 3.35.02 2.38 2.07 3.16 2.1 3.17-.02.06-.33 1.13-1.09 2.24-.66 1-1.35 1.96-2.74 1.99zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" /></svg>
+<span>Buy on iPhone</span>
+</a>
+<a href="https://play.google.com/store/apps/details?id=com.tokentransit.tokentransit&hl=en-US&pli=1" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 w-full py-4 px-6 bg-white hover:bg-slate-100 text-slate-900 font-black text-sm uppercase tracking-wider rounded-2xl shadow-lg active:scale-95 transition-all duration-200 border border-white/10">
+<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5C3 21.88 4.12 23 5.5 23L20 12L5.5 1C4.12 1 3 2.12 3 3.5V20.5Z" /></svg>
+<span>Buy on Android</span>
+</a>
+</div>
+<div class="mt-4 flex items-center justify-center gap-2">
+<span class="w-8 h-[1px] bg-white/10"></span>
+<span class="text-[9px] text-slate-500 font-bold tracking-widest uppercase">OR</span>
+<span class="w-8 h-[1px] bg-white/10"></span>
+</div>
+<div class="mt-4 flex gap-2">
+<a href="https://token-transit.com" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:bg-white/10 transition">Visit TokenTransit.com</a>
+</div>
+<div class="mt-8 pt-5 border-t border-white/5">
+<p class="text-[9px] text-slate-500 font-black uppercase tracking-[0.2em]">Secure Payment Checkout</p>
+<p class="text-[8px] text-slate-600 font-bold mt-0.5">Powered by Token Transit Partner Program</p>
+</div>
+</div>
+</section>
+<footer class="text-center opacity-30 text-[9px] font-bold tracking-widest uppercase pt-2 flex-none">&copy; 2027 Kan Get Real Media</footer>
+</main>
+<script id="vs" type="x-shader/x-vertex">attribute vec2 position; void main(){gl_Position=vec4(position,0.,1.);}</script>
+<script id="fs" type="x-shader/x-fragment">
+precision highp float; uniform float uTime; uniform vec2 uRes;
+void main(){
+  vec2 uv = (gl_FragCoord.xy-0.5*uRes)/min(uRes.x,uRes.y);
+  float t=uTime*0.1; vec3 c=vec3(0.);
+  for(float i=1.;i<4.;i++){
+    uv.x+=.4/i*sin(i*3.*uv.y+t);
+    uv.y+=.4/i*cos(i*3.*uv.x+t);
+    c+=.004/abs(sin(t+uv.y+uv.x));
+  }
+  gl_FragColor=vec4(c*vec3(.05,.2,.6),1.);
+}
+</script>
+<script>
+  function toggleDrawer(force) {
+    const d = document.getElementById('drawer'), o = document.getElementById('drawerOverlay'), b = document.getElementById('hamburgerBtn');
+    const show = force !== undefined ? force : !d.classList.contains('show');
+    d.classList.toggle('show', show); o.classList.toggle('show', show); b.classList.toggle('open', show);
+    b.setAttribute('aria-expanded', String(show));
+    b.setAttribute('aria-label', show ? 'Close menu' : 'Open menu');
+  }
+  /* --- WebGL background: compile once, cache uniforms, pause when hidden --- */
+  (function () {
+    const canvas = document.getElementById('canvas');
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl');
+    if (!gl) return;
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; gl.viewport(0, 0, canvas.width, canvas.height); }
+    function compileShader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn('[RVM] shader compile failed', gl.getShaderInfoLog(s)); gl.deleteShader(s); return null; }
+      return s;
+    }
+    const vsEl = document.getElementById('vs'), fsEl = document.getElementById('fs');
+    const program = gl.createProgram();
+    const vsShader = compileShader(gl.VERTEX_SHADER, vsEl ? vsEl.textContent : '');
+    const fsShader = compileShader(gl.FRAGMENT_SHADER, fsEl ? fsEl.textContent : '');
+    if (!vsShader || !fsShader) return;
+    gl.attachShader(program, vsShader); gl.attachShader(program, fsShader);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.warn('[RVM] WebGL link failed', gl.getProgramInfoLog(program)); return; }
+    gl.useProgram(program);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const pos = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(pos);
+    gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+    const uTimeLoc = gl.getUniformLocation(program, 'uTime');
+    const uResLoc = gl.getUniformLocation(program, 'uRes');
+    resize();
+    window.addEventListener('resize', resize);
+    let raf = null;
+    function renderCanvas(t) {
+      gl.uniform1f(uTimeLoc, t * 0.001);
+      gl.uniform2f(uResLoc, canvas.width, canvas.height);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      raf = requestAnimationFrame(renderCanvas);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+      else if (!raf) raf = requestAnimationFrame(renderCanvas);
+    });
+    raf = requestAnimationFrame(renderCanvas);
+  })();
+</script>
 </body>
 </html>
