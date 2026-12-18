@@ -10,69 +10,43 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},animation:{'pulse-slow':'pulse 3s cubic-bezier(0.4,0,0.6,1) infinite'}}}}</script>
 <style>
-body{-webkit-tap-highlight-color:transparent}
-/* LIGHTER - CSS ONLY, LOGIC UNTOUCHED */
+html,body{overflow-y:auto !important;height:auto !important}
+body{-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.app-container{overflow:visible !important;touch-action:pan-y}
 body{background:linear-gradient(180deg,#eaf2fb 0%,#dbe7f3 45%,#cbd5e1 100%) !important;color:#000 !important}
 #canvas{opacity:.18 !important}
 .glass-panel{background:rgba(255,255,255,.82) !important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(0,0,0,.14) !important;box-shadow:0 8px 24px 0 rgba(0,0,0,.12) !important;color:#000 !important}
-.text-slate-50{color:#000 !important}
-.text-slate-300{color:#1e293b !important}
-.text-slate-400{color:#475569 !important}
-.text-slate-500{color:#64748b !important}
-.text-blue-400{color:#1d4ed8 !important}
-.text-blue-500{color:#1d4ed8 !important}
-.text-emerald-400{color:#047857 !important}
-.text-amber-400{color:#b45309 !important}
-.text-red-400{color:#b91c1c !important}
-.bg-white\/5{background:rgba(0,0,0,.05) !important}
-.bg-white\/\[0\.06\]{background:rgba(0,0,0,.06) !important}
-.bg-white\/\[0\.07\]{background:rgba(0,0,0,.07) !important}
-.bg-white\/\[0\.09\]{background:rgba(0,0,0,.09) !important}
-.border-white\/10{border-color:rgba(0,0,0,.14) !important}
-.border-white\/5{border-color:rgba(0,0,0,.10) !important}
+.text-slate-50{color:#000 !important}.text-slate-300{color:#1e293b !important}.text-slate-400{color:#475569 !important}.text-slate-500{color:#64748b !important}
+.text-blue-400,.text-blue-500{color:#1d4ed8 !important}.text-emerald-400{color:#047857 !important}.text-amber-400{color:#b45309 !important}.text-red-400{color:#b91c1c !important}
+.bg-white\/5{background:rgba(0,0,0,.05) !important}.bg-white\/\[0\.06\]{background:rgba(0,0,0,.06) !important}.bg-white\/\[0\.07\]{background:rgba(0,0,0,.07) !important}.bg-white\/\[0\.09\]{background:rgba(0,0,0,.09) !important}
+.border-white\/10{border-color:rgba(0,0,0,.14) !important}.border-white\/5{border-color:rgba(0,0,0,.10) !important}
 .bg-slate-900\/95{background:rgba(255,255,255,.95) !important;color:#000 !important}
-.bg-blue-500\/15{background:rgba(29,78,216,.10) !important}
-.bg-blue-500\/10{background:rgba(29,78,216,.08) !important}
-.bg-blue-500\/5{background:rgba(29,78,216,.06) !important}
-.border-blue-500\/30{border-color:rgba(29,78,216,.3) !important}
-.border-blue-500\/20{border-color:rgba(29,78,216,.25) !important}
-.border-blue-500\/10{border-color:rgba(29,78,216,.15) !important}
-.bg-red-500\/10{background:rgba(220,38,38,.08) !important}
-.border-red-500\/30{border-color:rgba(220,38,38,.3) !important}
-#routeSearch{color:#000 !important}
-#routeSearch::placeholder{color:#64748b !important}
-.timeline-collapsed{max-height:0;opacity:0;overflow:hidden;transition:all 0.35s cubic-bezier(0.4,0,0.2,1)}
-.timeline-expanded{max-height:2000px;opacity:1;margin-top:16px;transition:all 0.35s cubic-bezier(0.4,0,0.2,1)}
-@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(56,189,248,0.35), inset 0 0 20px rgba(56,189,248,0.15)}50%{box-shadow:0 0 35px rgba(56,189,248,0.6), inset 0 0 30px rgba(56,189,248,0.25)}}
-@keyframes pulse-urgent{0%,100%{box-shadow:0 0 20px rgba(239,68,68,0.45), inset 0 0 20px rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.7) !important}50%{box-shadow:0 0 40px rgba(239,68,68,0.75), inset 0 0 30px rgba(239,68,68,0.3)}}
-.app-container::-webkit-scrollbar{display:none}
-#pullIndicator{transition:all 0.3s ease;overflow:hidden;max-height:0;opacity:0}
-#pullIndicator.active{max-height:60px;opacity:1}
-.gps-pulse{animation:gpsPulse 2s infinite}
-@keyframes gpsPulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,0.7)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
-/* --- HAMBURGER + DRAWER --- */
+.bg-blue-500\/15{background:rgba(29,78,216,.10) !important}.bg-blue-500\/10{background:rgba(29,78,216,.08) !important}.bg-blue-500\/5{background:rgba(29,78,216,.06) !important}
+.border-blue-500\/30{border-color:rgba(29,78,216,.3) !important}.border-blue-500\/20{border-color:rgba(29,78,216,.25) !important}.border-blue-500\/10{border-color:rgba(29,78,216,.15) !important}
+.bg-red-500\/10{background:rgba(220,38,38,.08) !important}.border-red-500\/30{border-color:rgba(220,38,38,.3) !important}
+#routeSearch{color:#000 !important}#routeSearch::placeholder{color:#64748b !important}
+.timeline-collapsed{max-height:0;opacity:0;overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1)}
+.timeline-expanded{max-height:2000px;opacity:1;margin-top:16px;transition:all .35s cubic-bezier(.4,0,.2,1)}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(56,189,248,.35),inset 0 0 20px rgba(56,189,248,.15)}50%{box-shadow:0 0 35px rgba(56,189,248,.6),inset 0 0 30px rgba(56,189,248,.25)}}
+@keyframes pulse-urgent{0%,100%{box-shadow:0 0 20px rgba(239,68,68,.45),inset 0 0 20px rgba(239,68,68,.2);border-color:rgba(239,68,68,.7) !important}50%{box-shadow:0 0 40px rgba(239,68,68,.75),inset 0 0 30px rgba(239,68,68,.3)}}
+#pullIndicator{transition:all .3s ease;overflow:hidden;max-height:0;opacity:0}#pullIndicator.active{max-height:60px;opacity:1}
+.gps-pulse{animation:gpsPulse 2s infinite}@keyframes gpsPulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.7)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
 #hamburgerBtn{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:14px;z-index:9998;width:48px;height:48px;border-radius:9999px;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.14);box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
 #hamburgerBtn span{display:block;width:20px;height:2.5px;border-radius:999px;background:#000;transition:.3s}
-#hamburgerBtn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-#hamburgerBtn.open span:nth-child(2){opacity:0}
-#hamburgerBtn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-#drawerOverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9990;opacity:0;pointer-events:none;transition:.3s}
-#drawerOverlay.show{opacity:1;pointer-events:auto}
+#hamburgerBtn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}#hamburgerBtn.open span:nth-child(2){opacity:0}#hamburgerBtn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+#drawerOverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9990;opacity:0;pointer-events:none;transition:.3s}#drawerOverlay.show{opacity:1;pointer-events:auto}
 #drawer{position:fixed;top:0;left:0;height:100dvh;width:min(300px,84vw);z-index:9995;background:#eef2f7;color:#000;border-right:1px solid rgba(0,0,0,.14);box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateX(-105%);transition:transform .38s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;padding:22px 18px calc(env(safe-area-inset-bottom) + 18px)}
 #drawer.show{transform:translateX(0)}
-.drawer-link{display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.12);font-weight:800;font-size:13px;color:#000;text-decoration:none;position:relative}
-.drawer-link.active{background:#0284c7;color:#fff !important;border-color:#0284c7}
-.drawer-link.active span{color:#fff !important}
+.drawer-link{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.12);font-weight:800;font-size:13px;color:#000;text-decoration:none;position:relative}
+.drawer-link.active{background:#0284c7;color:#fff !important;border-color:#0284c7}.drawer-link.active span{color:#fff !important}
 #noticesDot{position:absolute;top:8px;right:10px;width:14px;height:14px;background:#ef4444;border-radius:9999px;border:2px solid #fff;box-shadow:0 0 10px #ef4444}
 #noticesCount{position:absolute;top:2px;right:2px;background:#ef4444;color:#fff;font-size:8px;font-weight:900;padding:2px 6px;border-radius:9999px;min-width:14px;text-align:center;line-height:1}
-/* THEMES - added only */
 .theme-switch{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:3px;border-radius:9999px;background:rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.12);margin-top:12px}
 .theme-switch button{border:0;background:transparent;color:#475569;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:9999px;cursor:pointer}
 .theme-switch button[aria-pressed="true"]{background:#0b2a4a;color:#fff}
 [data-theme="dim"] body{background:linear-gradient(180deg,#334155,#1e293b 55%,#0f172a)!important;color:#f8fafc!important}
 [data-theme="dark"] body{background:linear-gradient(180deg,#0f172a,#020617 55%,#000)!important;color:#f8fafc!important}
-[data-theme="dim"] #canvas{opacity:.35!important}
-[data-theme="dark"] #canvas{opacity:.5!important}
+[data-theme="dim"] #canvas{opacity:.35!important}[data-theme="dark"] #canvas{opacity:.5!important}
 [data-theme="dim"] .glass-panel,[data-theme="dark"] .glass-panel{background:rgba(30,41,59,.82)!important;border-color:rgba(255,255,255,.14)!important;color:#f8fafc!important}
 [data-theme="dark"] .glass-panel{background:rgba(15,23,42,.85)!important}
 [data-theme="dim"] .text-slate-50,[data-theme="dark"] .text-slate-50{color:#f8fafc!important}
@@ -100,15 +74,11 @@ body{background:linear-gradient(180deg,#eaf2fb 0%,#dbe7f3 45%,#cbd5e1 100%) !imp
 [data-theme="psychedelic"] body{background:#12002e!important;color:#fff!important}
 [data-theme="psychedelic"] #canvas{opacity:.85!important;filter:hue-rotate(90deg) saturate(2.2)}
 [data-theme="psychedelic"] .glass-panel{background:rgba(18,0,46,.68)!important;border-color:rgba(255,0,229,.55)!important;box-shadow:0 0 28px rgba(255,0,229,.45),0 0 55px rgba(0,212,255,.3)!important;color:#fff!important}
-[data-theme="psychedelic"] .text-slate-50{color:#fff!important}
-[data-theme="psychedelic"] .text-slate-300{color:#f5e6ff!important}
+[data-theme="psychedelic"] .text-slate-50{color:#fff!important}[data-theme="psychedelic"] .text-slate-300{color:#f5e6ff!important}
 [data-theme="psychedelic"] .text-slate-400,[data-theme="psychedelic"] .text-slate-500{color:#e9d5ff!important}
-[data-theme="psychedelic"] .text-blue-400{color:#ffea00!important}
-[data-theme="psychedelic"] .text-emerald-400{color:#00ff87!important}
-[data-theme="psychedelic"] .text-amber-400{color:#ffea00!important}
-[data-theme="psychedelic"] .text-red-400{color:#ff4d6d!important}
-[data-theme="psychedelic"] .bg-white\/5{background:rgba(255,255,255,.08)!important}
-[data-theme="psychedelic"] .bg-white\/\[0\.06\]{background:rgba(255,255,255,.1)!important}
+[data-theme="psychedelic"] .text-blue-400{color:#ffea00!important}[data-theme="psychedelic"] .text-emerald-400{color:#00ff87!important}
+[data-theme="psychedelic"] .text-amber-400{color:#ffea00!important}[data-theme="psychedelic"] .text-red-400{color:#ff4d6d!important}
+[data-theme="psychedelic"] .bg-white\/5{background:rgba(255,255,255,.08)!important}[data-theme="psychedelic"] .bg-white\/\[0\.06\]{background:rgba(255,255,255,.1)!important}
 [data-theme="psychedelic"] .border-white\/10{border-color:rgba(255,0,229,.45)!important}
 [data-theme="psychedelic"] .bg-slate-900\/95{background:rgba(18,0,46,.97)!important;color:#fff!important}
 [data-theme="psychedelic"] #routeSearch{color:#fff!important}
@@ -122,97 +92,87 @@ body{background:linear-gradient(180deg,#eaf2fb 0%,#dbe7f3 45%,#cbd5e1 100%) !imp
 [data-theme="psychedelic"] .theme-switch button[aria-pressed="true"]{background:linear-gradient(90deg,#ff00e5,#ffea00,#00ff87,#00d4ff);color:#12002e}
 </style>
 </head>
-<body class="text-slate-50 antialiased overflow-hidden h- flex flex-col items-center justify-center relative">
+<body class="text-slate-50 antialiased min-h- flex flex-col items-center relative">
 <canvas id="canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
-<!-- HAMBURGER -->
 <button id="hamburgerBtn" aria-label="Open menu" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
 <div id="drawerOverlay" onclick="toggleDrawer(false)"></div>
 <aside id="drawer">
-  <div class="flex items-center gap-3 pb-4 border-b border-black/10">
-    <div><p class="font-black text- leading-tight">FIND BUS</p><p class="text- font-bold tracking-[0.25em] text-blue-600 uppercase">Go Where You Want To Go</p></div>
-  </div>
-  <nav class="flex flex-col gap-2.5 mt-5">
-    <a href="status.html" class="drawer-link" data-page="status.html">⚠ <span>Alerts</span><span class="ml-auto text- opacity-50">→</span></a>
-    <a href="index.html" class="drawer-link active" data-page="index.html">🚌 <span>Find Bus</span><span class="ml-auto text-">●</span></a>
-    <a href="midway.html" class="drawer-link" data-page="midway.html">✈ <span>Midway</span><span class="ml-auto text- opacity-50">→</span></a>
-    <a href="notices.html" class="drawer-link" data-page="notices.html"><span id="noticesDot" class="hidden"><span class="absolute inset-0 rounded-full bg-red-500 animate-ping"></span></span><span id="noticesCount" class="hidden">0</span>📋 <span>How to ride</span><span class="ml-auto text- opacity-50">→</span></a>
-    <a href="passes.html" class="drawer-link" data-page="passes.html">🎫 <span>Passes</span><span class="ml-auto text- opacity-50">→</span></a>
-    <a href="weather.html" class="drawer-link" data-page="weather.html">☁ <span>Weather</span><span class="ml-auto text- opacity-50">→</span></a>
-  </nav>
-  <div class="mt-auto space-y-3">
-    <a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
-    <a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text- font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
-  </div>
+<div class="flex items-center gap-3 pb-4 border-b border-black/10"><div><p class="font-black text-lg leading-tight">FIND BUS</p><p class="text- font-bold tracking-[0.25em] text-blue-600 uppercase">Go Where You Want To Go</p></div></div>
+<nav class="flex flex-col gap-2.5 mt-5">
+<a href="status.html" class="drawer-link">⚠ <span>Alerts</span><span class="ml-auto text-xs opacity-50">→</span></a>
+<a href="index.html" class="drawer-link active">🚌 <span>Find Bus</span><span class="ml-auto text-xs">●</span></a>
+<a href="midway.html" class="drawer-link">✈ <span>Midway</span><span class="ml-auto text-xs opacity-50">→</span></a>
+<a href="notices.html" class="drawer-link"><span id="noticesDot" class="hidden"><span class="absolute inset-0 rounded-full bg-red-500 animate-ping"></span></span><span id="noticesCount" class="hidden">0</span>📋 <span>How to ride</span><span class="ml-auto text-xs opacity-50">→</span></a>
+<a href="passes.html" class="drawer-link">🎫 <span>Passes</span><span class="ml-auto text-xs opacity-50">→</span></a>
+<a href="weather.html" class="drawer-link">☁ <span>Weather</span><span class="ml-auto text-xs opacity-50">→</span></a>
+</nav>
+<div class="mt-auto space-y-3">
+<a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
+<a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text- font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
+</div>
 </aside>
-<main class="app-container relative z-10 w-full max-w- h- overflow-y-auto px-5 pt-8 pb-10">
+<main class="app-container relative z-10 w-full max-w- min-h- px-5 pt-8 pb-10">
 <header class="glass-panel rounded-[2.5rem] p-6 mb-4 relative z-[500] overflow-visible">
-<div class="bg-white rounded-[1.4rem] p-3 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(255,255,255,0.15)]">
+<div class="bg-white rounded-[1.4rem] p-3 flex items-center justify-center mb-5">
 <img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="RVM Logo" class="w-full max-w- h-auto object-contain" />
 </div>
 <div class="flex items-center gap-4 mb-5">
 <a href="index.html" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">←</a>
-<div><h1 class="text-xl font-black uppercase italic">Find Bus</h1><p class="text- text-blue-400 font-bold tracking-[0.4em] uppercase">Go Where You Want TO GO</div>
+<div><h1 class="text-xl font-black uppercase italic">Find Bus</h1><p class="text- text-blue-400 font-bold tracking-[0.4em] uppercase">Go Where You Want TO GO</p></div>
 </div>
-<div class="relative" id="routeDropdownRoot" style="z-index:999; isolation:isolate">
+<div class="relative" id="routeDropdownRoot" style="z-index:999;isolation:isolate">
 <button id="routeBtn" class="w-full flex items-center justify-between bg-white/5 hover:bg-white/[0.07] border border-white/10 rounded-2xl px-4 py-4 font-bold transition relative" style="z-index:1000">
-<span id="routeBtnText" class="flex items-center gap-2"></span>
-<span id="routeArrow" class="text-xs opacity-60">▼</span>
+<span id="routeBtnText" class="flex items-center gap-2"></span><span id="routeArrow" class="text-xs opacity-60">▼</span>
 </button>
 <div id="routeMenu" class="hidden absolute top-[108%] left-0 right-0 bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-2xl max-h- overflow-hidden p-1.5 shadow-[0_25px_80px_rgba(0,0,0,0.9)] flex flex-col" style="z-index:99999">
-      <input id="routeSearch" type="text" placeholder="Search route or stop..." class="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text- mb-1.5 outline-none focus:border-blue-500/50" />
-      <div id="routeMenuList" class="overflow-y-auto flex-1"></div>
-    </div>
+<input id="routeSearch" type="text" placeholder="Search route or stop..." class="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm mb-1.5 outline-none focus:border-blue-500/50" />
+<div id="routeMenuList" class="overflow-y-auto flex-1"></div>
+</div>
 </div>
 <button id="gpsBtn" onclick="findNearestStop()" class="w-full mt-3 py-3 rounded-2xl font-black text- tracking-[0.12em] bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 flex items-center justify-center gap-2">
 <span id="gpsIcon">📍</span> <span id="gpsText">USE MY LOCATION • FIND NEAREST STOP</span>
 </button>
-<div id="gpsResult" class="hidden mt-2 rounded-xl bg-blue-500/10 border border-blue-500/20 px-3 py-2 text-"></div>
+<div id="gpsResult" class="hidden mt-2 rounded-xl bg-blue-500/10 border border-blue-500/20 px-3 py-2 text-xs"></div>
 <div class="theme-switch" role="group" aria-label="Theme">
 <button type="button" data-theme-choice="light" onclick="setTheme('light')">☀ Light</button>
 <button type="button" data-theme-choice="dim" onclick="setTheme('dim')">🌤 Dim</button>
 <button type="button" data-theme-choice="dark" onclick="setTheme('dark')">🌙 Dark</button>
 <button type="button" data-theme-choice="psychedelic" onclick="setTheme('psychedelic')">🌈 Psychedelic</button>
 </div>
-</div>
 </header>
-<div id="pullIndicator" class="flex items-center justify-center gap-2 py-2 text- text-blue-400 font-bold"><span class="animate-spin">↻</span> Pull to refresh...</div>
-<div id="alertBanner" class="hidden glass-panel rounded-3xl px-4 py-3 mb-3 text- flex items-center gap-2 relative border-red-500/30 bg-red-500/10" style="z-index:1">
-<span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444] animate-pulse"></span>
-<span id="alertText"></span>
+<div id="pullIndicator" class="flex items-center justify-center gap-2 py-2 text-xs text-blue-400 font-bold"><span class="animate-spin">↻</span> Pull to refresh...</div>
+<div id="alertBanner" class="hidden glass-panel rounded-3xl px-4 py-3 mb-3 text-sm flex items-center gap-2 relative border-red-500/30 bg-red-500/10" style="z-index:1">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span><span id="alertText"></span>
 </div>
-<div id="status-msg" class="glass-panel rounded-3xl px-4 py-3 mb-3 text- flex items-center gap-2 relative" style="z-index:1">
-<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#22c55e]"></span>
-<span id="statusText">Select a route to begin</span>
+<div id="status-msg" class="glass-panel rounded-3xl px-4 py-3 mb-3 text-sm flex items-center gap-2 relative" style="z-index:1">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="statusText">Select a route to begin</span>
 </div>
 <div id="mainCard" class="glass-panel rounded- p-6 cursor-pointer relative" style="z-index:1">
 <div class="flex justify-between items-center mb-3">
 <span id="routeTag" class="bg-blue-500/15 border border-blue-500/30 text-blue-400 rounded-full px-3 py-1 text- font-black"></span>
-<span id="serviceBadge" class="flex items-center gap-1.5 text- font-bold tracking-widest text-emerald-400"><span id="serviceBadgeDot" class="w-2 h-2 bg-emerald-400 rounded-full shadow-[0_0_6px_#22c55e]"></span> <span id="serviceBadgeText">ON TIME</span></span>
+<span id="serviceBadge" class="flex items-center gap-1.5 text- font-bold tracking-widest text-emerald-400"><span id="serviceBadgeDot" class="w-2 h-2 bg-emerald-400 rounded-full"></span> <span id="serviceBadgeText">ON TIME</span></span>
 </div>
-<div id="closestInfo" class="font-black text- leading-tight"></div>
+<div id="closestInfo" class="font-black text-2xl leading-tight"></div>
 <div class="flex items-center gap-5 mt-6">
-<div id="etaCircle" class="w- h- rounded-full flex items-center justify-center flex-col border-4 flex-shrink-0">
-<div class="flex flex-col items-center">
-<span id="etaVal" class="text- font-black leading-none tabular-nums"></span>
-<span id="etaLabel" class="text- tracking-[0.18em] font-bold opacity-60 mt-1">MIN</span>
-</div>
+<div id="etaCircle" class="w-28 h-28 rounded-full flex items-center justify-center flex-col border-4 flex-shrink-0">
+<div class="flex flex-col items-center"><span id="etaVal" class="text-4xl font-black leading-none tabular-nums"></span><span id="etaLabel" class="text- tracking-[0.18em] font-bold opacity-60 mt-1">MIN</span></div>
 </div>
 <div class="flex-1 min-w-0">
-<div id="nextStopName" class="font-bold text- leading-tight"></div>
-<div id="nextStopTime" class="text- text-slate-300 mt-1 leading-snug"></div>
-<div id="phoneTime" class="font-mono text- text-slate-500 mt-2"></div>
+<div id="nextStopName" class="font-bold text-lg leading-tight"></div>
+<div id="nextStopTime" class="text-sm text-slate-300 mt-1 leading-snug"></div>
+<div id="phoneTime" class="font-mono text-xs text-slate-500 mt-2"></div>
 </div>
 </div>
 </div>
-<div id="tapHint" class="mt-4 text-center text-blue-400 text- font-black tracking-[0.14em]">TAP TO SEE FULL SCHEDULE ▼</div>
+<div id="tapHint" class="mt-4 text-center text-blue-400 text-xs font-black tracking-[0.14em]">TAP TO SEE FULL SCHEDULE ▼</div>
 <div id="timelineBox" class="timeline-collapsed">
-<div class="rounded- px-3 py-3 mb-3 text- leading-[1.4] bg-blue-500/5 border border-blue-500/10 text-slate-400"><b class="text-blue-400">How to read:</b> :05 = 5 min past every hour. Tap a stop to see travel to next. Looped routes repeat.</div>
+<div class="rounded-2xl px-3 py-3 mb-3 text-xs leading-[1.4] bg-blue-500/5 border border-blue-500/10 text-slate-400"><b class="text-blue-400">How to read:</b> :05 = 5 min past every hour. Tap a stop to see travel to next. Looped routes repeat.</div>
 <div id="fullTimeline" class="relative pl-1">
 <div class="absolute left- top-2 bottom-2 w- bg-gradient-to-b from-blue-500/50 to-white/5"></div>
-<div id="timelineList" class="flex flex-col gap-"></div>
+<div id="timelineList" class="flex flex-col gap-3"></div>
 </div>
 </div>
-<button onclick="window.open('tel:8159374287')" class="w-full mt-6 py-4 rounded- font-black text- tracking-wide bg-gradient-to-br from-emerald-500 to-emerald-600 border border-white/10 shadow-[0_12px_24px_rgba(34,197,94,0.25)]">📞 CALL DISPATCH • (815) 937-4287</button>
+<button onclick="window.open('tel:8159374287')" class="w-full mt-6 py-4 rounded-2xl font-black text-sm tracking-wide bg-gradient-to-br from-emerald-500 to-emerald-600 border border-white/10">📞 CALL DISPATCH • (815) 937-4287</button>
 </main>
 <script id="vs" type="x-shader/x-vertex">attribute vec2 position; void main(){gl_Position=vec4(position,0.,1.);}</script>
 <script id="fs" type="x-shader/x-fragment">precision highp float; uniform float uTime; uniform vec2 uRes; void main(){vec2 uv=(gl_FragCoord.xy-0.5*uRes)/min(uRes.x,uRes.y);float t=uTime*0.1;vec3 c=vec3(0.);for(float i=1.;i<4.;i++){uv.x+=.4/i*sin(i*3.*uv.y+t);uv.y+=.4/i*cos(i*3.*uv.x+t);c+=.004/abs(sin(t+uv.y+uv.x));}gl_FragColor=vec4(c*vec3(.05,.2,.6),1.);}</script>
@@ -229,139 +189,112 @@ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferDa
 const pos=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
 function render(t){gl.uniform1f(gl.getUniformLocation(program,'uTime'),t*0.001);gl.uniform2f(gl.getUniformLocation(program,'uRes'),canvas.width,canvas.height);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(render);}render(0);
 const routes=[{id:1,name:"Route 1",freq:"Every 30 min",run:"Mon-Fri 5:05am-9:17pm Sat 7:05am-9:17pm Sun 8:05am-3:47pm",stops:[{name:"Family Dollar",mins:[5,35]},{name:"Azzarelli Apartments",mins:[8,38]},{name:"St Mary's",mins:[15,45]},{name:"Walgreens Court St",mins:[19,49]},{name:"Kankakee Metro Centre",mins:[25,55]}]},{id:2,name:"Route 2",freq:"Every 60 min loop",run:"Mon-Fri 5:30am-9:25pm Sat 7:30am-9:25pm Sun 8:30am-3:55pm",stops:[{name:"Northfield Square Mall",mins:[30]},{name:"Signature/Double Jack",mins:[33]},{name:"Adventure Church",mins:[38]},{name:"Meijer Southbound",mins:[45]},{name:"Broadway Shelter",mins:[51]},{name:"Village Hall/Broadway",mins:[58]},{name:"Meijer Northbound",mins:[7]},{name:"Walmart",mins:[14]}]},{id:3,name:"Route 3",freq:"Every 60 min",run:"Mon-Fri 5am-9:25pm Sat 7am-9:25pm Sun 8am-3:55pm",stops:[{name:"Kankakee Metro Centre",mins:[0]},{name:"Bradley Library",mins:[6]},{name:"Christine and Uncle Leo",mins:[13]},{name:"Target",mins:[20,32]},{name:"Northfield Square Mall",mins:[30]},{name:"Christine Dr behind Meijer",mins:[39]},{name:"Village Square",mins:[44]},{name:"KCTC",mins:[49]}]},{id:4,name:"Route 4",freq:"Peak Every 30 min 7am-6pm M-F",run:"Mon-Fri 5:07am-9:07pm Sat 7:07am-9:07pm Sun 8:07am-3:45pm",stops:[{name:"East Court Village",mins:[7,37]},{name:"Frontage Road",mins:[13,43]},{name:"Spruce and Fairmont",mins:[15,45]},{name:"Family Dollar",mins:[18,48]},{name:"Kankakee Metro Centre",mins:[0,30]},{name:"St Mary's Hospital",mins:[3,33]},{name:"Riverside Medical Center",mins:[10,40]},{name:"Kankakee County Health Dept",mins:[15,45]}]},{id:5,name:"Route 5",freq:"Every 60 min loop",run:"Mon-Fri 5:30am-9:25pm Sat 7:30am-9:25pm Sun 8am-3:55pm",stops:[{name:"Aroma Park Shelter",mins:[30]},{name:"Crestview",mins:[35]},{name:"Riverside East",mins:[38]},{name:"Maple and Eagle",mins:[41]},{name:"Eagle and Chicago",mins:[46,6]},{name:"Kankakee Metro Centre",mins:[0]},{name:"Dollar General",mins:[13]},{name:"Crestview",mins:[16]}]},{id:6,name:"Route 6",freq:"Hourly • M-F Only 7:30am-5pm",run:"Mon-Fri 7:30am-5pm ONLY • No Weekend/Holiday",stops:[{name:"Kankakee Metro Centre",mins:[30]},{name:"Kankakee Estates",mins:[36]},{name:"K.C.C.",mins:[41]},{name:"Del Monte",mins:[46]},{name:"Walmart Kankakee",mins:[58]},{name:"Jerome Combs",mins:[8]},{name:"Schuyler and River",mins:[18]}]},{id:7,name:"Route 7",freq:"Peak 7am-5pm every 30min",run:"Peak M-F 7am-5pm Off M-F 5am-9:22pm Sat 7am-9:22pm Sun 8am-3:34pm",stops:[{name:"Kankakee Metro Centre",mins:[0,30]},{name:"Kankakee Estates",mins:[6,36]},{name:"K.C.C.",mins:[11]},{name:"Del Monte",mins:[8]},{name:"K.C.C.",mins:[16]},{name:"Walmart Kankakee",mins:[15,22,40,42]},{name:"Harrison and Station",mins:[22,48,49]},{name:"Jerome Combs",mins:[29]},{name:"Love's",mins:[34]}]},{id:8,name:"Route 8",freq:"Every 60 min",run:"Mon-Fri 5am-9:12pm Sat 7am-9:12pm Sun 8am-3:55pm",stops:[{name:"Kankakee Metro Centre",mins:[0]},{name:"Washington and Water",mins:[3]},{name:"Casey's on Jeffery",mins:[8]},{name:"Merchant and Curtis",mins:[12]},{name:"Kankakee High School",mins:[15]},{name:"Jewel on Washington",mins:[19]},{name:"Kankakee Metro Centre",mins:[30]},{name:"Mulberry and Chicago",mins:[33]},{name:"Hobbie and Willow",mins:[36]},{name:"Broadway and Jefferson",mins:[42]},{name:"Brookmont and Harvard",mins:[48]}]},{id:9,name:"Route 9",freq:"Every 60 min",run:"Mon-Fri 5am-9:26pm Sat 7am-9:26pm Sun 8am-4:10pm",stops:[{name:"Manteno Metro Centre",mins:[0]},{name:"ABC Supply",mins:[7]},{name:"Northfield Square Mall",mins:[30]},{name:"Walmart",mins:[33]},{name:"Manteno Metro Centre",mins:[41]},{name:"E 2nd St",mins:[45]},{name:"Veterans Home",mins:[52]}]},{id:10,name:"Route 10",freq:"Every 60 min",run:"Mon-Fri 5am-9:25pm Sat 7am-9:25pm Sun 8am-4pm",stops:[{name:"Brown Blvd",mins:[0]},{name:"Casey's",mins:[5,34]},{name:"Riverside Campus",mins:[7,36]},{name:"Bourbonnais Metro Centre",mins:[13,42]},{name:"Northfield Square Mall",mins:[30]},{name:"W Bethel Dr",mins:[50]},{name:"Almar Parkway",mins:[55]}]},{id:11,name:"Route 11",freq:"Every 60 min",run:"Mon-Fri 5am-9:25pm Sat 7am-9:25pm Sun 8am-3:55pm",stops:[{name:"Kankakee Metro Centre",mins:[0]},{name:"McDonald's 5th Ave",mins:[4]},{name:"ONU",mins:[11,42]},{name:"Northfield Meadows",mins:[18]},{name:"Northfield Square Mall",mins:[30]},{name:"Kroger",mins:[36]},{name:"Walgreens Kennedy Dr",mins:[48]}]},{id:12,name:"Route 12",freq:"Every 60 min",run:"Mon-Fri 5:30am-9:25pm Sat 7:30am-9:25pm Sun 8:30am-3:55pm",stops:[{name:"Kankakee Metro Centre",mins:[30]},{name:"McDonald's 5th Av",mins:[34]},{name:"Shine FM",mins:[39]},{name:"Meijer",mins:[47]},{name:"Kroger",mins:[55]},{name:"Brown Blvd",mins:[2]},{name:"Heritage/Convent",mins:[11]},{name:"Perry Farm",mins:[16]},{name:"Walgreen's",mins:[19]},{name:"Kankakee Metro Centre",mins:[25]}]},{id:14,name:"Route 14",freq:"Every 60 min",run:"Mon-Fri 5am-9:25pm Sat 7am-9:25pm Sun 8am-3:55pm",stops:[{name:"Kankakee Metro Centre",mins:[0]},{name:"Mulberry/Chicago",mins:[2]},{name:"Fairmont/Court",mins:[9]},{name:"Eagle/Maple",mins:[13]},{name:"Harrison/Station",mins:[20]},{name:"Kankakee Metro Centre",mins:[30]},{name:"Station/Schuyler",mins:[33]},{name:"Mercy Housing",mins:[37]},{name:"Merchant/Curtis",mins:[41]},{name:"Kankakee High School",mins:[45]},{name:"Kankakee Jewel",mins:[49]}]}];
-const MAJOR_HOLIDAYS_INFO=[{name:"New Year's Day",check:(d)=>d.getMonth()===0&&d.getDate()===1},{name:"Independence Day",check:(d)=>d.getMonth()===6&&d.getDate()===4},{name:"Christmas Day",check:(d)=>d.getMonth()===11&&d.getDate()===25},{name:"Memorial Day",check:(d)=>{if(d.getMonth()!==4)return false;let lastMon=31;for(let day=31;day>=25;day--){let test=new Date(d.getFullYear(),4,day);if(test.getDay()===1){lastMon=day;break;}}return d.getDate()===lastMon&&d.getDay()===1;}},{name:"Labor Day",check:(d)=>{if(d.getMonth()!==8)return false;return d.getDate()<=7&&d.getDay()===1;}},{name:"Thanksgiving Day",check:(d)=>{if(d.getMonth()!==10)return false;let thursCount=0;for(let day=1;day<=30;day++){let test=new Date(d.getFullYear(),10,day);if(test.getDay()===4)thursCount++;if(thursCount===4&&day===d.getDate()&&test.getDay()===4)return true;}return false;}}];
-function getHolidayName(d){for(let h of MAJOR_HOLIDAYS_INFO){if(h.check(d))return h.name;}return null;}
-function getServiceWindow(now){const holidayName=getHolidayName(now);const isHoliday=!!holidayName;const day=now.getDay();let startMin,endMin,label,type;if(isHoliday||day===0){startMin=8*60;endMin=16*60;type=isHoliday?'holiday':'sunday';label=isHoliday?`${holidayName} (Sunday Hours: 8:00 AM - 4:00 PM)`:'Sunday: 8:00 AM - 4:00 PM';}else if(day===6){startMin=7*60;endMin=21*60+30;type='saturday';label='Saturday: 7:00 AM - 9:30 PM';}else{startMin=5*60;endMin=21*60+30;type='weekday';label='Weekday: 5:00 AM - 9:30 PM';}return {startMin,endMin,label,type,isHoliday,holidayName};}
-function getRouteSpecificService(now,route){const holidayName=getHolidayName(now);const day=now.getDay();const curMin=now.getHours()*60+now.getMinutes();if([2,5,12].includes(route.id)){let start,end,label;if(holidayName||day===0){start=8*60+30;end=15*60+55;label=holidayName?`${holidayName} (Sun/Hol: 8:30 AM - 3:55 PM)`:'Sunday: 8:30 AM - 3:55 PM';}else if(day===6){start=7*60+30;end=21*60+25;label='Saturday: 7:30 AM - 9:25 PM';}else{start=5*60+30;end=21*60+25;label='Weekday: 5:30 AM - 9:25 PM';}if(curMin<start){const hh=Math.floor(start/60);const mm=start%60;const ap=hh>=12;let hh12=hh%12||12;return {inService:false,reason:`Route ${route.id} starts at ${hh12}:${String(mm).padStart(2,'0')} ${ap?'PM':'AM'}`,label};}if(curMin>end){return {inService:false,reason:`Route ${route.id} ended at ${label.split(' - ')[1]||'end of service'} today`,label};}return {inService:true,label};}if(route.id===6){if(day===0||day===6||holidayName){return {inService:false,reason:`Route 6 does not run on ${holidayName||(day===0?'Sunday':'Saturday')}s`,label:'Mon-Fri Only: 7:30 AM - 5:00 PM'};}const start=7*60+30;const end=17*60;if(curMin<start){return {inService:false,reason:`Route 6 starts at 7:30 AM`,label:'Mon-Fri Only: 7:30 AM - 5:00 PM'};}if(curMin>end){return {inService:false,reason:'Route 6 ended at 5:00 PM today',label:'Mon-Fri Only: 7:30 AM - 5:00 PM'};}return {inService:true,label:'Mon-Fri Only: 7:30 AM - 5:00 PM'};}return null;}
-function isInService(now){const win=getServiceWindow(now);const curMin=now.getHours()*60+now.getMinutes();return {inService:curMin>=win.startMin&&curMin<=win.endMin,window:win,curMin};}
+const MAJOR_HOLIDAYS_INFO=[{name:"New Year's Day",check:(d)=>d.getMonth()===0&&d.getDate()===1},{name:"Independence Day",check:(d)=>d.getMonth()===6&&d.getDate()===4},{name:"Christmas Day",check:(d)=>d.getMonth()===11&&d.getDate()===25},{name:"Memorial Day",check:(d)=>{if(d.getMonth()!==4)return false;let lastMon=31;for(let day=31;day>=25;day--){let test=new Date(d.getFullYear(),4,day);if(test.getDay()===1){lastMon=day;break;}}return d.getDate()===lastMon&&d.getDay()===1;}},{name:"Labor Day",check:(d)=>d.getMonth()===8&&d.getDate()<=7&&d.getDay()===1},{name:"Thanksgiving Day",check:(d)=>{if(d.getMonth()!==10)return false;let c=0;for(let day=1;day<=30;day++){let test=new Date(d.getFullYear(),10,day);if(test.getDay()===4)c++;if(c===4&&day===d.getDate())return true;}return false;}}];
+function getHolidayName(d){for(let h of MAJOR_HOLIDAYS_INFO)if(h.check(d))return h.name;return null;}
+function getServiceWindow(now){const holidayName=getHolidayName(now),isHoliday=!!holidayName,day=now.getDay();let startMin,endMin,label,type;if(isHoliday||day===0){startMin=480;endMin=960;type=isHoliday?'holiday':'sunday';label=isHoliday?holidayName+' (Sunday Hours: 8:00 AM - 4:00 PM)':'Sunday: 8:00 AM - 4:00 PM';}else if(day===6){startMin=420;endMin=1290;type='saturday';label='Saturday: 7:00 AM - 9:30 PM';}else{startMin=300;endMin=1290;type='weekday';label='Weekday: 5:00 AM - 9:30 PM';}return{startMin,endMin,label,type,isHoliday,holidayName};}
+function getRouteSpecificService(now,route){const holidayName=getHolidayName(now),day=now.getDay(),curMin=now.getHours()*60+now.getMinutes();if([2,5,12].includes(route.id)){let start,end,label;if(holidayName||day===0){start=510;end=955;label=holidayName?holidayName+' (Sun/Hol: 8:30 AM - 3:55 PM)':'Sunday: 8:30 AM - 3:55 PM';}else if(day===6){start=450;end=1285;label='Saturday: 7:30 AM - 9:25 PM';}else{start=330;end=1285;label='Weekday: 5:30 AM - 9:25 PM';}if(curMin<start){const hh=Math.floor(start/60),mm=start%60;return{inService:false,reason:'Route '+route.id+' starts at '+(hh%12||12)+':'+String(mm).padStart(2,'0')+' '+(hh>=12?'PM':'AM'),label};}if(curMin>end)return{inService:false,reason:'Route '+route.id+' ended at '+(label.split(' - ')[1]||'end of service')+' today',label};return{inService:true,label};}if(route.id===6){if(day===0||day===6||holidayName)return{inService:false,reason:'Route 6 does not run on '+(holidayName||(day===0?'Sunday':'Saturday'))+'s',label:'Mon-Fri Only: 7:30 AM - 5:00 PM'};if(curMin<450)return{inService:false,reason:'Route 6 starts at 7:30 AM',label:'Mon-Fri Only: 7:30 AM - 5:00 PM'};if(curMin>1020)return{inService:false,reason:'Route 6 ended at 5:00 PM today',label:'Mon-Fri Only: 7:30 AM - 5:00 PM'};return{inService:true,label:'Mon-Fri Only: 7:30 AM - 5:00 PM'};}return null;}
+function isInService(now){const win=getServiceWindow(now),curMin=now.getHours()*60+now.getMinutes();return{inService:curMin>=win.startMin&&curMin<=win.endMin,window:win,curMin};}
 let selectedRouteId=null,expanded=false,routeMenuOpen=false;
 function S0(route,now){let t=now.getMinutes(),r=now.getHours(),best=null,min=Infinity;for(let u of route.stops)for(let i of u.mins){let s=i-t;if(s<0)s+=60;if(s<min){min=s;best={name:u.name,min:i,wait:s,hour:s+t>=60?(r+1)%24:r};}}return best;}
-function formatTime(h,m){let ap=h>=12,hh=h%12||12;return `${hh}:${String(m).padStart(2,'0')} ${ap?'PM':'AM'}`;}
+function formatTime(h,m){return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM');}
 function toggleRouteMenu(e){e.stopPropagation();routeMenuOpen=!routeMenuOpen;document.getElementById('routeMenu').classList.toggle('hidden',!routeMenuOpen);document.getElementById('routeArrow').textContent=routeMenuOpen?'▲':'▼';}
 document.getElementById('routeBtn').onclick=toggleRouteMenu;
 function toggleTimeline(){expanded=!expanded;document.getElementById('timelineBox').className=expanded?'timeline-expanded':'timeline-collapsed';document.getElementById('tapHint').textContent=expanded?'TAP TO COLLAPSE ▲':'TAP TO SEE FULL SCHEDULE ▼';}
 document.getElementById('mainCard').onclick=toggleTimeline;
-function selectRoute(id){selectedRouteId=id;localStorage.setItem('rvm_last_route', id);routeMenuOpen=false;document.getElementById('routeMenu').classList.add('hidden');document.getElementById('routeArrow').textContent='▼';const rs=document.getElementById('routeSearch');if(rs) rs.value='';update();}
+function selectRoute(id){selectedRouteId=id;localStorage.setItem('rvm_last_route',id);routeMenuOpen=false;document.getElementById('routeMenu').classList.add('hidden');document.getElementById('routeArrow').textContent='▼';const rs=document.getElementById('routeSearch');if(rs)rs.value='';update();}
+function menuHTML(){const menuList=document.getElementById('routeMenuList'),searchVal=(document.getElementById('routeSearch')?.value||'').toLowerCase();menuList.innerHTML='';routes.filter(r=>!searchVal||(r.name+' '+r.freq+' '+r.stops.map(s=>s.name).join(' ')).toLowerCase().includes(searchVal)).forEach(r=>{const b=document.createElement('button');b.className='w-full text-left p-3 rounded-xl hover:bg-white/5';b.style.background=r.id===selectedRouteId?'rgba(56,189,248,0.15)':'transparent';b.innerHTML='<span class="font-bold text-sm">'+r.name+'</span> <span class="opacity-60 text-xs">• '+r.freq+'</span><br><span class="text- opacity-40">'+r.run+'</span>';b.onclick=e=>{e.stopPropagation();selectRoute(r.id);};menuList.appendChild(b);});if(!menuList.innerHTML)menuList.innerHTML='<div class="text-center text-slate-500 text-sm py-6">No routes match</div>';}
+function setBadge(cls,text,dotCls){const b=document.getElementById('serviceBadge'),t=document.getElementById('serviceBadgeText'),d=document.getElementById('serviceBadgeDot');if(b)b.className='flex items-center gap-1.5 text- font-bold tracking-widest '+cls;if(t)t.textContent=text;if(d)d.className='w-2 h-2 rounded-full '+dotCls;}
 function update(){
-const now=new Date();
-const menuList=document.getElementById('routeMenuList');const searchVal=(document.getElementById('routeSearch')?.value||'').toLowerCase();menuList.innerHTML='';routes.filter(r=>{if(!searchVal) return true;const hay=(r.name+' '+r.freq+' '+r.stops.map(s=>s.name).join(' ')).toLowerCase();return hay.includes(searchVal);}).forEach(r=>{const b=document.createElement('button');b.className='w-full text-left p-3 rounded-xl hover:bg-white/5';b.style.background=r.id===selectedRouteId?'rgba(56,189,248,0.15)':'transparent';b.innerHTML=`<span class="font-bold text-">${r.name}</span> <span class="opacity-60 text-">• ${r.freq}</span><br><span class="text- opacity-40">${r.run}</span>`;b.onclick=(e)=>{e.stopPropagation();selectRoute(r.id);localStorage.setItem('rvm_last_route', r.id);};menuList.appendChild(b);});
-if(menuList.innerHTML===''){menuList.innerHTML='<div class="text-center text-slate-500 text- py-6">No routes match</div>';}
+const now=new Date();menuHTML();const etaEl=document.getElementById('etaCircle');
 if(selectedRouteId===null){
-  document.getElementById('routeBtnText').innerHTML=`<span class="text- text-slate-300">🔍 Select a Route to Begin</span>`;
-  document.getElementById('routeTag').textContent=`NO ROUTE SELECTED`;
-  const badge0=document.getElementById('serviceBadge');const badgeText0=document.getElementById('serviceBadgeText');const badgeDot0=document.getElementById('serviceBadgeDot');
-  if(badge0){badge0.className='flex items-center gap-1.5 text- font-bold tracking-widest text-slate-400';}
-  if(badgeText0){badgeText0.textContent='NO ROUTE';}
-  if(badgeDot0){badgeDot0.className='w-2 h-2 bg-slate-500 rounded-full';}
-  document.getElementById('closestInfo').innerHTML=`<span class="text-slate-400">Please select a route</span>`;
-  document.getElementById('statusText').innerHTML=`<span class="w-2 h-2 rounded-full bg-blue-400 inline-block mr-2 animate-pulse"></span><b>Select a route</b> from the dropdown above to see live times`;
-  document.getElementById('etaVal').textContent='--';document.getElementById('etaLabel').textContent='NO ROUTE';
-  document.getElementById('nextStopName').textContent='No route selected';document.getElementById('nextStopTime').textContent=`Tap the dropdown above • ${routes.length} routes available`;document.getElementById('phoneTime').textContent=`Phone: ${now.toLocaleTimeString()}`;
-  const etaEl=document.getElementById('etaCircle');etaEl.style.background='radial-gradient(circle at 30% 30%, rgba(107,114,128,0.2), rgba(15,23,42,0.8))';etaEl.style.borderColor='rgba(255,255,255,0.15)';etaEl.style.animation='none';
-  const list=document.getElementById('timelineList');list.innerHTML='<div class="text-center text-slate-500 text- py-6">Select a route to see stops</div>';return;
+document.getElementById('routeBtnText').innerHTML='<span class="text-sm text-slate-300">🔍 Select a Route to Begin</span>';
+document.getElementById('routeTag').textContent='NO ROUTE SELECTED';setBadge('text-slate-400','NO ROUTE','bg-slate-500');
+document.getElementById('closestInfo').innerHTML='<span class="text-slate-400">Please select a route</span>';
+document.getElementById('statusText').innerHTML='<b>Select a route</b> from the dropdown above to see live times';
+document.getElementById('etaVal').textContent='--';document.getElementById('etaLabel').textContent='NO ROUTE';
+document.getElementById('nextStopName').textContent='No route selected';
+document.getElementById('nextStopTime').textContent='Tap the dropdown above • '+routes.length+' routes available';
+document.getElementById('phoneTime').textContent='Phone: '+now.toLocaleTimeString();
+etaEl.style.background='radial-gradient(circle at 30% 30%, rgba(107,114,128,0.2), rgba(15,23,42,0.8))';etaEl.style.borderColor='rgba(255,255,255,0.15)';etaEl.style.animation='none';
+document.getElementById('timelineList').innerHTML='<div class="text-center text-slate-500 text-sm py-6">Select a route to see stops</div>';return;
 }
-const route=routes.find(r=>r.id===selectedRouteId)||routes[0];const serviceCheck=isInService(now);const win=serviceCheck.window;
-const routeSpecific=getRouteSpecificService(now,route);
-let isOutOfService=!serviceCheck.inService;let outReason=win.label;let bannerExtra='';
-if(routeSpecific&&!routeSpecific.inService){isOutOfService=true;outReason=routeSpecific.reason;if(route.id===6){bannerExtra=`<div class="mt-2 text- bg-amber-500/15 border border-amber-500/30 text-amber-200 rounded-xl px-3 py-2">⚠ Route 6: Mon-Fri ONLY 7:30 AM - 5:00 PM • No weekends/holidays</div>`;}else if(route.id===2){bannerExtra=`<div class="mt-2 text- bg-blue-500/15 border border-blue-500/30 text-blue-200 rounded-xl px-3 py-2">ℹ Route 2: Mon-Fri 5:30 AM - 9:25 PM • Sat 7:30 AM - 9:25 PM • Sun/Hol 8:30 AM - 3:55 PM</div>`;}}
-if(isOutOfService||(routeSpecific&&!routeSpecific.inService)){
-  document.getElementById('routeBtnText').innerHTML=`<span class="bg-blue-500 text-slate-900 rounded-full px-2.5 py-0.5 text- font-black">${route.name}</span><span class="text- opacity-70">${route.freq}</span>`;
-  if(route.id===2){document.getElementById('routeTag').textContent=`${route.name} • ${routeSpecific?routeSpecific.label:win.label} • CLOSED`;}else{document.getElementById('routeTag').textContent=`${route.name} • WEEKDAYS 7:30a-5p • CLOSED`;}
-  document.getElementById('closestInfo').innerHTML=`<span class="text-amber-400">No Service</span> - ${outReason}`;
-  const badge=document.getElementById('serviceBadge');const badgeText=document.getElementById('serviceBadgeText');const badgeDot=document.getElementById('serviceBadgeDot');
-  if(badge){badge.className='flex items-center gap-1.5 text- font-bold tracking-widest text-red-400';}
-  if(badgeText){badgeText.textContent='CLOSED • NO SERVICE';}
-  if(badgeDot){badgeDot.className='w-2 h-2 bg-red-500 rounded-full shadow-[0_0_6px_#ef4444]';}
-  document.getElementById('statusText').innerHTML=`<div class="flex flex-col"><span><span class="w-2 h-2 rounded-full bg-red-500 inline-block mr-2"></span><b>Not in Service</b> - ${outReason}</span>${bannerExtra}</div>`;
-  document.getElementById('etaVal').textContent='--';document.getElementById('etaLabel').textContent='CLOSED';
-  document.getElementById('nextStopName').textContent=outReason;document.getElementById('nextStopTime').textContent=`${routeSpecific?routeSpecific.label:win.label}`;document.getElementById('phoneTime').textContent=`Phone: ${now.toLocaleTimeString()} • ${routeSpecific?routeSpecific.label:win.label}`;
-  const etaEl=document.getElementById('etaCircle');etaEl.style.background='radial-gradient(circle at 30% 30%, rgba(107,114,128,0.2), rgba(15,23,42,0.8))';etaEl.style.borderColor='rgba(107,114,128,0.4)';etaEl.style.animation='none';
-  const list=document.getElementById('timelineList');list.innerHTML='';route.stops.forEach((s)=>{const div=document.createElement('div');div.className='relative flex items-start gap-3 opacity-40';div.innerHTML=`<div class="w-10 h-10 rounded-full flex items-center justify-center text- font-bold flex-shrink-0" style="background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.12)">:${String(s.mins[0]).padStart(2,'0')}</div><div class="flex-1"><span style="font-size:14px;font-weight:600;color:rgba(248,250,252,0.6)">${s.name}</span></div>`;list.appendChild(div);});return;
+const route=routes.find(r=>r.id===selectedRouteId)||routes[0],serviceCheck=isInService(now),win=serviceCheck.window,routeSpecific=getRouteSpecificService(now,route);
+let isOut=!serviceCheck.inService,outReason=win.label,bannerExtra='';
+if(routeSpecific&&!routeSpecific.inService){isOut=true;outReason=routeSpecific.reason;if(route.id===6)bannerExtra='<div class="mt-2 text-xs bg-amber-500/15 border border-amber-500/30 text-amber-200 rounded-xl px-3 py-2">⚠ Route 6: Mon-Fri ONLY 7:30 AM - 5:00 PM • No weekends/holidays</div>';else if(route.id===2)bannerExtra='<div class="mt-2 text-xs bg-blue-500/15 border border-blue-500/30 text-blue-200 rounded-xl px-3 py-2">ℹ Route 2: Mon-Fri 5:30 AM - 9:25 PM • Sat 7:30 AM - 9:25 PM • Sun/Hol 8:30 AM - 3:55 PM</div>';}
+document.getElementById('routeBtnText').innerHTML='<span class="bg-blue-500 text-slate-900 rounded-full px-2.5 py-0.5 text-xs font-black">'+route.name+'</span><span class="text-xs opacity-70">'+route.freq+'</span>';
+if(isOut){
+document.getElementById('routeTag').textContent=route.id===2?route.name+' • '+(routeSpecific?routeSpecific.label:win.label)+' • CLOSED':route.name+' • WEEKDAYS 7:30a-5p • CLOSED';
+document.getElementById('closestInfo').innerHTML='<span class="text-amber-400">No Service</span> - '+outReason;
+setBadge('text-red-400','CLOSED • NO SERVICE','bg-red-500');
+document.getElementById('statusText').innerHTML='<div class="flex flex-col"><span><b>Not in Service</b> - '+outReason+'</span>'+bannerExtra+'</div>';
+document.getElementById('etaVal').textContent='--';document.getElementById('etaLabel').textContent='CLOSED';
+document.getElementById('nextStopName').textContent=outReason;
+document.getElementById('nextStopTime').textContent=routeSpecific?routeSpecific.label:win.label;
+document.getElementById('phoneTime').textContent='Phone: '+now.toLocaleTimeString()+' • '+(routeSpecific?routeSpecific.label:win.label);
+etaEl.style.background='radial-gradient(circle at 30% 30%, rgba(107,114,128,0.2), rgba(15,23,42,0.8))';etaEl.style.borderColor='rgba(107,114,128,0.4)';etaEl.style.animation='none';
+const list=document.getElementById('timelineList');list.innerHTML='';route.stops.forEach(s=>{const div=document.createElement('div');div.className='relative flex items-start gap-3 opacity-40';div.innerHTML='<div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.12)">:'+String(s.mins[0]).padStart(2,'0')+'</div><div class="flex-1"><span style="font-size:14px;font-weight:600">'+s.name+'</span></div>';list.appendChild(div);});return;
 }
 const closest=S0(route,now);
-document.getElementById('routeBtnText').innerHTML=`<span class="bg-blue-500 text-slate-900 rounded-full px-2.5 py-0.5 text- font-black">${route.name}</span><span class="text- opacity-70">${route.freq}</span>`;
-document.getElementById('routeTag').textContent=`${route.name} • ${route.run}`;
-document.getElementById('closestInfo').textContent=`Closest bus: ${closest?closest.name:'—'}`;
-  const badge2=document.getElementById('serviceBadge');const badgeText2=document.getElementById('serviceBadgeText');const badgeDot2=document.getElementById('serviceBadgeDot');
-  if(badge2){badge2.className='flex items-center gap-1.5 text- font-bold tracking-widest text-emerald-400';}
-  if(badgeText2){badgeText2.textContent='ON TIME';}
-  if(badgeDot2){badgeDot2.className='w-2 h-2 bg-emerald-400 rounded-full shadow-[0_0_6px_#22c55e]';}
-document.getElementById('statusText').innerHTML=closest?`Next bus in <b>${closest.wait} min</b> at <b>${route.name}</b> • ${formatTime(closest.hour,closest.min)} • ${route.freq}`:`Select a route`;
-const etaEl=document.getElementById('etaCircle');const wait=closest?closest.wait:0;
+document.getElementById('routeTag').textContent=route.name+' • '+route.run;
+document.getElementById('closestInfo').textContent='Closest bus: '+(closest?closest.name:'—');
+setBadge('text-emerald-400','ON TIME','bg-emerald-400');
+document.getElementById('statusText').innerHTML=closest?'Next bus in <b>'+closest.wait+' min</b> at <b>'+route.name+'</b> • '+formatTime(closest.hour,closest.min)+' • '+route.freq:'Select a route';
+const wait=closest?closest.wait:0;
 document.getElementById('etaVal').textContent=wait===0?'NOW':wait;document.getElementById('etaLabel').textContent=wait===0?'DEPARTING':'MIN';
 if(wait<=5){etaEl.style.background='radial-gradient(circle at 30% 30%, rgba(239,68,68,0.25), rgba(15,23,42,0.8))';etaEl.style.borderColor='rgba(239,68,68,0.6)';etaEl.style.animation='pulse-urgent 1.2s infinite';}else{etaEl.style.background='radial-gradient(circle at 30% 30%, rgba(56,189,248,0.28), rgba(15,23,42,0.9))';etaEl.style.borderColor='rgba(56,189,248,0.4)';etaEl.style.animation='pulse-glow 2.2s infinite';}
 document.getElementById('nextStopName').textContent=closest?closest.name:'Select stop';
-document.getElementById('nextStopTime').textContent=closest?`At ${formatTime(closest.hour,closest.min)} (:${String(closest.min).padStart(2,'0')}) • in ${closest.wait} min`:'—';
-document.getElementById('phoneTime').textContent=`Phone: ${now.toLocaleTimeString()} • If 3:06 now, 3:15 bus = 9 min`;
+document.getElementById('nextStopTime').textContent=closest?'At '+formatTime(closest.hour,closest.min)+' (:'+String(closest.min).padStart(2,'0')+') • in '+closest.wait+' min':'—';
+document.getElementById('phoneTime').textContent='Phone: '+now.toLocaleTimeString()+' • If 3:06 now, 3:15 bus = 9 min';
 const list=document.getElementById('timelineList');list.innerHTML='';
-route.stops.forEach((s,i)=>{const isNext=closest&&s.name===closest.name&&s.mins.includes(closest.min);const div=document.createElement('div');div.className='relative flex items-start gap-3';div.innerHTML=`<div class="w-10 h-10 rounded-full flex items-center justify-center text- font-bold flex-shrink-0" style="background:${isNext?'rgba(56,189,248,0.22)':'rgba(255,255,255,0.06)'};border:2px solid ${isNext?'rgba(56,189,248,0.7)':'rgba(255,255,255,0.12)'}">:${String(s.mins[0]).padStart(2,'0')}</div><div class="flex-1"><span style="font-size:14px;font-weight:${isNext?800:600}">${s.name}</span>${isNext?`<span class="text- font-bold px-2 py- rounded-full ml-2" style="background:#38bdf8;color:#0f172a">NEXT • ${closest.wait} MIN</span>`:''}</div>`;list.appendChild(div);});
+route.stops.forEach(s=>{const isNext=closest&&s.name===closest.name&&s.mins.includes(closest.min);const div=document.createElement('div');div.className='relative flex items-start gap-3';div.innerHTML='<div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:'+(isNext?'rgba(56,189,248,0.22)':'rgba(255,255,255,0.06)')+';border:2px solid '+(isNext?'rgba(56,189,248,0.7)':'rgba(255,255,255,0.12)')+'">:'+String(s.mins[0]).padStart(2,'0')+'</div><div class="flex-1"><span style="font-size:14px;font-weight:'+(isNext?800:600)+'">'+s.name+'</span>'+(isNext?'<span class="text- font-bold px-2 py-0.5 rounded-full ml-2" style="background:#38bdf8;color:#0f172a">NEXT • '+closest.wait+' MIN</span>':'')+'</div>';list.appendChild(div);});
 }
 const routeSearchEl=document.getElementById('routeSearch');
-if(routeSearchEl){routeSearchEl.addEventListener('input', ()=>{ updateMenuOnly(); });routeSearchEl.addEventListener('click', (e)=>e.stopPropagation());}
-function updateMenuOnly(){
-  const menuList=document.getElementById('routeMenuList');if(!menuList) return;
-  const searchVal=(document.getElementById('routeSearch')?.value||'').toLowerCase();
-  menuList.innerHTML='';routes.filter(r=>{if(!searchVal) return true;const hay=(r.name+' '+r.freq+' '+r.stops.map(s=>s.name).join(' ')).toLowerCase();return hay.includes(searchVal);}).forEach(r=>{
-    const b=document.createElement('button');b.className='w-full text-left p-3 rounded-xl hover:bg-white/5';
-    b.style.background=r.id===selectedRouteId?'rgba(56,189,248,0.15)':'transparent';
-    b.innerHTML=`<span class="font-bold text-">${r.name}</span> <span class="opacity-60 text-">• ${r.freq}</span><br><span class="text- opacity-40">${r.run}</span>`;
-    b.onclick=(e)=>{e.stopPropagation();selectRoute(r.id);localStorage.setItem('rvm_last_route', r.id);};menuList.appendChild(b);
-  });
-}
-const STOP_COORDS={"Family Dollar":[41.13534232590066,-87.87541566341548],"Azzarelli Apartments":[41.132558282787926,-87.86705282325629],"St Mary's":[41.11903859618852,-87.873694804222],"Walgreens Court St":[41.12069010731733,-87.8681846486396],"Kankakee Metro Centre":[41.123252014616064,-87.86243904719272],"Northfield Square Mall":[41.1762603485573,-87.85018855003774],"Signature/Double Jack":[41.17548517569144,-87.84012889651318],"Adventure Church":[41.17173215344119,-87.84525792466242],"Meijer Southbound":[41.159552329462045,-87.84633372817697],"Meijer (Southbound)":[41.159552329462045,-87.84633372817697],"Broadway Shelter":[41.14450219665159,-87.86013271366927],"Village Hall/Broadway":[41.14232037968721,-87.86514656012761],"Meijer Northbound":[41.159552329462045,-87.84633372817697],"Meijer (Northbound)":[41.159552329462045,-87.84633372817697],"Walmart":[41.1913335160717,-87.84670254739918],"Bradley Library":[41.14793254750473,-87.85589640882556],"Christine and Uncle Leo":[41.15948289062793,-87.84624081899254],"Target":[41.17423038434954,-87.85373226541836],"Christine Dr behind Meijer":[41.15948289062793,-87.84624081899254],"Christine Dr. (behind Meijer)":[41.15948289062793,-87.84624081899254],"Village Square":[41.1365,-87.865],"KCTC":[41.13935292096647,-87.86039750344446],"East Court Village":[41.11839166871631,-87.8333283807284],"Frontage Road":[41.11925675397913,-87.83265554707361],"Spruce and Fairmont":[41.12440122768351,-87.84070788381479],"St Mary's Hospital":[41.12116295605891,-87.87064785436392],"Riverside Medical Center":[41.12383330605369,-87.88369326258646],"Kankakee County Health Dept":[41.117823129215054,-87.89826997896004],"Kankakee County Health Dept.":[41.117823129215054,-87.89826997896004],"Kankakee Estates":[41.0972047248434,-87.8692240937097],"K.C.C.":[41.09792067659045,-87.85062342805118],"K.C.C":[41.09792067659045,-87.85062342805118],"Del Monte":[41.07871589370375,-87.87366662119103],"Walmart Kankakee":[41.08011100815308,-87.8597795221251],"Jerome Combs":[41.07473614772268,-87.85906562492492],"Schuyler and River":[41.11672549179573,-87.86453673865978],"Harrison and Station":[41.11833618234924,-87.85992313487188],"Love's":[41.073173140614216,-87.86845954634103],"Washington and Water":[41.106012519620215,-87.87043428971234],"Casey's on Jeffery":[41.10576465134114,-87.87864562300906],"Merchant and Curtis":[41.11990004056166,-87.88760700866004],"Merchant/Curtis":[41.11990004056166,-87.88760700866004],"Kankakee High School":[41.10586325862682,-87.8836241495066],"Jewel on Washington":[41.116374675009936,-87.86832066410358],"Mulberry and Chicago":[41.127362905178444,-87.85705602784672],"Mulberry/Chicago":[41.127362905178444,-87.85705602784672],"Hobbie and Willow":[41.12599602231651,-87.84079523687518],"Broadway and Jefferson":[41.14448240451726,-87.84699784000101],"Brookmont and Harvard":[41.13520018118087,-87.84367834952168],"Manteno Metro Centre":[41.249941093563756,-87.83396435391984],"ABC Supply":[41.24957033252565,-87.85823485385484],"E. 2nd St.":[41.25055847427754,-87.82920850983977],"E 2nd St":[41.25055847427754,-87.82920850983977],"Veterans' Home":[41.23744894652634,-87.80740739383387],"Veterans Home":[41.23744894652634,-87.80740739383387],"Brown Blvd.":[41.159404281071126,-87.88200568928173],"Brown Blvd":[41.159404281071126,-87.88200568928173],"Casey's":[41.17828391176039,-87.87541613699665],"Riverside Campus":[41.186761671739895,-87.87480535668745],"Bourbonnais Metro Centre":[41.19211971384574,-87.85388660942918],"W. Bethel Dr.":[41.17007963893411,-87.8769921317929],"W Bethel Dr":[41.17007963893411,-87.8769921317929],"Almar Parkway":[41.162948486175914,-87.88960639872772],"McDonald's 5th Ave.":[41.1326117754686,-87.87677284999614],"McDonald's 5th Ave":[41.1326117754686,-87.87677284999614],"McDonald's 5th Av":[41.1326117754686,-87.87677284999614],"ONU":[41.153721762263274,-87.87410652758352],"Northfield Meadows":[41.16762980982191,-87.84087733559768],"Kroger":[41.16271068571246,-87.87220974513384],"Walgreens Kennedy Dr.":[41.13234219260196,-87.87678109564315],"Walgreens Kennedy Dr":[41.13234219260196,-87.87678109564315],"Shine FM":[41.15220119805676,-87.8762914403508],"Meijer":[41.159552329462045,-87.84633372817697],"Heritage/Convent":[41.164397441386505,-87.87605929529754],"Perry Farm":[41.14513141081932,-87.8761003596662],"Walgreen's":[41.13234219260196,-87.87678109564315],"Fairmont/Court":[41.1190439816238,-87.84379627277646],"Eagle/Maple":[41.11384931363248,-87.8423653344399],"Eagle and Chicago":[41.115,-87.85],"Maple and Eagle":[41.108,-87.845],"Station/Schuyler":[41.11773987875508,-87.86392499482622],"Mercy Housing":[41.121,-87.858],"Kankakee Jewel":[41.116374675009936,-87.86832066410358],"Aroma Park Shelter":[41.08,-87.808],"Crestview":[41.09,-87.82],"Riverside East":[41.095,-87.83],"Dollar General":[41.1,-87.835]};
-function haversine(lat1, lon1, lat2, lon2){const R=6371e3;const toRad=x=>x*Math.PI/180;const dLat=toRad(lat2-lat1);const dLon=toRad(lon2-lon1);const a=Math.sin(dLat/2)**2+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;const c=2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));return R*c;}
+if(routeSearchEl){routeSearchEl.addEventListener('input',menuHTML);routeSearchEl.addEventListener('click',e=>e.stopPropagation());}
+const STOP_COORDS={"Family Dollar":[41.13534232590066,-87.87541566341548],"Azzarelli Apartments":[41.132558282787926,-87.86705282325629],"St Mary's":[41.11903859618852,-87.873694804222],"Walgreens Court St":[41.12069010731733,-87.8681846486396],"Kankakee Metro Centre":[41.123252014616064,-87.86243904719272],"Northfield Square Mall":[41.1762603485573,-87.85018855003774],"Signature/Double Jack":[41.17548517569144,-87.84012889651318],"Adventure Church":[41.17173215344119,-87.84525792466242],"Meijer Southbound":[41.159552329462045,-87.84633372817697],"Broadway Shelter":[41.14450219665159,-87.86013271366927],"Village Hall/Broadway":[41.14232037968721,-87.86514656012761],"Meijer Northbound":[41.159552329462045,-87.84633372817697],"Walmart":[41.1913335160717,-87.84670254739918],"Bradley Library":[41.14793254750473,-87.85589640882556],"Christine and Uncle Leo":[41.15948289062793,-87.84624081899254],"Target":[41.17423038434954,-87.85373226541836],"Christine Dr behind Meijer":[41.15948289062793,-87.84624081899254],"Village Square":[41.1365,-87.865],"KCTC":[41.13935292096647,-87.86039750344446],"East Court Village":[41.11839166871631,-87.8333283807284],"Frontage Road":[41.11925675397913,-87.83265554707361],"Spruce and Fairmont":[41.12440122768351,-87.84070788381479],"St Mary's Hospital":[41.12116295605891,-87.87064785436392],"Riverside Medical Center":[41.12383330605369,-87.88369326258646],"Kankakee County Health Dept":[41.117823129215054,-87.89826997896004],"Kankakee Estates":[41.0972047248434,-87.8692240937097],"K.C.C.":[41.09792067659045,-87.85062342805118],"Del Monte":[41.07871589370375,-87.87366662119103],"Walmart Kankakee":[41.08011100815308,-87.8597795221251],"Jerome Combs":[41.07473614772268,-87.85906562492492],"Schuyler and River":[41.11672549179573,-87.86453673865978],"Harrison and Station":[41.11833618234924,-87.85992313487188],"Love's":[41.073173140614216,-87.86845954634103],"Washington and Water":[41.106012519620215,-87.87043428971234],"Casey's on Jeffery":[41.10576465134114,-87.87864562300906],"Merchant and Curtis":[41.11990004056166,-87.88760700866004],"Merchant/Curtis":[41.11990004056166,-87.88760700866004],"Kankakee High School":[41.10586325862682,-87.8836241495066],"Jewel on Washington":[41.116374675009936,-87.86832066410358],"Mulberry and Chicago":[41.127362905178444,-87.85705602784672],"Mulberry/Chicago":[41.127362905178444,-87.85705602784672],"Hobbie and Willow":[41.12599602231651,-87.84079523687518],"Broadway and Jefferson":[41.14448240451726,-87.84699784000101],"Brookmont and Harvard":[41.13520018118087,-87.84367834952168],"Manteno Metro Centre":[41.249941093563756,-87.83396435391984],"ABC Supply":[41.24957033252565,-87.85823485385484],"E 2nd St":[41.25055847427754,-87.82920850983977],"Veterans Home":[41.23744894652634,-87.80740739383387],"Brown Blvd":[41.159404281071126,-87.88200568928173],"Casey's":[41.17828391176039,-87.87541613699665],"Riverside Campus":[41.186761671739895,-87.87480535668745],"Bourbonnais Metro Centre":[41.19211971384574,-87.85388660942918],"W Bethel Dr":[41.17007963893411,-87.8769921317929],"Almar Parkway":[41.162948486175914,-87.88960639872772],"McDonald's 5th Ave":[41.1326117754686,-87.87677284999614],"McDonald's 5th Av":[41.1326117754686,-87.87677284999614],"ONU":[41.153721762263274,-87.87410652758352],"Northfield Meadows":[41.16762980982191,-87.84087733559768],"Kroger":[41.16271068571246,-87.87220974513384],"Walgreens Kennedy Dr":[41.13234219260196,-87.87678109564315],"Shine FM":[41.15220119805676,-87.8762914403508],"Meijer":[41.159552329462045,-87.84633372817697],"Heritage/Convent":[41.164397441386505,-87.87605929529754],"Perry Farm":[41.14513141081932,-87.8761003596662],"Walgreen's":[41.13234219260196,-87.87678109564315],"Fairmont/Court":[41.1190439816238,-87.84379627277646],"Eagle/Maple":[41.11384931363248,-87.8423653344399],"Eagle and Chicago":[41.115,-87.85],"Maple and Eagle":[41.108,-87.845],"Station/Schuyler":[41.11773987875508,-87.86392499482622],"Mercy Housing":[41.121,-87.858],"Kankakee Jewel":[41.116374675009936,-87.86832066410358],"Aroma Park Shelter":[41.08,-87.808],"Crestview":[41.09,-87.82],"Riverside East":[41.095,-87.83],"Dollar General":[41.1,-87.835]};
+function haversine(lat1,lon1,lat2,lon2){const R=6371e3,toRad=x=>x*Math.PI/180,dLat=toRad(lat2-lat1),dLon=toRad(lon2-lon1),a=Math.sin(dLat/2)**2+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
 function findNearestStop(){
-  const btn=document.getElementById('gpsBtn');const txt=document.getElementById('gpsText');const icon=document.getElementById('gpsIcon');const res=document.getElementById('gpsResult');
-  if(!navigator.geolocation){if(res){res.classList.remove('hidden');res.innerHTML='⚠ Location not supported';}return;}
-  if(txt) txt.textContent='LOCATING...';if(btn) btn.disabled=true;if(icon) icon.textContent='⌛';
-  navigator.geolocation.getCurrentPosition(pos=>{
-    const {latitude, longitude}=pos.coords;let all=[];
-    routes.forEach(route=>{route.stops.forEach(stop=>{const c=STOP_COORDS[stop.name];if(!c) return;const d=haversine(latitude,longitude,c[0],c[1]);all.push({stop,route,dist:d});});});
-    all.sort((a,b)=>a.dist-b.dist);const top=all.slice(0,3);
-    if(top.length>0){
-      const best=top[0];const miles=(best.dist*0.000621371).toFixed(2);
-      if(txt) txt.textContent=`NEAREST: ${best.stop.name} • ${best.route.name} (${miles} mi)`;
-      if(res){res.classList.remove('hidden');let html=`<div class="font-black text-blue-300 mb-1">📍 Closest to you:</div>`;top.forEach((item,idx)=>{const m=(item.dist*0.000621371).toFixed(2);const isBest=idx===0;html+=`<div class="flex items-center justify-between py-1.5 ${isBest?'bg-white/[0.06] rounded-lg px-2':''}"><span class="${isBest?'font-bold':''}">${isBest?'⭐':''} ${item.stop.name} <span class="opacity-60">(${m} mi) on ${item.route.name}</span></span><button onclick="selectRoute(${item.route.id})" class="ml-2 bg-blue-500 text-slate-900 px-2.5 py-1 rounded-full text- font-black">${isBest?'USE':'SELECT'}</button></div>`;});html+=`<div class="mt-2 text- opacity-60">Suggestion only</div>`;res.innerHTML=html;}
-    }else{if(res){res.classList.remove('hidden');res.innerHTML='⚠ No stops with GPS data found';}}
-    if(btn) btn.disabled=false;if(icon) icon.textContent='📍';
-  },err=>{if(res){res.classList.remove('hidden');res.innerHTML=`⚠ Location error: ${err.message} • Enable location`;}if(txt) txt.textContent='USE MY LOCATION • FIND NEAREST STOP';if(btn) btn.disabled=false;if(icon) icon.textContent='📍';},{enableHighAccuracy:true,timeout:8000,maximumAge:60000});
+const btn=document.getElementById('gpsBtn'),txt=document.getElementById('gpsText'),icon=document.getElementById('gpsIcon'),res=document.getElementById('gpsResult');
+if(!navigator.geolocation){if(res){res.classList.remove('hidden');res.innerHTML='⚠ Location not supported';}return;}
+if(txt)txt.textContent='LOCATING...';if(btn)btn.disabled=true;if(icon)icon.textContent='⌛';
+navigator.geolocation.getCurrentPosition(pos=>{
+let all=[];routes.forEach(route=>route.stops.forEach(stop=>{const c=STOP_COORDS[stop.name];if(c)all.push({stop,route,dist:haversine(pos.coords.latitude,pos.coords.longitude,c[0],c[1])});}));
+all.sort((a,b)=>a.dist-b.dist);const top=all.slice(0,3);
+if(top.length){const best=top[0];if(txt)txt.textContent='NEAREST: '+best.stop.name+' • '+best.route.name+' ('+(best.dist*0.000621371).toFixed(2)+' mi)';
+if(res){res.classList.remove('hidden');let html='<div class="font-black text-blue-300 mb-1">📍 Closest to you:</div>';top.forEach((item,idx)=>{const isBest=idx===0;html+='<div class="flex items-center justify-between py-1.5 '+(isBest?'bg-white/[0.06] rounded-lg px-2':'')+'"><span class="'+(isBest?'font-bold':'')+'">'+(isBest?'⭐':'')+' '+item.stop.name+' <span class="opacity-60">('+(item.dist*0.000621371).toFixed(2)+' mi) on '+item.route.name+'</span></span><button onclick="selectRoute('+item.route.id+')" class="ml-2 bg-blue-500 text-slate-900 px-2.5 py-1 rounded-full text- font-black">'+(isBest?'USE':'SELECT')+'</button></div>';});html+='<div class="mt-2 text- opacity-60">Suggestion only</div>';res.innerHTML=html;}
+}else if(res){res.classList.remove('hidden');res.innerHTML='⚠ No stops with GPS data found';}
+if(btn)btn.disabled=false;if(icon)icon.textContent='📍';
+},err=>{if(res){res.classList.remove('hidden');res.innerHTML='⚠ Location error: '+err.message+' • Enable location';}if(txt)txt.textContent='USE MY LOCATION • FIND NEAREST STOP';if(btn)btn.disabled=false;if(icon)icon.textContent='📍';},{enableHighAccuracy:true,timeout:8000,maximumAge:60000});
 }
-let pullStartY=0;let pulling=false;
-const appContainer=document.querySelector('.app-container');
-const pullIndicator=document.getElementById('pullIndicator');
+let pullStartY=0,pulling=false;
+const appContainer=document.querySelector('.app-container'),pullIndicator=document.getElementById('pullIndicator');
 if(appContainer){
-  appContainer.addEventListener('touchstart', e=>{if(appContainer.scrollTop===0){pullStartY=e.touches[0].clientY;pulling=true;}},{passive:true});
-  appContainer.addEventListener('touchmove', e=>{if(!pulling) return;const curY=e.touches[0].clientY;const diff=curY-pullStartY;if(diff>0&&appContainer.scrollTop===0){if(pullIndicator){pullIndicator.classList.add('active');pullIndicator.innerHTML=diff>70?'<span>↻</span> Release to refresh...':'<span>↓</span> Pull to refresh...';}if(diff>70){appContainer.style.transform=`translateY(${Math.min(diff*0.4,60)}px)`;}}},{passive:true});
-  appContainer.addEventListener('touchend', e=>{if(!pulling) return;pulling=false;const diff=e.changedTouches[0].clientY-pullStartY;appContainer.style.transform='translateY(0px)';if(pullIndicator) pullIndicator.classList.remove('active');if(diff>70){if(pullIndicator){pullIndicator.classList.add('active');pullIndicator.innerHTML='<span class="animate-spin">↻</span> Refreshing...';}setTimeout(()=>{update();if(pullIndicator) pullIndicator.classList.remove('active');},600);if(navigator.vibrate) navigator.vibrate(50);}pullStartY=0;});
+appContainer.addEventListener('touchstart',e=>{if(window.scrollY===0){pullStartY=e.touches[0].clientY;pulling=true;}},{passive:true});
+appContainer.addEventListener('touchmove',e=>{if(!pulling)return;const diff=e.touches[0].clientY-pullStartY;if(diff>0&&window.scrollY===0&&pullIndicator){pullIndicator.classList.add('active');pullIndicator.innerHTML=diff>70?'<span>↻</span> Release to refresh...':'<span>↓</span> Pull to refresh...';}},{passive:true});
+const endPull=e=>{if(!pulling)return;pulling=false;const diff=e.changedTouches?e.changedTouches[0].clientY-pullStartY:0;if(pullIndicator)pullIndicator.classList.remove('active');if(diff>70&&window.scrollY===0){if(pullIndicator){pullIndicator.classList.add('active');pullIndicator.innerHTML='<span class="animate-spin">↻</span> Refreshing...';}setTimeout(()=>{update();if(pullIndicator)pullIndicator.classList.remove('active');},600);if(navigator.vibrate)navigator.vibrate(50);}pullStartY=0;};
+appContainer.addEventListener('touchend',endPull);appContainer.addEventListener('touchcancel',endPull);
 }
-window.addEventListener('click',(e)=>{if(!e.target.closest('#routeDropdownRoot')){routeMenuOpen=false;document.getElementById('routeMenu').classList.add('hidden');document.getElementById('routeArrow').textContent='▼';}});
+window.addEventListener('click',e=>{if(!e.target.closest('#routeDropdownRoot')){routeMenuOpen=false;document.getElementById('routeMenu').classList.add('hidden');document.getElementById('routeArrow').textContent='▼';}});
 update();setInterval(update,30000);
-if ('serviceWorker' in navigator) {window.addEventListener('load', ()=>{navigator.serviceWorker.register('/rvmapp/sw.js').catch(()=>{});});}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/rvmapp/sw.js').catch(()=>{});});}
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const firebaseConfig = {apiKey: "AIzaSyCRDkusyC05EzBiT8ZBj8JpZd8E5qVd-4g",authDomain: "rvm-software-manifest.firebaseapp.com",databaseURL: "https://rvm-software-manifest-default-rtdb.firebaseio.com",projectId: "rvm-software-manifest",storageBucket: "rvm-software-manifest.appspot.com",messagingSenderId: "1096220577213",appId: "1:1096220577213:web:8c9a0f8f1a2b3c4d5e6f7a"};
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const alertsRefForDot = ref(db, 'alerts');
-onValue(alertsRefForDot, (snap)=>{
-  const val = snap.val();
-  const dot = document.getElementById('noticesDot');
-  const countEl = document.getElementById('noticesCount');
-  const statusText = document.getElementById('statusText');
-  if(!dot) return;
-  if(!val){dot.classList.add('hidden');if(countEl) countEl.classList.add('hidden');return;}
-  const entries = Object.entries(val).map(([id,data])=>({id,...data})).filter(a=>a.active!==false && (!a.expiresAtTS || Date.now() < a.expiresAtTS) && (!a.startsAtTS || Date.now() >= a.startsAtTS)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  const lastSeen = parseInt(localStorage.getItem('rvm_last_seen_notices_ts')||'0');
-  const unread = entries.filter(a=>(a.createdAt||0) > lastSeen);
-  if(unread.length>0 && entries.length>0){
-    dot.classList.remove('hidden');
-    if(countEl){countEl.textContent = unread.length>9?'9+':unread.length;countEl.classList.remove('hidden');}
-    if(navigator.vibrate) navigator.vibrate([100,50,100]);
-    const alertBanner=document.getElementById('alertBanner');const alertTextEl=document.getElementById('alertText');
-    if(alertBanner && alertTextEl && unread[0]){alertBanner.classList.remove('hidden');alertTextEl.innerHTML = `<b class="text-red-400">${unread[0].route||'SYSTEM'} ALERT:</b> ${unread[0].title} - Tap NOTICES`;}else if(alertBanner){alertBanner.classList.add('hidden');}
-  } else {dot.classList.add('hidden');if(countEl) countEl.classList.add('hidden');}
+const firebaseConfig={apiKey:"AIzaSyCRDkusyC05EzBiT8ZBj8JpZd8E5qVd-4g",authDomain:"rvm-software-manifest.firebaseapp.com",databaseURL:"https://rvm-software-manifest-default-rtdb.firebaseio.com",projectId:"rvm-software-manifest",storageBucket:"rvm-software-manifest.appspot.com",messagingSenderId:"1096220577213",appId:"1:1096220577213:web:8c9a0f8f1a2b3c4d5e6f7a"};
+const app=initializeApp(firebaseConfig),db=getDatabase(app);
+onValue(ref(db,'alerts'),snap=>{
+const val=snap.val(),dot=document.getElementById('noticesDot'),countEl=document.getElementById('noticesCount');
+if(!dot)return;
+if(!val){dot.classList.add('hidden');if(countEl)countEl.classList.add('hidden');return;}
+const entries=Object.entries(val).map(([id,data])=>({id,...data})).filter(a=>a.active!==false&&(!a.expiresAtTS||Date.now()<a.expiresAtTS)&&(!a.startsAtTS||Date.now()>=a.startsAtTS)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+const unread=entries.filter(a=>(a.createdAt||0)>parseInt(localStorage.getItem('rvm_last_seen_notices_ts')||'0'));
+if(unread.length&&entries.length){
+dot.classList.remove('hidden');
+if(countEl){countEl.textContent=unread.length>9?'9+':unread.length;countEl.classList.remove('hidden');}
+if(navigator.vibrate)navigator.vibrate([100,50,100]);
+const banner=document.getElementById('alertBanner'),text=document.getElementById('alertText');
+if(banner&&text){banner.classList.remove('hidden');text.innerHTML='<b class="text-red-400">'+(unread[0].route||'SYSTEM')+' ALERT:</b> '+unread[0].title+' - Tap NOTICES';}
+}else{dot.classList.add('hidden');if(countEl)countEl.classList.add('hidden');}
 });
 </script>
 </body>
