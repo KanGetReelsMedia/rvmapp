@@ -12,7 +12,7 @@
   (function () {
     try {
       var t = localStorage.getItem('rvm-passes-theme');
-      if (t === 'dark' || t === 'dim' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      if (t === 'dark' || t === 'dim' || t === 'light' || t === 'psychedelic') document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
   })();
 </script>
@@ -74,6 +74,25 @@
     --canvas-opacity: .22;
     --accent: #93c5fd; --accent-soft: rgba(147,197,253,.12); --accent-border: rgba(147,197,253,.25);
   }
+  [data-theme="psychedelic"] {
+    color-scheme: dark;
+    --bg: linear-gradient(180deg,#12002e 0%,#2a005e 55%,#12002e 100%);
+    --text: #fff; --muted: #f5e6ff; --muted-2: #e9d5ff;
+    --panel: rgba(18,0,46,.68); --panel-border: rgba(255,0,229,.55);
+    --panel-shadow: 0 0 28px rgba(255,0,229,.45), 0 0 55px rgba(0,212,255,.30);
+    --chip: rgba(255,255,255,.08); --chip-2: rgba(255,255,255,.12);
+    --chip-border: rgba(255,0,229,.45); --chip-border-2: rgba(255,234,0,.35);
+    --drawer-bg: rgba(18,0,46,.95); --drawer-border: rgba(255,0,229,.55);
+    --link-bg: rgba(255,255,255,.12); --link-border: rgba(255,234,0,.45);
+    --btn-bg: rgba(18,0,46,.9); --btn-border: #ff00e5;
+    --canvas-opacity: .85;
+    --accent: #ffea00; --accent-soft: rgba(255,234,0,.12); --accent-border: rgba(255,234,0,.45);
+  }
+  [data-theme="psychedelic"] #canvas { filter:hue-rotate(90deg) saturate(2.2); }
+  [data-theme="psychedelic"] #hamburgerBtn { box-shadow:0 0 22px rgba(255,0,229,.7); }
+  [data-theme="psychedelic"] #hamburgerBtn span { background:#ffea00; }
+  [data-theme="psychedelic"] .drawer-link.active { background:linear-gradient(90deg,#ff00e5,#7a00ff,#00d4ff); border-color:#ffea00; }
+  [data-theme="psychedelic"] .theme-switch button[aria-pressed="true"] { background:linear-gradient(90deg,#ff00e5,#ffea00,#00ff87,#00d4ff); color:#12002e; }
 
   body { background:var(--bg) !important; color:var(--text) !important; }
   #canvas { opacity:var(--canvas-opacity) !important; }
@@ -95,7 +114,7 @@
   footer { color:var(--text) !important; }
 
   /* Theme switcher — segmented pill in the header */
-  .theme-switch { display:flex; gap:2px; padding:3px; border-radius:9999px; background:var(--chip); border:1px solid var(--chip-border); }
+  .theme-switch { display:flex; flex-wrap:wrap; justify-content:center; gap:2px; padding:3px; border-radius:9999px; background:var(--chip); border:1px solid var(--chip-border); }
   .theme-switch button { border:0; background:transparent; color:var(--muted); font-size:9px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; border-radius:9999px; cursor:pointer; transition:.2s; }
   .theme-switch button[aria-pressed="true"] { background:var(--text); color:var(--panel); box-shadow:0 2px 8px rgba(0,0,0,.25); }
   [data-theme="light"] .theme-switch button[aria-pressed="true"] { background:#0f172a; color:#fff; }
@@ -121,36 +140,36 @@
   }
 </style>
 </head>
-<body class="text-slate-50 antialiased overflow-hidden h-[100dvh] flex flex-col items-center justify-center relative">
+<body class="text-slate-50 antialiased overflow-hidden h- flex flex-col items-center justify-center relative">
 <canvas id="canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
 <button id="hamburgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
 <div id="drawerOverlay" onclick="toggleDrawer(false)"></div>
 <aside id="drawer">
   <div class="flex items-center gap-3 pb-4 border-b border-black/10">
-    <div><p class="font-black text-[15px] leading-tight">BUS PASSES</p><p class="text-[9px] font-bold tracking-[0.25em] text-blue-600 uppercase">Token Transit</p></div>
+    <div><p class="font-black text- leading-tight">BUS PASSES</p><p class="text- font-bold tracking-[0.25em] text-blue-600 uppercase">Token Transit</p></div>
   </div>
   <nav class="flex flex-col gap-2.5 mt-5">
-    <a href="status.html" class="drawer-link" data-page="status.html">⚠ <span>Alerts</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="index.html" class="drawer-link" data-page="index.html">🚌 <span>Find Bus</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="midway.html" class="drawer-link" data-page="midway.html">✈ <span>Midway</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="notices.html" class="drawer-link" data-page="notices.html">📋 <span>How to Ride</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="passes.html" class="drawer-link active" data-page="passes.html">🎫 <span>Passes</span><span class="ml-auto text-[10px]">●</span></a>
-    <a href="weather.html" class="drawer-link" data-page="weather.html">☁ <span>Weather</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
+    <a href="status.html" class="drawer-link" data-page="status.html">⚠ <span>Alerts</span><span class="ml-auto text- opacity-50">→</span></a>
+    <a href="index.html" class="drawer-link" data-page="index.html">🚌 <span>Find Bus</span><span class="ml-auto text- opacity-50">→</span></a>
+    <a href="midway.html" class="drawer-link" data-page="midway.html">✈ <span>Midway</span><span class="ml-auto text- opacity-50">→</span></a>
+    <a href="notices.html" class="drawer-link" data-page="notices.html">📋 <span>How to Ride</span><span class="ml-auto text- opacity-50">→</span></a>
+    <a href="passes.html" class="drawer-link active" data-page="passes.html">🎫 <span>Passes</span><span class="ml-auto text-">●</span></a>
+    <a href="weather.html" class="drawer-link" data-page="weather.html">☁ <span>Weather</span><span class="ml-auto text- opacity-50">→</span></a>
   </nav>
   <div class="mt-auto space-y-3">
     <a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
-    <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="block text-center text-[10px] font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
+    <a href="https://www.rivervalleymetro.com" target="_blank" rel="noopener" class="block text-center text- font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
   </div>
 </aside>
-<main class="app-container relative z-10 w-full max-w-[420px] h-[95dvh] overflow-y-auto px-5 pt-8 pb-10 scrollbar-hide flex flex-col justify-between">
+<main class="app-container relative z-10 w-full max-w- h- overflow-y-auto px-5 pt-8 pb-10 scrollbar-hide flex flex-col justify-between">
 <header class="glass-panel rounded-[2.5rem] p-6 text-center mb-4 flex-none">
 <div class="w-12 h-1 bg-white/10 rounded-full mx-auto mb-4"></div>
 <div class="flex justify-between items-center px-2">
 <div class="text-left">
 <h1 class="text-2xl font-black tracking-tighter italic uppercase leading-none">BUS <span class="text-blue-500">PASSES</span></h1>
-<p class="text-[9px] mt-1 text-slate-400 font-bold tracking-[0.3em] uppercase">Token Transit</p>
+<p class="text- mt-1 text-slate-400 font-bold tracking-[0.3em] uppercase">Token Transit</p>
 </div>
-<div class="bg-blue-500/10 border border-blue-500/20 px-3 py-1.5 rounded-xl text-blue-400 text-[9px] font-black uppercase tracking-widest">Official</div>
+<div class="bg-blue-500/10 border border-blue-500/20 px-3 py-1.5 rounded-xl text-blue-400 text- font-black uppercase tracking-widest">Official</div>
 </div>
 <!-- THEME SWITCHER -->
 <div class="flex justify-center mt-4">
@@ -158,6 +177,7 @@
     <button type="button" data-theme-choice="light" aria-pressed="true" onclick="setTheme('light')">☀ Light</button>
     <button type="button" data-theme-choice="dim" aria-pressed="false" onclick="setTheme('dim')">🌤 Dim</button>
     <button type="button" data-theme-choice="dark" aria-pressed="false" onclick="setTheme('dark')">🌙 Dark</button>
+    <button type="button" data-theme-choice="psychedelic" aria-pressed="false" onclick="setTheme('psychedelic')">🌈 Psychedelic</button>
   </div>
 </div>
 </header>
@@ -175,24 +195,24 @@
 </a>
 <a href="https://play.google.com/store/apps/details?id=com.tokentransit.tokentransit&hl=en-US&pli=1" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 w-full py-4 px-6 bg-white hover:bg-slate-100 text-slate-900 font-black text-sm uppercase tracking-wider rounded-2xl shadow-lg active:scale-95 transition-all duration-200 border border-white/10">
 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5C3 21.88 4.12 23 5.5 23L20 12L5.5 1C4.12 1 3 2.12 3 3.5V20.5Z" /></svg>
-<span>Buy on Android</span>
+<span>Buy on 【entity-Android¦canonical_name=Android】</span>
 </a>
 </div>
 <div class="mt-4 flex items-center justify-center gap-2">
-<span class="w-8 h-[1px] bg-white/10"></span>
-<span class="text-[9px] text-slate-500 font-bold tracking-widest uppercase">OR</span>
-<span class="w-8 h-[1px] bg-white/10"></span>
+<span class="w-8 h- bg-white/10"></span>
+<span class="text- text-slate-500 font-bold tracking-widest uppercase">OR</span>
+<span class="w-8 h- bg-white/10"></span>
 </div>
 <div class="mt-4 flex gap-2">
-<a href="https://token-transit.com" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:bg-white/10 transition">Visit TokenTransit.com</a>
+<a href="https://token-transit.com" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text- font-bold uppercase tracking-widest text-slate-400 hover:bg-white/10 transition">Visit TokenTransit.com</a>
 </div>
 <div class="mt-8 pt-5 border-t border-white/5">
-<p class="text-[9px] text-slate-500 font-black uppercase tracking-[0.2em]">Secure Payment Checkout</p>
-<p class="text-[8px] text-slate-600 font-bold mt-0.5">Powered by Token Transit Partner Program</p>
+<p class="text- text-slate-500 font-black uppercase tracking-[0.2em]">Secure Payment Checkout</p>
+<p class="text- text-slate-600 font-bold mt-0.5">Powered by Token Transit Partner Program</p>
 </div>
 </div>
 </section>
-<footer class="text-center opacity-30 text-[9px] font-bold tracking-widest uppercase pt-2 flex-none">&copy; 2027 Kan Get Real Media</footer>
+<footer class="text-center opacity-30 text- font-bold tracking-widest uppercase pt-2 flex-none">&copy; 2027 Kan Get Real Media</footer>
 </main>
 <script id="vs" type="x-shader/x-vertex">attribute vec2 position; void main(){gl_Position=vec4(position,0.,1.);}</script>
 <script id="fs" type="x-shader/x-fragment">
@@ -216,9 +236,9 @@ void main(){
     b.setAttribute('aria-expanded', String(show));
     b.setAttribute('aria-label', show ? 'Close menu' : 'Open menu');
   }
-  /* --- Theme: light / dim / dark, saved per device --- */
+  /* --- Theme: light / dim / dark / psychedelic, saved per device --- */
   function setTheme(theme) {
-    if (theme !== 'light' && theme !== 'dim' && theme !== 'dark') theme = 'light';
+    if (theme !== 'light' && theme !== 'dim' && theme !== 'dark' && theme !== 'psychedelic') theme = 'light';
     document.documentElement.setAttribute('data-theme', theme);
     try { localStorage.setItem('rvm-passes-theme', theme); } catch (e) {}
     document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
