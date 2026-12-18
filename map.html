@@ -65,98 +65,161 @@ body{background:linear-gradient(180deg,#eaf2fb 0%,#dbe7f3 45%,#cbd5e1 100%) !imp
 .drawer-link.active span{color:#fff !important}
 #noticesDot{position:absolute;top:8px;right:10px;width:14px;height:14px;background:#ef4444;border-radius:9999px;border:2px solid #fff;box-shadow:0 0 10px #ef4444}
 #noticesCount{position:absolute;top:2px;right:2px;background:#ef4444;color:#fff;font-size:8px;font-weight:900;padding:2px 6px;border-radius:9999px;min-width:14px;text-align:center;line-height:1}
+/* THEMES - added only */
+.theme-switch{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:3px;border-radius:9999px;background:rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.12);margin-top:12px}
+.theme-switch button{border:0;background:transparent;color:#475569;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:9999px;cursor:pointer}
+.theme-switch button[aria-pressed="true"]{background:#0b2a4a;color:#fff}
+[data-theme="dim"] body{background:linear-gradient(180deg,#334155,#1e293b 55%,#0f172a)!important;color:#f8fafc!important}
+[data-theme="dark"] body{background:linear-gradient(180deg,#0f172a,#020617 55%,#000)!important;color:#f8fafc!important}
+[data-theme="dim"] #canvas{opacity:.35!important}
+[data-theme="dark"] #canvas{opacity:.5!important}
+[data-theme="dim"] .glass-panel,[data-theme="dark"] .glass-panel{background:rgba(30,41,59,.82)!important;border-color:rgba(255,255,255,.14)!important;color:#f8fafc!important}
+[data-theme="dark"] .glass-panel{background:rgba(15,23,42,.85)!important}
+[data-theme="dim"] .text-slate-50,[data-theme="dark"] .text-slate-50{color:#f8fafc!important}
+[data-theme="dim"] .text-slate-300,[data-theme="dark"] .text-slate-300{color:#cbd5e1!important}
+[data-theme="dim"] .text-slate-400,[data-theme="dark"] .text-slate-400{color:#94a3b8!important}
+[data-theme="dim"] .text-blue-400,[data-theme="dark"] .text-blue-400{color:#38bdf8!important}
+[data-theme="dim"] .text-emerald-400,[data-theme="dark"] .text-emerald-400{color:#34d399!important}
+[data-theme="dim"] .text-amber-400,[data-theme="dark"] .text-amber-400{color:#fbbf24!important}
+[data-theme="dim"] .text-red-400,[data-theme="dark"] .text-red-400{color:#f87171!important}
+[data-theme="dim"] .bg-white\/5,[data-theme="dark"] .bg-white\/5{background:rgba(255,255,255,.05)!important}
+[data-theme="dim"] .bg-white\/\[0\.06\],[data-theme="dark"] .bg-white\/\[0\.06\]{background:rgba(255,255,255,.06)!important}
+[data-theme="dim"] .bg-white\/\[0\.07\],[data-theme="dark"] .bg-white\/\[0\.07\]{background:rgba(255,255,255,.07)!important}
+[data-theme="dim"] .bg-white\/\[0\.09\],[data-theme="dark"] .bg-white\/\[0\.09\]{background:rgba(255,255,255,.09)!important}
+[data-theme="dim"] .border-white\/10,[data-theme="dark"] .border-white\/10{border-color:rgba(255,255,255,.14)!important}
+[data-theme="dim"] .bg-slate-900\/95,[data-theme="dark"] .bg-slate-900\/95{background:rgba(15,23,42,.97)!important;color:#f8fafc!important}
+[data-theme="dim"] #routeSearch,[data-theme="dark"] #routeSearch{color:#fff!important}
+[data-theme="dim"] #drawer,[data-theme="dark"] #drawer{background:#0f172a;color:#f8fafc;border-color:rgba(255,255,255,.14)}
+[data-theme="dim"] .drawer-link,[data-theme="dark"] .drawer-link{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#e2e8f0}
+[data-theme="dim"] .drawer-link.active,[data-theme="dark"] .drawer-link.active{background:#0284c7;color:#fff!important}
+[data-theme="dim"] #hamburgerBtn,[data-theme="dark"] #hamburgerBtn{background:rgba(15,23,42,.9);border-color:rgba(255,255,255,.2)}
+[data-theme="dim"] #hamburgerBtn span,[data-theme="dark"] #hamburgerBtn span{background:#e2e8f0}
+[data-theme="dim"] .theme-switch,[data-theme="dark"] .theme-switch{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+[data-theme="dim"] .theme-switch button,[data-theme="dark"] .theme-switch button{color:#94a3b8}
+[data-theme="dim"] .theme-switch button[aria-pressed="true"],[data-theme="dark"] .theme-switch button[aria-pressed="true"]{background:#e0f2fe;color:#0b2a4a}
+[data-theme="psychedelic"] body{background:#12002e!important;color:#fff!important}
+[data-theme="psychedelic"] #canvas{opacity:.85!important;filter:hue-rotate(90deg) saturate(2.2)}
+[data-theme="psychedelic"] .glass-panel{background:rgba(18,0,46,.68)!important;border-color:rgba(255,0,229,.55)!important;box-shadow:0 0 28px rgba(255,0,229,.45),0 0 55px rgba(0,212,255,.3)!important;color:#fff!important}
+[data-theme="psychedelic"] .text-slate-50{color:#fff!important}
+[data-theme="psychedelic"] .text-slate-300{color:#f5e6ff!important}
+[data-theme="psychedelic"] .text-slate-400,[data-theme="psychedelic"] .text-slate-500{color:#e9d5ff!important}
+[data-theme="psychedelic"] .text-blue-400{color:#ffea00!important}
+[data-theme="psychedelic"] .text-emerald-400{color:#00ff87!important}
+[data-theme="psychedelic"] .text-amber-400{color:#ffea00!important}
+[data-theme="psychedelic"] .text-red-400{color:#ff4d6d!important}
+[data-theme="psychedelic"] .bg-white\/5{background:rgba(255,255,255,.08)!important}
+[data-theme="psychedelic"] .bg-white\/\[0\.06\]{background:rgba(255,255,255,.1)!important}
+[data-theme="psychedelic"] .border-white\/10{border-color:rgba(255,0,229,.45)!important}
+[data-theme="psychedelic"] .bg-slate-900\/95{background:rgba(18,0,46,.97)!important;color:#fff!important}
+[data-theme="psychedelic"] #routeSearch{color:#fff!important}
+[data-theme="psychedelic"] #drawer{background:rgba(18,0,46,.95);color:#fff;border-color:rgba(255,0,229,.55)}
+[data-theme="psychedelic"] .drawer-link{background:rgba(255,255,255,.12);border-color:rgba(255,234,0,.45);color:#fff}
+[data-theme="psychedelic"] .drawer-link.active{background:linear-gradient(90deg,#ff00e5,#7a00ff,#00d4ff);color:#fff!important;border-color:#ffea00}
+[data-theme="psychedelic"] #hamburgerBtn{background:rgba(18,0,46,.9);border-color:#ff00e5;box-shadow:0 0 22px rgba(255,0,229,.7)}
+[data-theme="psychedelic"] #hamburgerBtn span{background:#ffea00}
+[data-theme="psychedelic"] .theme-switch{background:rgba(18,0,46,.75);border-color:rgba(255,0,229,.55)}
+[data-theme="psychedelic"] .theme-switch button{color:#f5e6ff}
+[data-theme="psychedelic"] .theme-switch button[aria-pressed="true"]{background:linear-gradient(90deg,#ff00e5,#ffea00,#00ff87,#00d4ff);color:#12002e}
 </style>
 </head>
-<body class="text-slate-50 antialiased overflow-hidden h-[100dvh] flex flex-col items-center justify-center relative">
+<body class="text-slate-50 antialiased overflow-hidden h- flex flex-col items-center justify-center relative">
 <canvas id="canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
 <!-- HAMBURGER -->
 <button id="hamburgerBtn" aria-label="Open menu" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
 <div id="drawerOverlay" onclick="toggleDrawer(false)"></div>
 <aside id="drawer">
   <div class="flex items-center gap-3 pb-4 border-b border-black/10">
-    <div><p class="font-black text-[15px] leading-tight">FIND BUS</p><p class="text-[9px] font-bold tracking-[0.25em] text-blue-600 uppercase">Go Where You Want To Go</p></div>
+    <div><p class="font-black text- leading-tight">FIND BUS</p><p class="text- font-bold tracking-[0.25em] text-blue-600 uppercase">Go Where You Want To Go</p></div>
   </div>
   <nav class="flex flex-col gap-2.5 mt-5">
-    <a href="status.html" class="drawer-link" data-page="status.html">⚠ <span>Alerts</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="index.html" class="drawer-link active" data-page="index.html">🚌 <span>Find Bus</span><span class="ml-auto text-[10px]">●</span></a>
-    <a href="midway.html" class="drawer-link" data-page="midway.html">✈ <span>Midway</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="notices.html" class="drawer-link" data-page="notices.html"><span id="noticesDot" class="hidden"><span class="absolute inset-0 rounded-full bg-red-500 animate-ping"></span></span><span id="noticesCount" class="hidden">0</span>📋 <span>Notices</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="passes.html" class="drawer-link" data-page="passes.html">🎫 <span>Passes</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
-    <a href="weather.html" class="drawer-link" data-page="weather.html">☁ <span>Weather</span><span class="ml-auto text-[10px] opacity-50">→</span></a>
+    <a href="status.html" class="drawer-link" data-page="status.html">⚠ <span>Alerts</span><span class="ml-auto text- opacity-50">→</span></a>
+    <a href="index.html" class="drawer-link active" data-page="index.html">🚌 <span>Find Bus</span><span class="ml-auto text-">●</span></a>
+    <a href="midway.html" class="drawer-link" data-page="midway.html">✈ <span>Midway</span><span class="ml-auto text- opacity-50">→</span></a>
+    <a href="notices.html" class="drawer-link" data-page="notices.html"><span id="noticesDot" class="hidden"><span class="absolute inset-0 rounded-full bg-red-500 animate-ping"></span></span><span id="noticesCount" class="hidden">0</span>📋 <span>How to ride</span><span class="ml-auto text- opacity-50">→</span></a>
+    <a href="passes.html" class="drawer-link" data-page="passes.html">🎫 <span>Passes</span><span class="ml-auto text- opacity-50">→</span></a>
+    <a href="weather.html" class="drawer-link" data-page="weather.html">☁ <span>Weather</span><span class="ml-auto text- opacity-50">→</span></a>
   </nav>
   <div class="mt-auto space-y-3">
     <a href="tel:8159374287" class="drawer-link justify-center !bg-[#0b2a4a] !text-white !border-[#0b2a4a]">📞 CALL DISPATCH</a>
-    <a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text-[10px] font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
+    <a href="https://www.rivervalleymetro.com" target="_blank" class="block text-center text- font-bold tracking-widest text-blue-600 uppercase">rivervalleymetro.com ↗</a>
   </div>
 </aside>
-<main class="app-container relative z-10 w-full max-w-[420px] h-[95dvh] overflow-y-auto px-5 pt-8 pb-10">
+<main class="app-container relative z-10 w-full max-w- h- overflow-y-auto px-5 pt-8 pb-10">
 <header class="glass-panel rounded-[2.5rem] p-6 mb-4 relative z-[500] overflow-visible">
 <div class="bg-white rounded-[1.4rem] p-3 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(255,255,255,0.15)]">
-<img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="RVM Logo" class="w-full max-w-[240px] h-auto object-contain" />
+<img src="https://www.rivervalleymetro.com/wp-content/themes/wp-bootstrap-rivervalley/assets/images/logo-river-valley-metro-color.png" alt="RVM Logo" class="w-full max-w- h-auto object-contain" />
 </div>
 <div class="flex items-center gap-4 mb-5">
 <a href="index.html" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">←</a>
-<div><h1 class="text-xl font-black uppercase italic">Find Bus</h1><p class="text-[9px] text-blue-400 font-bold tracking-[0.4em] uppercase">Go Where You Want TO GO</div>
+<div><h1 class="text-xl font-black uppercase italic">Find Bus</h1><p class="text- text-blue-400 font-bold tracking-[0.4em] uppercase">Go Where You Want TO GO</div>
 </div>
 <div class="relative" id="routeDropdownRoot" style="z-index:999; isolation:isolate">
 <button id="routeBtn" class="w-full flex items-center justify-between bg-white/5 hover:bg-white/[0.07] border border-white/10 rounded-2xl px-4 py-4 font-bold transition relative" style="z-index:1000">
 <span id="routeBtnText" class="flex items-center gap-2"></span>
 <span id="routeArrow" class="text-xs opacity-60">▼</span>
 </button>
-<div id="routeMenu" class="hidden absolute top-[108%] left-0 right-0 bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-2xl max-h-[380px] overflow-hidden p-1.5 shadow-[0_25px_80px_rgba(0,0,0,0.9)] flex flex-col" style="z-index:99999">
-      <input id="routeSearch" type="text" placeholder="Search route or stop..." class="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-[13px] mb-1.5 outline-none focus:border-blue-500/50" />
+<div id="routeMenu" class="hidden absolute top-[108%] left-0 right-0 bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-2xl max-h- overflow-hidden p-1.5 shadow-[0_25px_80px_rgba(0,0,0,0.9)] flex flex-col" style="z-index:99999">
+      <input id="routeSearch" type="text" placeholder="Search route or stop..." class="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text- mb-1.5 outline-none focus:border-blue-500/50" />
       <div id="routeMenuList" class="overflow-y-auto flex-1"></div>
     </div>
 </div>
-<button id="gpsBtn" onclick="findNearestStop()" class="w-full mt-3 py-3 rounded-2xl font-black text-[11px] tracking-[0.12em] bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 flex items-center justify-center gap-2">
+<button id="gpsBtn" onclick="findNearestStop()" class="w-full mt-3 py-3 rounded-2xl font-black text- tracking-[0.12em] bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 flex items-center justify-center gap-2">
 <span id="gpsIcon">📍</span> <span id="gpsText">USE MY LOCATION • FIND NEAREST STOP</span>
 </button>
-<div id="gpsResult" class="hidden mt-2 rounded-xl bg-blue-500/10 border border-blue-500/20 px-3 py-2 text-[11px]"></div>
+<div id="gpsResult" class="hidden mt-2 rounded-xl bg-blue-500/10 border border-blue-500/20 px-3 py-2 text-"></div>
+<div class="theme-switch" role="group" aria-label="Theme">
+<button type="button" data-theme-choice="light" onclick="setTheme('light')">☀ Light</button>
+<button type="button" data-theme-choice="dim" onclick="setTheme('dim')">🌤 Dim</button>
+<button type="button" data-theme-choice="dark" onclick="setTheme('dark')">🌙 Dark</button>
+<button type="button" data-theme-choice="psychedelic" onclick="setTheme('psychedelic')">🌈 Psychedelic</button>
+</div>
 </div>
 </header>
-<div id="pullIndicator" class="flex items-center justify-center gap-2 py-2 text-[11px] text-blue-400 font-bold"><span class="animate-spin">↻</span> Pull to refresh...</div>
-<div id="alertBanner" class="hidden glass-panel rounded-3xl px-4 py-3 mb-3 text-[12px] flex items-center gap-2 relative border-red-500/30 bg-red-500/10" style="z-index:1">
+<div id="pullIndicator" class="flex items-center justify-center gap-2 py-2 text- text-blue-400 font-bold"><span class="animate-spin">↻</span> Pull to refresh...</div>
+<div id="alertBanner" class="hidden glass-panel rounded-3xl px-4 py-3 mb-3 text- flex items-center gap-2 relative border-red-500/30 bg-red-500/10" style="z-index:1">
 <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444] animate-pulse"></span>
 <span id="alertText"></span>
 </div>
-<div id="status-msg" class="glass-panel rounded-3xl px-4 py-3 mb-3 text-[12px] flex items-center gap-2 relative" style="z-index:1">
+<div id="status-msg" class="glass-panel rounded-3xl px-4 py-3 mb-3 text- flex items-center gap-2 relative" style="z-index:1">
 <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#22c55e]"></span>
 <span id="statusText">Select a route to begin</span>
 </div>
-<div id="mainCard" class="glass-panel rounded-[32px] p-6 cursor-pointer relative" style="z-index:1">
+<div id="mainCard" class="glass-panel rounded- p-6 cursor-pointer relative" style="z-index:1">
 <div class="flex justify-between items-center mb-3">
-<span id="routeTag" class="bg-blue-500/15 border border-blue-500/30 text-blue-400 rounded-full px-3 py-1 text-[12px] font-black"></span>
-<span id="serviceBadge" class="flex items-center gap-1.5 text-[11px] font-bold tracking-widest text-emerald-400"><span id="serviceBadgeDot" class="w-2 h-2 bg-emerald-400 rounded-full shadow-[0_0_6px_#22c55e]"></span> <span id="serviceBadgeText">ON TIME</span></span>
+<span id="routeTag" class="bg-blue-500/15 border border-blue-500/30 text-blue-400 rounded-full px-3 py-1 text- font-black"></span>
+<span id="serviceBadge" class="flex items-center gap-1.5 text- font-bold tracking-widest text-emerald-400"><span id="serviceBadgeDot" class="w-2 h-2 bg-emerald-400 rounded-full shadow-[0_0_6px_#22c55e]"></span> <span id="serviceBadgeText">ON TIME</span></span>
 </div>
-<div id="closestInfo" class="font-black text-[18px] leading-tight"></div>
+<div id="closestInfo" class="font-black text- leading-tight"></div>
 <div class="flex items-center gap-5 mt-6">
-<div id="etaCircle" class="w-[120px] h-[120px] rounded-full flex items-center justify-center flex-col border-4 flex-shrink-0">
+<div id="etaCircle" class="w- h- rounded-full flex items-center justify-center flex-col border-4 flex-shrink-0">
 <div class="flex flex-col items-center">
-<span id="etaVal" class="text-[36px] font-black leading-none tabular-nums"></span>
-<span id="etaLabel" class="text-[10px] tracking-[0.18em] font-bold opacity-60 mt-1">MIN</span>
+<span id="etaVal" class="text- font-black leading-none tabular-nums"></span>
+<span id="etaLabel" class="text- tracking-[0.18em] font-bold opacity-60 mt-1">MIN</span>
 </div>
 </div>
 <div class="flex-1 min-w-0">
-<div id="nextStopName" class="font-bold text-[15px] leading-tight"></div>
-<div id="nextStopTime" class="text-[13px] text-slate-300 mt-1 leading-snug"></div>
-<div id="phoneTime" class="font-mono text-[11px] text-slate-500 mt-2"></div>
+<div id="nextStopName" class="font-bold text- leading-tight"></div>
+<div id="nextStopTime" class="text- text-slate-300 mt-1 leading-snug"></div>
+<div id="phoneTime" class="font-mono text- text-slate-500 mt-2"></div>
 </div>
 </div>
 </div>
-<div id="tapHint" class="mt-4 text-center text-blue-400 text-[11px] font-black tracking-[0.14em]">TAP TO SEE FULL SCHEDULE ▼</div>
+<div id="tapHint" class="mt-4 text-center text-blue-400 text- font-black tracking-[0.14em]">TAP TO SEE FULL SCHEDULE ▼</div>
 <div id="timelineBox" class="timeline-collapsed">
-<div class="rounded-[18px] px-3 py-3 mb-3 text-[11px] leading-[1.4] bg-blue-500/5 border border-blue-500/10 text-slate-400"><b class="text-blue-400">How to read:</b> :05 = 5 min past every hour. Tap a stop to see travel to next. Looped routes repeat.</div>
+<div class="rounded- px-3 py-3 mb-3 text- leading-[1.4] bg-blue-500/5 border border-blue-500/10 text-slate-400"><b class="text-blue-400">How to read:</b> :05 = 5 min past every hour. Tap a stop to see travel to next. Looped routes repeat.</div>
 <div id="fullTimeline" class="relative pl-1">
-<div class="absolute left-[19px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue-500/50 to-white/5"></div>
-<div id="timelineList" class="flex flex-col gap-[14px]"></div>
+<div class="absolute left- top-2 bottom-2 w- bg-gradient-to-b from-blue-500/50 to-white/5"></div>
+<div id="timelineList" class="flex flex-col gap-"></div>
 </div>
 </div>
-<button onclick="window.open('tel:8159374287')" class="w-full mt-6 py-4 rounded-[22px] font-black text-[13px] tracking-wide bg-gradient-to-br from-emerald-500 to-emerald-600 border border-white/10 shadow-[0_12px_24px_rgba(34,197,94,0.25)]">📞 CALL DISPATCH • (815) 937-4287</button>
+<button onclick="window.open('tel:8159374287')" class="w-full mt-6 py-4 rounded- font-black text- tracking-wide bg-gradient-to-br from-emerald-500 to-emerald-600 border border-white/10 shadow-[0_12px_24px_rgba(34,197,94,0.25)]">📞 CALL DISPATCH • (815) 937-4287</button>
 </main>
 <script id="vs" type="x-shader/x-vertex">attribute vec2 position; void main(){gl_Position=vec4(position,0.,1.);}</script>
 <script id="fs" type="x-shader/x-fragment">precision highp float; uniform float uTime; uniform vec2 uRes; void main(){vec2 uv=(gl_FragCoord.xy-0.5*uRes)/min(uRes.x,uRes.y);float t=uTime*0.1;vec3 c=vec3(0.);for(float i=1.;i<4.;i++){uv.x+=.4/i*sin(i*3.*uv.y+t);uv.y+=.4/i*cos(i*3.*uv.x+t);c+=.004/abs(sin(t+uv.y+uv.x));}gl_FragColor=vec4(c*vec3(.05,.2,.6),1.);}</script>
 <script>
 function toggleDrawer(force){const d=document.getElementById('drawer'),o=document.getElementById('drawerOverlay'),b=document.getElementById('hamburgerBtn');const show=force!==undefined?force:!d.classList.contains('show');d.classList.toggle('show',show);o.classList.toggle('show',show);b.classList.toggle('open',show);}
+function setTheme(t){if(!['light','dim','dark','psychedelic'].includes(t))t='light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('rvm-notices-theme',t);}catch(e){}document.querySelectorAll('[data-theme-choice]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-choice')===t));});}
+(function(){var t='light';try{t=localStorage.getItem('rvm-notices-theme')||'light';}catch(e){}setTheme(t);})();
 const canvas=document.getElementById('canvas'),gl=canvas.getContext('webgl');
 function resize(){canvas.width=innerWidth;canvas.height=innerHeight;gl.viewport(0,0,canvas.width,canvas.height);}
 addEventListener('resize',resize);resize();
@@ -181,13 +244,13 @@ document.getElementById('mainCard').onclick=toggleTimeline;
 function selectRoute(id){selectedRouteId=id;localStorage.setItem('rvm_last_route', id);routeMenuOpen=false;document.getElementById('routeMenu').classList.add('hidden');document.getElementById('routeArrow').textContent='▼';const rs=document.getElementById('routeSearch');if(rs) rs.value='';update();}
 function update(){
 const now=new Date();
-const menuList=document.getElementById('routeMenuList');const searchVal=(document.getElementById('routeSearch')?.value||'').toLowerCase();menuList.innerHTML='';routes.filter(r=>{if(!searchVal) return true;const hay=(r.name+' '+r.freq+' '+r.stops.map(s=>s.name).join(' ')).toLowerCase();return hay.includes(searchVal);}).forEach(r=>{const b=document.createElement('button');b.className='w-full text-left p-3 rounded-xl hover:bg-white/5';b.style.background=r.id===selectedRouteId?'rgba(56,189,248,0.15)':'transparent';b.innerHTML=`<span class="font-bold text-[14px]">${r.name}</span> <span class="opacity-60 text-[12px]">• ${r.freq}</span><br><span class="text-[10px] opacity-40">${r.run}</span>`;b.onclick=(e)=>{e.stopPropagation();selectRoute(r.id);localStorage.setItem('rvm_last_route', r.id);};menuList.appendChild(b);});
-if(menuList.innerHTML===''){menuList.innerHTML='<div class="text-center text-slate-500 text-[11px] py-6">No routes match</div>';}
+const menuList=document.getElementById('routeMenuList');const searchVal=(document.getElementById('routeSearch')?.value||'').toLowerCase();menuList.innerHTML='';routes.filter(r=>{if(!searchVal) return true;const hay=(r.name+' '+r.freq+' '+r.stops.map(s=>s.name).join(' ')).toLowerCase();return hay.includes(searchVal);}).forEach(r=>{const b=document.createElement('button');b.className='w-full text-left p-3 rounded-xl hover:bg-white/5';b.style.background=r.id===selectedRouteId?'rgba(56,189,248,0.15)':'transparent';b.innerHTML=`<span class="font-bold text-">${r.name}</span> <span class="opacity-60 text-">• ${r.freq}</span><br><span class="text- opacity-40">${r.run}</span>`;b.onclick=(e)=>{e.stopPropagation();selectRoute(r.id);localStorage.setItem('rvm_last_route', r.id);};menuList.appendChild(b);});
+if(menuList.innerHTML===''){menuList.innerHTML='<div class="text-center text-slate-500 text- py-6">No routes match</div>';}
 if(selectedRouteId===null){
-  document.getElementById('routeBtnText').innerHTML=`<span class="text-[13px] text-slate-300">🔍 Select a Route to Begin</span>`;
+  document.getElementById('routeBtnText').innerHTML=`<span class="text- text-slate-300">🔍 Select a Route to Begin</span>`;
   document.getElementById('routeTag').textContent=`NO ROUTE SELECTED`;
   const badge0=document.getElementById('serviceBadge');const badgeText0=document.getElementById('serviceBadgeText');const badgeDot0=document.getElementById('serviceBadgeDot');
-  if(badge0){badge0.className='flex items-center gap-1.5 text-[11px] font-bold tracking-widest text-slate-400';}
+  if(badge0){badge0.className='flex items-center gap-1.5 text- font-bold tracking-widest text-slate-400';}
   if(badgeText0){badgeText0.textContent='NO ROUTE';}
   if(badgeDot0){badgeDot0.className='w-2 h-2 bg-slate-500 rounded-full';}
   document.getElementById('closestInfo').innerHTML=`<span class="text-slate-400">Please select a route</span>`;
@@ -195,32 +258,32 @@ if(selectedRouteId===null){
   document.getElementById('etaVal').textContent='--';document.getElementById('etaLabel').textContent='NO ROUTE';
   document.getElementById('nextStopName').textContent='No route selected';document.getElementById('nextStopTime').textContent=`Tap the dropdown above • ${routes.length} routes available`;document.getElementById('phoneTime').textContent=`Phone: ${now.toLocaleTimeString()}`;
   const etaEl=document.getElementById('etaCircle');etaEl.style.background='radial-gradient(circle at 30% 30%, rgba(107,114,128,0.2), rgba(15,23,42,0.8))';etaEl.style.borderColor='rgba(255,255,255,0.15)';etaEl.style.animation='none';
-  const list=document.getElementById('timelineList');list.innerHTML='<div class="text-center text-slate-500 text-[12px] py-6">Select a route to see stops</div>';return;
+  const list=document.getElementById('timelineList');list.innerHTML='<div class="text-center text-slate-500 text- py-6">Select a route to see stops</div>';return;
 }
 const route=routes.find(r=>r.id===selectedRouteId)||routes[0];const serviceCheck=isInService(now);const win=serviceCheck.window;
 const routeSpecific=getRouteSpecificService(now,route);
 let isOutOfService=!serviceCheck.inService;let outReason=win.label;let bannerExtra='';
-if(routeSpecific&&!routeSpecific.inService){isOutOfService=true;outReason=routeSpecific.reason;if(route.id===6){bannerExtra=`<div class="mt-2 text-[11px] bg-amber-500/15 border border-amber-500/30 text-amber-200 rounded-xl px-3 py-2">⚠ Route 6: Mon-Fri ONLY 7:30 AM - 5:00 PM • No weekends/holidays</div>`;}else if(route.id===2){bannerExtra=`<div class="mt-2 text-[11px] bg-blue-500/15 border border-blue-500/30 text-blue-200 rounded-xl px-3 py-2">ℹ Route 2: Mon-Fri 5:30 AM - 9:25 PM • Sat 7:30 AM - 9:25 PM • Sun/Hol 8:30 AM - 3:55 PM</div>`;}}
+if(routeSpecific&&!routeSpecific.inService){isOutOfService=true;outReason=routeSpecific.reason;if(route.id===6){bannerExtra=`<div class="mt-2 text- bg-amber-500/15 border border-amber-500/30 text-amber-200 rounded-xl px-3 py-2">⚠ Route 6: Mon-Fri ONLY 7:30 AM - 5:00 PM • No weekends/holidays</div>`;}else if(route.id===2){bannerExtra=`<div class="mt-2 text- bg-blue-500/15 border border-blue-500/30 text-blue-200 rounded-xl px-3 py-2">ℹ Route 2: Mon-Fri 5:30 AM - 9:25 PM • Sat 7:30 AM - 9:25 PM • Sun/Hol 8:30 AM - 3:55 PM</div>`;}}
 if(isOutOfService||(routeSpecific&&!routeSpecific.inService)){
-  document.getElementById('routeBtnText').innerHTML=`<span class="bg-blue-500 text-slate-900 rounded-full px-2.5 py-0.5 text-[12px] font-black">${route.name}</span><span class="text-[12px] opacity-70">${route.freq}</span>`;
+  document.getElementById('routeBtnText').innerHTML=`<span class="bg-blue-500 text-slate-900 rounded-full px-2.5 py-0.5 text- font-black">${route.name}</span><span class="text- opacity-70">${route.freq}</span>`;
   if(route.id===2){document.getElementById('routeTag').textContent=`${route.name} • ${routeSpecific?routeSpecific.label:win.label} • CLOSED`;}else{document.getElementById('routeTag').textContent=`${route.name} • WEEKDAYS 7:30a-5p • CLOSED`;}
   document.getElementById('closestInfo').innerHTML=`<span class="text-amber-400">No Service</span> - ${outReason}`;
   const badge=document.getElementById('serviceBadge');const badgeText=document.getElementById('serviceBadgeText');const badgeDot=document.getElementById('serviceBadgeDot');
-  if(badge){badge.className='flex items-center gap-1.5 text-[11px] font-bold tracking-widest text-red-400';}
+  if(badge){badge.className='flex items-center gap-1.5 text- font-bold tracking-widest text-red-400';}
   if(badgeText){badgeText.textContent='CLOSED • NO SERVICE';}
   if(badgeDot){badgeDot.className='w-2 h-2 bg-red-500 rounded-full shadow-[0_0_6px_#ef4444]';}
   document.getElementById('statusText').innerHTML=`<div class="flex flex-col"><span><span class="w-2 h-2 rounded-full bg-red-500 inline-block mr-2"></span><b>Not in Service</b> - ${outReason}</span>${bannerExtra}</div>`;
   document.getElementById('etaVal').textContent='--';document.getElementById('etaLabel').textContent='CLOSED';
   document.getElementById('nextStopName').textContent=outReason;document.getElementById('nextStopTime').textContent=`${routeSpecific?routeSpecific.label:win.label}`;document.getElementById('phoneTime').textContent=`Phone: ${now.toLocaleTimeString()} • ${routeSpecific?routeSpecific.label:win.label}`;
   const etaEl=document.getElementById('etaCircle');etaEl.style.background='radial-gradient(circle at 30% 30%, rgba(107,114,128,0.2), rgba(15,23,42,0.8))';etaEl.style.borderColor='rgba(107,114,128,0.4)';etaEl.style.animation='none';
-  const list=document.getElementById('timelineList');list.innerHTML='';route.stops.forEach((s)=>{const div=document.createElement('div');div.className='relative flex items-start gap-3 opacity-40';div.innerHTML=`<div class="w-10 h-10 rounded-full flex items-center justify-center text-[11px] font-bold flex-shrink-0" style="background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.12)">:${String(s.mins[0]).padStart(2,'0')}</div><div class="flex-1"><span style="font-size:14px;font-weight:600;color:rgba(248,250,252,0.6)">${s.name}</span></div>`;list.appendChild(div);});return;
+  const list=document.getElementById('timelineList');list.innerHTML='';route.stops.forEach((s)=>{const div=document.createElement('div');div.className='relative flex items-start gap-3 opacity-40';div.innerHTML=`<div class="w-10 h-10 rounded-full flex items-center justify-center text- font-bold flex-shrink-0" style="background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.12)">:${String(s.mins[0]).padStart(2,'0')}</div><div class="flex-1"><span style="font-size:14px;font-weight:600;color:rgba(248,250,252,0.6)">${s.name}</span></div>`;list.appendChild(div);});return;
 }
 const closest=S0(route,now);
-document.getElementById('routeBtnText').innerHTML=`<span class="bg-blue-500 text-slate-900 rounded-full px-2.5 py-0.5 text-[12px] font-black">${route.name}</span><span class="text-[12px] opacity-70">${route.freq}</span>`;
+document.getElementById('routeBtnText').innerHTML=`<span class="bg-blue-500 text-slate-900 rounded-full px-2.5 py-0.5 text- font-black">${route.name}</span><span class="text- opacity-70">${route.freq}</span>`;
 document.getElementById('routeTag').textContent=`${route.name} • ${route.run}`;
 document.getElementById('closestInfo').textContent=`Closest bus: ${closest?closest.name:'—'}`;
   const badge2=document.getElementById('serviceBadge');const badgeText2=document.getElementById('serviceBadgeText');const badgeDot2=document.getElementById('serviceBadgeDot');
-  if(badge2){badge2.className='flex items-center gap-1.5 text-[11px] font-bold tracking-widest text-emerald-400';}
+  if(badge2){badge2.className='flex items-center gap-1.5 text- font-bold tracking-widest text-emerald-400';}
   if(badgeText2){badgeText2.textContent='ON TIME';}
   if(badgeDot2){badgeDot2.className='w-2 h-2 bg-emerald-400 rounded-full shadow-[0_0_6px_#22c55e]';}
 document.getElementById('statusText').innerHTML=closest?`Next bus in <b>${closest.wait} min</b> at <b>${route.name}</b> • ${formatTime(closest.hour,closest.min)} • ${route.freq}`:`Select a route`;
@@ -231,7 +294,7 @@ document.getElementById('nextStopName').textContent=closest?closest.name:'Select
 document.getElementById('nextStopTime').textContent=closest?`At ${formatTime(closest.hour,closest.min)} (:${String(closest.min).padStart(2,'0')}) • in ${closest.wait} min`:'—';
 document.getElementById('phoneTime').textContent=`Phone: ${now.toLocaleTimeString()} • If 3:06 now, 3:15 bus = 9 min`;
 const list=document.getElementById('timelineList');list.innerHTML='';
-route.stops.forEach((s,i)=>{const isNext=closest&&s.name===closest.name&&s.mins.includes(closest.min);const div=document.createElement('div');div.className='relative flex items-start gap-3';div.innerHTML=`<div class="w-10 h-10 rounded-full flex items-center justify-center text-[11px] font-bold flex-shrink-0" style="background:${isNext?'rgba(56,189,248,0.22)':'rgba(255,255,255,0.06)'};border:2px solid ${isNext?'rgba(56,189,248,0.7)':'rgba(255,255,255,0.12)'}">:${String(s.mins[0]).padStart(2,'0')}</div><div class="flex-1"><span style="font-size:14px;font-weight:${isNext?800:600}">${s.name}</span>${isNext?`<span class="text-[10px] font-bold px-2 py-[2px] rounded-full ml-2" style="background:#38bdf8;color:#0f172a">NEXT • ${closest.wait} MIN</span>`:''}</div>`;list.appendChild(div);});
+route.stops.forEach((s,i)=>{const isNext=closest&&s.name===closest.name&&s.mins.includes(closest.min);const div=document.createElement('div');div.className='relative flex items-start gap-3';div.innerHTML=`<div class="w-10 h-10 rounded-full flex items-center justify-center text- font-bold flex-shrink-0" style="background:${isNext?'rgba(56,189,248,0.22)':'rgba(255,255,255,0.06)'};border:2px solid ${isNext?'rgba(56,189,248,0.7)':'rgba(255,255,255,0.12)'}">:${String(s.mins[0]).padStart(2,'0')}</div><div class="flex-1"><span style="font-size:14px;font-weight:${isNext?800:600}">${s.name}</span>${isNext?`<span class="text- font-bold px-2 py- rounded-full ml-2" style="background:#38bdf8;color:#0f172a">NEXT • ${closest.wait} MIN</span>`:''}</div>`;list.appendChild(div);});
 }
 const routeSearchEl=document.getElementById('routeSearch');
 if(routeSearchEl){routeSearchEl.addEventListener('input', ()=>{ updateMenuOnly(); });routeSearchEl.addEventListener('click', (e)=>e.stopPropagation());}
@@ -241,7 +304,7 @@ function updateMenuOnly(){
   menuList.innerHTML='';routes.filter(r=>{if(!searchVal) return true;const hay=(r.name+' '+r.freq+' '+r.stops.map(s=>s.name).join(' ')).toLowerCase();return hay.includes(searchVal);}).forEach(r=>{
     const b=document.createElement('button');b.className='w-full text-left p-3 rounded-xl hover:bg-white/5';
     b.style.background=r.id===selectedRouteId?'rgba(56,189,248,0.15)':'transparent';
-    b.innerHTML=`<span class="font-bold text-[14px]">${r.name}</span> <span class="opacity-60 text-[12px]">• ${r.freq}</span><br><span class="text-[10px] opacity-40">${r.run}</span>`;
+    b.innerHTML=`<span class="font-bold text-">${r.name}</span> <span class="opacity-60 text-">• ${r.freq}</span><br><span class="text- opacity-40">${r.run}</span>`;
     b.onclick=(e)=>{e.stopPropagation();selectRoute(r.id);localStorage.setItem('rvm_last_route', r.id);};menuList.appendChild(b);
   });
 }
@@ -258,7 +321,7 @@ function findNearestStop(){
     if(top.length>0){
       const best=top[0];const miles=(best.dist*0.000621371).toFixed(2);
       if(txt) txt.textContent=`NEAREST: ${best.stop.name} • ${best.route.name} (${miles} mi)`;
-      if(res){res.classList.remove('hidden');let html=`<div class="font-black text-blue-300 mb-1">📍 Closest to you:</div>`;top.forEach((item,idx)=>{const m=(item.dist*0.000621371).toFixed(2);const isBest=idx===0;html+=`<div class="flex items-center justify-between py-1.5 ${isBest?'bg-white/[0.06] rounded-lg px-2':''}"><span class="${isBest?'font-bold':''}">${isBest?'⭐':''} ${item.stop.name} <span class="opacity-60">(${m} mi) on ${item.route.name}</span></span><button onclick="selectRoute(${item.route.id})" class="ml-2 bg-blue-500 text-slate-900 px-2.5 py-1 rounded-full text-[10px] font-black">${isBest?'USE':'SELECT'}</button></div>`;});html+=`<div class="mt-2 text-[10px] opacity-60">Suggestion only</div>`;res.innerHTML=html;}
+      if(res){res.classList.remove('hidden');let html=`<div class="font-black text-blue-300 mb-1">📍 Closest to you:</div>`;top.forEach((item,idx)=>{const m=(item.dist*0.000621371).toFixed(2);const isBest=idx===0;html+=`<div class="flex items-center justify-between py-1.5 ${isBest?'bg-white/[0.06] rounded-lg px-2':''}"><span class="${isBest?'font-bold':''}">${isBest?'⭐':''} ${item.stop.name} <span class="opacity-60">(${m} mi) on ${item.route.name}</span></span><button onclick="selectRoute(${item.route.id})" class="ml-2 bg-blue-500 text-slate-900 px-2.5 py-1 rounded-full text- font-black">${isBest?'USE':'SELECT'}</button></div>`;});html+=`<div class="mt-2 text- opacity-60">Suggestion only</div>`;res.innerHTML=html;}
     }else{if(res){res.classList.remove('hidden');res.innerHTML='⚠ No stops with GPS data found';}}
     if(btn) btn.disabled=false;if(icon) icon.textContent='📍';
   },err=>{if(res){res.classList.remove('hidden');res.innerHTML=`⚠ Location error: ${err.message} • Enable location`;}if(txt) txt.textContent='USE MY LOCATION • FIND NEAREST STOP';if(btn) btn.disabled=false;if(icon) icon.textContent='📍';},{enableHighAccuracy:true,timeout:8000,maximumAge:60000});
